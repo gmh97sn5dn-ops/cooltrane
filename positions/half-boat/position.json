@@ -1,0 +1,48 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "half-boat",
+ "name": "Half boat",
+ "sanskrit": "Ardha Navasana",
+ "kind": "strength",
+ "effort": 3,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 25,
+ "sided": false,
+ "what": "The light version of boat. Strengthens the core.",
+ "how": "Sit and lean back a little with a straight back. Hold the backs of your thighs and lift your feet. Keep your knees bent.",
+ "helps": [
+  "core",
+  "legs"
+ ],
+ "avoid": [
+  "low-back",
+  "pregnancy"
+ ],
+ "posture": "sit",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "staff",
+ "harder": "boat",
+ "sources": [
+  {
+   "title": "Yoga Journal: Boat pose",
+   "url": "https://www.yogajournal.com/poses/full-boat-pose-2/"
+  },
+  {
+   "title": "Cleveland Clinic: Yoga poses for core strength",
+   "url": "https://health.clevelandclinic.org/yoga-poses-that-can-strengthen-your-core-muscles"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

@@ -10,6 +10,7 @@ The app and the public sessions live here. Personal sessions and history stay on
 | `sessions/<id>.json` | One session with everything it needs: texts, pictures, sound |
 | `sessions/index.json` | The list the app shows |
 | `plan.js` | The timing rules |
+| `builder.js`, `check.js` | The prep space with drag and drop, and the hints it shows |
 | `import.js` | Reads trainings exported from Polar Flow (TCX, CSV, GPX) |
 | `tools/` | Sources and scripts |
 

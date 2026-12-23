@@ -1,0 +1,49 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "half-chair",
+ "name": "Half chair",
+ "sanskrit": "Ardha Utkatasana",
+ "kind": "strength",
+ "effort": 2,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 30,
+ "sided": false,
+ "what": "The light version of chair. Warms up the thighs.",
+ "how": "Stand with your feet hip-width apart. Bend your knees only a little and reach your arms forward. Keep your weight in your heels.",
+ "helps": [
+  "legs",
+  "core"
+ ],
+ "avoid": [
+  "knee",
+  "ankle"
+ ],
+ "posture": "stand",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "mountain",
+ "harder": "chair",
+ "sources": [
+  {
+   "title": "Art of Living: Chair pose",
+   "url": "https://www.artofliving.org/in-en/yoga/yoga-poses/utkatasana-chair-pose"
+  },
+  {
+   "title": "Cleveland Clinic: Yoga poses for core strength",
+   "url": "https://health.clevelandclinic.org/yoga-poses-that-can-strengthen-your-core-muscles"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

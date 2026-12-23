@@ -26,7 +26,7 @@
  "posture": "prone",
  "spine": "back",
  "deep": false,
- "easier": "sphinx",
+ "easier": "low-cobra",
  "harder": "locust",
  "sources": [
   {

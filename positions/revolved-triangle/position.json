@@ -1,0 +1,52 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "revolved-triangle",
+ "name": "Revolved triangle",
+ "sanskrit": "Parivrtta Trikonasana",
+ "kind": "stretch",
+ "effort": 4,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 35,
+ "sided": true,
+ "what": "Combines a hamstring stretch with a twist and balance.",
+ "how": "From pyramid pose, place the opposite hand outside the front foot or on a block. Reach the other arm up and turn your chest. Look down if your neck is sore.",
+ "helps": [
+  "hamstrings",
+  "balance",
+  "legs",
+  "core",
+  "shoulders",
+  "upper-back"
+ ],
+ "avoid": [
+  "low-back",
+  "neck",
+  "blood-pressure"
+ ],
+ "posture": "stand",
+ "spine": "twist",
+ "deep": false,
+ "easier": "half-lord-twist",
+ "harder": null,
+ "shows": "right",
+ "sources": [
+  {
+   "title": "YogaEasy: Revolved triangle",
+   "url": "https://www.yogaeasy.com/artikel/revolved-triangle-pose"
+  }
+ ],
+ "ownJudgement": [
+  "blood-pressure"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "reclined-bound-angle",
+ "name": "Reclined bound angle",
+ "sanskrit": "Supta Baddha Konasana",
+ "kind": "rest",
+ "effort": 1,
+ "blocks": [
+  "warmup",
+  "practice",
+  "close"
+ ],
+ "seconds": 90,
+ "sided": false,
+ "what": "Opens the inner thighs while you rest.",
+ "how": "Lie on your back with the soles of your feet together. Let your knees fall open onto cushions. Rest your arms by your sides.",
+ "helps": [
+  "hips",
+  "stress"
+ ],
+ "avoid": [
+  "knee",
+  "pregnancy"
+ ],
+ "posture": "supine",
+ "spine": "neutral",
+ "deep": false,
+ "easier": null,
+ "harder": "bound-angle",
+ "sources": [
+  {
+   "title": "Yoga Journal: Reclining bound angle pose",
+   "url": "https://www.yogajournal.com/poses/reclining-bound-angle-pose/"
+  },
+  {
+   "title": "NCCIH (US National Institutes of Health): Yoga, effectiveness and safety",
+   "url": "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety"
+  }
+ ],
+ "ownJudgement": [
+  "stress"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

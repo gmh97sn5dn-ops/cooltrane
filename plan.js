@@ -42,8 +42,8 @@ export function plan(session,minutes=session.minutes,energy=session.energy,tune=
   const blocks=[];let before=null;
   const add=(type,title,r)=>{const{last,...b}=r;before=last||before;blocks.push({type,title,seconds:sum(b.steps,x=>x.transition+x.hold),...b})};
   // Warm-up: arrive once for 30 to 60 seconds, then move. Only the moving part repeats. Static stretches stay under a minute.
-  const wi=by('warmup').flatMap(b=>b.items),arrive=wi.length>1&&P[wi[0].position].effort===1?1:0,cap=l=>l.map(u=>({...u,hi:u.p.images?.length>1?90:60}));
-  add('warmup','Warm-up',fit(r=>[...lineUp(wi.slice(0,arrive),P).map(u=>({...u,lo:ARRIVE[0],hi:ARRIVE[1],keep:true})),...Array.from({length:r},(_,i)=>cap(lineUp(wi.slice(arrive),P,i+1))).flat()],warm,before,{...o,rounds:new Set(wi.slice(arrive).map(i=>i.position)).size>1?4:1}));
+  const wi=by('warmup').flatMap(b=>b.items),arrive=wi.length>1&&P[wi[0].position].effort===1?1:0,cap=l=>l.map(u=>({...u,hi:strong(u.p)?40:u.p.images?.length>1?90:60}));
+  add('warmup','Warm-up',fit(r=>[...lineUp(wi.slice(0,arrive),P).map(u=>({...u,lo:ARRIVE[0],hi:ARRIVE[1],keep:true})),...Array.from({length:r},(_,i)=>cap(lineUp(wi.slice(arrive),P,i+1))).flat()],warm,before,{...o,strength:1,rounds:new Set(wi.slice(arrive).map(i=>i.position)).size>1?4:1}));
   // Exercise: fixed sets first take their time; the rest is shared out. The gentle positions at the very end are done once.
   const work=total-rest-warm,fixedSets=b=>Array.from({length:b.sets.rounds},(_,i)=>lineUp(b.items,P,i+1).map(u=>({...u,fixed:b.sets.hold}))).flat();
   const setTime=practice.map(b=>b.sets?sum(fixedSets(b),u=>u.fixed+5):0),share=practice.map(b=>b.sets?0:sum(lineUp(b.items,P),u=>u.sec*(strong(u.p)?o.strength:1)+3)),all=sum(share,x=>x)||1;let left=work;

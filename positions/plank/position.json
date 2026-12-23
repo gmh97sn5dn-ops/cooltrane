@@ -25,8 +25,8 @@
  "posture": "hands",
  "spine": "neutral",
  "deep": false,
- "easier": "bird-dog",
- "harder": null,
+ "easier": "kneeling-plank",
+ "harder": "side-plank",
  "sources": [
   {
    "title": "Yoga Journal: Plank pose",

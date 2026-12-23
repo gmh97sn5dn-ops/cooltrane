@@ -1,0 +1,47 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "wrist-stretch",
+ "name": "Wrist stretch",
+ "sanskrit": "",
+ "kind": "mobility",
+ "effort": 1,
+ "blocks": [
+  "warmup"
+ ],
+ "seconds": 30,
+ "sided": false,
+ "what": "Prepares the wrists and forearms for planks and dogs.",
+ "how": "Come to hands and knees and turn your fingers towards your knees. Rock back gently until you feel your forearms. Keep some weight in your knees.",
+ "helps": [
+  "arms"
+ ],
+ "avoid": [
+  "wrist",
+  "knee"
+ ],
+ "posture": "fours",
+ "spine": "neutral",
+ "deep": false,
+ "easier": null,
+ "harder": null,
+ "sources": [
+  {
+   "title": "YogaEasy: A gentle yoga warm-up",
+   "url": "https://www.yogaeasy.com/artikel/a-gentle-yoga-warm-up"
+  }
+ ],
+ "ownJudgement": [
+  "arms",
+  "wrist",
+  "knee"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

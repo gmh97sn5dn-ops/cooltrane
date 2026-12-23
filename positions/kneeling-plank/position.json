@@ -1,0 +1,54 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "kneeling-plank",
+ "name": "Kneeling plank",
+ "sanskrit": "",
+ "kind": "strength",
+ "effort": 3,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 30,
+ "sided": false,
+ "what": "The light version of plank. Strengthens core and arms.",
+ "how": "From hands and knees, walk your knees back. Make one line from your knees to your head. Keep your belly active.",
+ "helps": [
+  "core",
+  "arms"
+ ],
+ "avoid": [
+  "wrist",
+  "shoulder",
+  "knee"
+ ],
+ "posture": "fours",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "tabletop",
+ "harder": "plank",
+ "sources": [
+  {
+   "title": "Cleveland Clinic: Yoga poses for core strength",
+   "url": "https://health.clevelandclinic.org/yoga-poses-that-can-strengthen-your-core-muscles"
+  },
+  {
+   "title": "Yoga Journal: Plank pose",
+   "url": "https://www.yogajournal.com/poses/plank-pose/"
+  }
+ ],
+ "ownJudgement": [
+  "wrist",
+  "shoulder",
+  "knee"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

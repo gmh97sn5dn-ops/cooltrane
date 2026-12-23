@@ -1,0 +1,55 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "half-moon",
+ "name": "Half moon",
+ "sanskrit": "Ardha Chandrasana",
+ "kind": "strength",
+ "effort": 4,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 30,
+ "sided": true,
+ "what": "Trains balance and strengthens the legs and hips.",
+ "how": "From triangle, bend the front knee and place your hand on a block. Straighten that leg and lift the other to hip height. Open your chest to the side.",
+ "helps": [
+  "balance",
+  "legs",
+  "core",
+  "hips"
+ ],
+ "avoid": [
+  "knee",
+  "neck",
+  "ankle"
+ ],
+ "posture": "stand",
+ "spine": "side",
+ "deep": false,
+ "easier": "triangle",
+ "harder": null,
+ "shows": "left",
+ "sources": [
+  {
+   "title": "Yoga Journal: Half moon pose",
+   "url": "https://www.yogajournal.com/poses/half-moon-pose-3/"
+  },
+  {
+   "title": "YogaEasy: Half-moon pose",
+   "url": "https://www.yogaeasy.com/artikel/half-moon-pose"
+  }
+ ],
+ "ownJudgement": [
+  "hips",
+  "ankle"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

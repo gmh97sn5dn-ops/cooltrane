@@ -1,0 +1,55 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "dancer",
+ "name": "Dancer",
+ "sanskrit": "Natarajasana",
+ "kind": "strength",
+ "effort": 4,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 30,
+ "sided": true,
+ "what": "Trains balance and opens the chest, shoulders and front of the hip.",
+ "how": "Stand on one leg and hold the other foot behind you. Press the foot into your hand and tip forward a little. Hold on to a wall if you need to.",
+ "helps": [
+  "balance",
+  "core",
+  "chest",
+  "shoulders",
+  "legs",
+  "hip-flexors"
+ ],
+ "avoid": [
+  "low-back",
+  "knee",
+  "ankle"
+ ],
+ "posture": "stand",
+ "spine": "back",
+ "deep": false,
+ "easier": "tree",
+ "harder": null,
+ "shows": "left",
+ "sources": [
+  {
+   "title": "Yoga Journal: Dancer pose",
+   "url": "https://www.yogajournal.com/poses/lord-of-the-dance-pose/"
+  }
+ ],
+ "ownJudgement": [
+  "hip-flexors",
+  "low-back",
+  "knee",
+  "ankle"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

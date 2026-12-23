@@ -1,0 +1,57 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "kneeling-side-plank",
+ "name": "Kneeling side plank",
+ "sanskrit": "",
+ "kind": "strength",
+ "effort": 3,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 25,
+ "sided": true,
+ "what": "The light version of side plank. Strengthens the side of the trunk.",
+ "how": "From hands and knees, turn onto one hand and keep that knee on the mat. Stretch the top leg out. Lift your hips and reach the top arm up.",
+ "helps": [
+  "core",
+  "balance",
+  "side-body",
+  "arms"
+ ],
+ "avoid": [
+  "wrist",
+  "shoulder",
+  "knee"
+ ],
+ "posture": "fours",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "bird-dog",
+ "harder": "side-plank",
+ "shows": "left",
+ "sources": [
+  {
+   "title": "Cleveland Clinic: Yoga poses for core strength",
+   "url": "https://health.clevelandclinic.org/yoga-poses-that-can-strengthen-your-core-muscles"
+  },
+  {
+   "title": "Yoga Journal: Side plank",
+   "url": "https://www.yogajournal.com/poses/side-plank-pose/"
+  }
+ ],
+ "ownJudgement": [
+  "side-body",
+  "wrist",
+  "shoulder",
+  "knee"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

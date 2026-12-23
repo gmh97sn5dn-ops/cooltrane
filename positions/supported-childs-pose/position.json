@@ -1,0 +1,56 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "supported-childs-pose",
+ "name": "Supported child's pose",
+ "sanskrit": "Salamba Balasana",
+ "kind": "rest",
+ "effort": 1,
+ "blocks": [
+  "warmup",
+  "practice",
+  "close"
+ ],
+ "seconds": 90,
+ "sided": false,
+ "what": "The light version of child's pose. A cushion carries your chest.",
+ "how": "Kneel with your knees apart and a long cushion in front of you. Fold forward and lay chest and head on it. Turn your head halfway through.",
+ "helps": [
+  "low-back",
+  "hips",
+  "stress"
+ ],
+ "avoid": [
+  "knee"
+ ],
+ "posture": "fours",
+ "spine": "forward",
+ "deep": false,
+ "easier": null,
+ "harder": "childs-pose",
+ "sources": [
+  {
+   "title": "Cleveland Clinic: Child's pose",
+   "url": "https://health.clevelandclinic.org/childs-pose"
+  },
+  {
+   "title": "Cleveland Clinic: Hip-opener stretches",
+   "url": "https://health.clevelandclinic.org/yoga-poses-that-can-stretch-your-hip-muscles/"
+  },
+  {
+   "title": "Cramer et al. 2013, PLoS ONE: Adverse events associated with yoga",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3797727/"
+  }
+ ],
+ "ownJudgement": [
+  "knee"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

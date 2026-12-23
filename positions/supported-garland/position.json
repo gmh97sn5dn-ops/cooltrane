@@ -1,0 +1,52 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "supported-garland",
+ "name": "Squat on a block",
+ "sanskrit": "Malasana",
+ "kind": "stretch",
+ "effort": 1,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 50,
+ "sided": false,
+ "what": "The light version of the garland squat. The block carries your hips.",
+ "how": "Place a block or a stack of books behind your heels. Lower into a squat and sit on it. Press your elbows gently against your knees.",
+ "helps": [
+  "hips",
+  "calves",
+  "low-back"
+ ],
+ "avoid": [
+  "knee",
+  "low-back"
+ ],
+ "posture": "fold",
+ "spine": "neutral",
+ "deep": false,
+ "easier": null,
+ "harder": "garland",
+ "sources": [
+  {
+   "title": "Yoga Journal: Garland pose",
+   "url": "https://www.yogajournal.com/poses/garland-pose/"
+  },
+  {
+   "title": "Cleveland Clinic: Hip-opener stretches",
+   "url": "https://health.clevelandclinic.org/yoga-poses-that-can-stretch-your-hip-muscles/"
+  }
+ ],
+ "ownJudgement": [
+  "calves"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

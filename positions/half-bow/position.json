@@ -1,0 +1,51 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "half-bow",
+ "name": "Half bow",
+ "sanskrit": "Ardha Dhanurasana",
+ "kind": "stretch",
+ "effort": 2,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 30,
+ "sided": true,
+ "what": "The light version of bow. Opens the front of one hip and thigh.",
+ "how": "Lie on your front and prop yourself on one forearm. Bend the other knee and hold that ankle. Press the foot gently into your hand.",
+ "helps": [
+  "hip-flexors",
+  "chest",
+  "shoulders"
+ ],
+ "avoid": [
+  "low-back",
+  "neck",
+  "knee",
+  "pregnancy"
+ ],
+ "posture": "prone",
+ "spine": "back",
+ "deep": false,
+ "easier": "sphinx",
+ "harder": "bow",
+ "shows": "right",
+ "sources": [
+  {
+   "title": "Art of Living: Bow pose",
+   "url": "https://www.artofliving.org/in-en/yoga/yoga-poses/dhanurasana-bow-pose"
+  }
+ ],
+ "ownJudgement": [
+  "hip-flexors",
+  "knee"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

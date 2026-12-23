@@ -57,6 +57,7 @@ export function decide(session,time,level,{rules=RULES,lib={},sore=[],fixed=fals
   const b=budget(time,level,rules,keepTime), i=b.level-1, all={...session.positions,...lib}, change={swapped:[],removed:[],added:[],warmed:[],core:null};
   const blocks=session.blocks.map(x=>({...x,items:x.items.map(y=>({...y}))})), used=new Set(blocks.flatMap(x=>x.items.map(y=>y.position)));
   const allowed=p=>loadOf(p)<=rules.maxLoad[i]&&!(strong(p)&&!rules.strength[i]), safe=p=>!p.avoid?.some(a=>sore.includes(a));
+  const lighter=p=>{const l=[];while((p=all[p.easier])&&!l.includes(p))l.push(p);return l}; // the easier version, then the version easier than that, and so on
   const item=p=>({position:p.id,seconds:p.seconds});
   const practice=blocks.filter(x=>x.type==='practice');
   if(!fixed){
@@ -65,7 +66,7 @@ export function decide(session,time,level,{rules=RULES,lib={},sore=[],fixed=fals
       for(const it of x.items){const p=all[it.position];if(allowed(p)){keep.push(it);continue}
         const ok=q=>q&&allowed(q)&&safe(q)&&!used.has(q.id)&&q.blocks.includes(x.type), prev=keep.length?all[keep.at(-1).position]:null;
         const score=q=>q.helps.filter(h=>p.helps.includes(h)).length*2-(prev?rough(prev,q)*1.5:0);
-        const q=[all[p.easier]].find(ok)||Object.values(lib).filter(q=>ok(q)&&q.kind!=='rest'&&q.helps.some(h=>p.helps.includes(h))).sort((a,c)=>score(c)-score(a)||(a.id<c.id?-1:1))[0];
+        const q=lighter(p).find(ok)||Object.values(lib).filter(q=>ok(q)&&q.kind!=='rest'&&q.helps.some(h=>p.helps.includes(h))).sort((a,c)=>score(c)-score(a)||(a.id<c.id?-1:1))[0];
         if(q){used.add(q.id);keep.push(item(q));change.swapped.push([p.id,q.id])}else change.removed.push(p.id)}
       if(!keep.length){const q=Object.values(lib).find(q=>allowed(q)&&safe(q)&&q.blocks.includes(x.type));
         if(q){keep.push(item(q));change.added.push(q.id)}else{keep.push(...x.items);change.removed=change.removed.filter(k=>!x.items.some(y=>y.position===k))}}

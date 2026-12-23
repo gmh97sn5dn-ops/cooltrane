@@ -1,0 +1,48 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "accomplished-seat",
+ "name": "Accomplished pose",
+ "sanskrit": "Siddhasana",
+ "kind": "rest",
+ "effort": 1,
+ "blocks": [
+  "warmup",
+  "close"
+ ],
+ "seconds": 60,
+ "sided": false,
+ "what": "A steady seat for arriving and breathing.",
+ "how": "Sit with one heel close to your body and the other heel in front of it. Sit on a cushion so your knees can drop. Rest your hands on your knees.",
+ "helps": [
+  "hips",
+  "stress"
+ ],
+ "avoid": [
+  "knee",
+  "low-back"
+ ],
+ "posture": "sit",
+ "spine": "neutral",
+ "deep": false,
+ "easier": null,
+ "harder": null,
+ "sources": [
+  {
+   "title": "PharmEasy: Siddhasana",
+   "url": "https://pharmeasy.in/blog/health-fitness-benefits-of-siddhasana-and-how-to-do-it/"
+  }
+ ],
+ "ownJudgement": [
+  "stress",
+  "knee"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "supported-warrior-3",
+ "name": "Warrior three at the wall",
+ "sanskrit": "Virabhadrasana III",
+ "kind": "strength",
+ "effort": 3,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 30,
+ "sided": true,
+ "what": "The light version of warrior three. The wall helps you balance.",
+ "how": "Place your hands on a wall at hip height and walk back. Lift one leg behind you. Keep both hips level and the standing knee soft.",
+ "helps": [
+  "balance",
+  "legs",
+  "core",
+  "upper-back"
+ ],
+ "avoid": [
+  "knee",
+  "ankle"
+ ],
+ "posture": "stand",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "kickstand-tree",
+ "harder": "warrior-3",
+ "shows": "right",
+ "sources": [
+  {
+   "title": "YogaEasy: Warrior three",
+   "url": "https://www.yogaeasy.com/artikel/warrior-3"
+  }
+ ],
+ "ownJudgement": [
+  "ankle"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

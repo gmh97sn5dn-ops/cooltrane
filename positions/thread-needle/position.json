@@ -1,0 +1,48 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "thread-needle",
+ "name": "Thread the needle",
+ "sanskrit": "Parsva Balasana",
+ "kind": "stretch",
+ "effort": 2,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 40,
+ "sided": true,
+ "what": "Turns the upper back and stretches the back of the shoulder.",
+ "how": "From hands and knees, slide one arm under the other. Lower that shoulder and the side of your head to the mat. Keep your hips above your knees.",
+ "helps": [
+  "shoulders",
+  "upper-back"
+ ],
+ "avoid": [
+  "neck",
+  "shoulder",
+  "knee"
+ ],
+ "posture": "fours",
+ "spine": "twist",
+ "deep": false,
+ "easier": "childs-pose",
+ "harder": null,
+ "shows": "right",
+ "sources": [],
+ "ownJudgement": [
+  "shoulders",
+  "upper-back",
+  "neck",
+  "shoulder",
+  "knee"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

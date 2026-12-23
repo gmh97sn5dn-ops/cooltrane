@@ -1,0 +1,47 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "reverse-warrior",
+ "name": "Reverse warrior",
+ "sanskrit": "Viparita Virabhadrasana",
+ "kind": "strength",
+ "effort": 3,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 30,
+ "sided": true,
+ "what": "Strengthens the legs and opens the side of the body.",
+ "how": "From warrior two, let the back hand rest on the back leg. Reach the front arm up and back. Keep the front knee above the ankle.",
+ "helps": [
+  "side-body",
+  "legs",
+  "hips",
+  "chest"
+ ],
+ "avoid": [
+  "neck",
+  "knee"
+ ],
+ "posture": "stand",
+ "spine": "side",
+ "deep": false,
+ "easier": "standing-side-bend",
+ "harder": "side-angle",
+ "shows": "left",
+ "sources": [
+  {
+   "title": "YogaEasy: Reverse warrior",
+   "url": "https://www.yogaeasy.com/artikel/reverse-warrior-pose"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

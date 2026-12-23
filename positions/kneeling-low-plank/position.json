@@ -1,0 +1,50 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "kneeling-low-plank",
+ "name": "Kneeling low plank",
+ "sanskrit": "",
+ "kind": "strength",
+ "effort": 3,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 15,
+ "sided": false,
+ "what": "The light version of low plank. Builds strength for it.",
+ "how": "From kneeling plank, lower halfway with your elbows close to your ribs. Stop when your shoulders are level with your elbows. Lower to the mat slowly.",
+ "helps": [
+  "arms",
+  "core",
+  "chest"
+ ],
+ "avoid": [
+  "shoulder",
+  "wrist",
+  "knee"
+ ],
+ "posture": "fours",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "kneeling-plank",
+ "harder": "chaturanga",
+ "ends": "prone",
+ "sources": [
+  {
+   "title": "YogaUOnline: Four-limbed staff pose",
+   "url": "https://yogauonline.com/yoga-poses/four-limbed-staff-pose/"
+  }
+ ],
+ "ownJudgement": [
+  "wrist",
+  "knee"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}
