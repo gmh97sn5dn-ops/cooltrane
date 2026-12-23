@@ -6,7 +6,7 @@ await Promise.all([['phone',390,844],['small',320,568],['tablet',820,1180],['wid
  const ok=(c,m,x='')=>{console.log(c?'ok  ':'FAIL',name,m,c?'':x);if(!c)bad++};
  const c=await b.newContext({viewport:{width,height},hasTouch:true,isMobile:true,serviceWorkers:'block',colorScheme:name==='small'?'dark':'light'}),p=await c.newPage();p.on('pageerror',e=>ok(false,'page error',e.stack));p.on('console',m=>m.type()==='error'&&ok(false,'console',m.text()));
  try{
- await p.goto(U);const state=()=>p.evaluate(async()=>(await import('/ui.js')).state.draft.blocks.map(b=>b.items.map(i=>i.position)));
+ p.setDefaultTimeout(5000);await p.goto(U);const state=()=>p.evaluate(async()=>(await import('/ui.js')).state.draft.blocks.map(b=>b.items.map(i=>i.position)));
  // A session with one awkward step, opened like an existing one
  await p.evaluate(async()=>{const {edit}=await import('/build.js'),{lib,bundle}=await import('/catalog.js');await lib;const I=a=>a.map(position=>({position,seconds:40}));
   await edit(await bundle({id:'t',name:'Test',note:'',minutes:45,energy:'medium',own:true,positions:{},blocks:[{type:'warmup',items:I(['easy-seat','cat-cow'])},{type:'practice',items:I(['warrior-1','triangle','bridge'])},{type:'close',items:I(['savasana'])}]}))});
