@@ -6,7 +6,7 @@ for(const s of data['sessions/index.json'].sessions)data['sessions/'+s.file]=JSO
 const mod=(f,pre='')=>R(f).replace(/^import .*$/gm,'').replace(/^export /gm,'').replace(/export const /g,'const ');
 const ns=(name,f,out)=>`const ${name}=(()=>{${mod(f).replaceAll('db.','db.')}\nreturn{${out}}})();`;
 const js=[ns('planner','plan.js','plan,MINUTES_MIN'),'const{plan,MINUTES_MIN}=planner;',ns('db','store.js','all,get,put,del,pref'),ns('snd','sound.js','unlock,hush,say,bell'),
- `const gh=(()=>{${mod('sync.js')}\nreturn{cloud,state,connect,disconnect,remember,sync}})();`,mod('app.js')].join('\n');
+ `const gh=(()=>{${mod('sync.js')}\nreturn{cloud,state,connect,disconnect,remember,sync}})();`,ns('imp','import.js','readTraining,match'),'const{readTraining,match}=imp;',mod('app.js')].join('\n');
 const safe=s=>s.replace(/<\/script/gi,'<\\/script').replace(/<!--/g,'<\\!--');
 let html=R('index.html').replace(/<meta http-equiv[^>]*>\n/,'').replace(/<link rel="(manifest|icon|apple-touch-icon)"[^>]*>/g,'').replace(/<link rel="stylesheet"[^>]*>/,()=>'<style>'+R('style.css')+'</style>')
  .replace('<title>Yoga</title>','<title>Yoga app preview</title>\n<meta name="claude:search" content="A yoga session app: choose or build a session with warm-up, exercise and savasana, set the time and energy level, and follow timed positions with pictures and spoken names. Keeps a history with how you felt and what hurt. Violet and marigold illustrations, three tabs.">')

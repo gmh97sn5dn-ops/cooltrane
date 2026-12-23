@@ -2,7 +2,8 @@ import {plan,MINUTES_MIN} from './plan.js';
 import * as db from './store.js';
 import * as snd from './sound.js';
 import * as gh from './sync.js';
-export const VERSION='0.1.0';
+import {readTraining,match} from './import.js';
+export const VERSION='0.2.0';
 
 /* ---------- small helpers ---------- */
 const $=s=>document.querySelector(s), view=$('#view'), dlg=$('#dlg'), PV=window.__PREVIEW;
@@ -73,7 +74,7 @@ async function runTab(){
       try{const f={...check(await load('sessions/'+s.file)),own:false};await db.put('sessions',f);navigator.storage?.persist?.();picked=f;toast('Saved on this device. It works offline now.');show()}catch{b.disabled=false;toast('Could not download it. Are you online?')}},LIB[s.positions[Math.min(4,s.positions.length-1)]]))):h('p',{class:'soft'},'You have them all on this device.'))}).catch(()=>box.replaceChildren(h('h2',{},'Session repository'),h('p',{class:'soft'},'You are offline. Your saved sessions still work.')));
   return out}
 async function detail(s){
-  let minutes=s.minutes,energy=s.energy;const sum=h('div'),listBox=h('div'),last=(await past())[0];
+  let minutes=s.minutes,energy=s.energy;const sum=h('div'),listBox=h('div'),last=(await past()).find(e=>e.hurts);
   const sore=(last?.hurts||[]).filter(k=>CAUTIONS[k]),care=[...new Set(s.blocks.flatMap(b=>b.items.map(i=>i.position)))].map(i=>s.positions[i]).filter(p=>p.avoid?.some(a=>sore.includes(a)));
   const draw=()=>{const p=plan(s,minutes,energy);sum.replaceChildren(...breakdown(p),p.tight?h('p',{class:'note'},'That is a lot of positions for this time, so the holds are very short. Add time or take some positions out.'):'');
     listBox.replaceChildren(...p.blocks.map(b=>{const seen=new Set();return h('section',{},h('h2',{},b.title+(b.rounds>1?`, ${b.rounds} rounds`:'')),h('ul',{class:'list'},b.steps.filter(x=>x.round===1&&!seen.has(x.position)&&seen.add(x.position)).map(x=>{const q=s.positions[x.position];return h('li',{class:'pos'},pic(q),h('button',{class:'grow',type:'button',onclick:()=>about(q)},h('b',{},q.name),h('span',{class:'soft small'},clock(x.hold)+(x.side?' each side':'')))) })))}))};
@@ -141,7 +142,7 @@ const wake=async()=>{try{lock=await navigator.wakeLock?.request('screen')}catch{
 function start(s,minutes,energy){
   const p=plan(s,minutes,energy),steps=p.blocks.flatMap((b,bi)=>b.steps.map((x,i)=>({...x,block:bi,first:i===0})));
   snd.unlock(db.pref.get('mix',false));
-  R={s,p,steps,i:0,phase:'prep',left:steps[0].transition,on:true,at:performance.now(),active:0,held:new Set(),begun:new Date().toISOString(),timer:setInterval(tick,200),el:{}};
+  R={s,p,steps,i:0,phase:'prep',left:steps[0].transition,on:true,at:performance.now(),active:0,held:new Set(),begun:new Date().toISOString(),t0:Date.now(),marks:[],timer:setInterval(tick,200),el:{}};
   $('#toast').classList.remove('on');document.body.style.overflow='hidden';pl.hidden=false;wake();draw();announce()}
 const muted=()=>!db.pref.get('voice',true);
 function announce(){const x=R.steps[R.i],p=R.s.positions[x.position],prev=R.steps[R.i-1];if(muted())return;snd.hush();
@@ -157,7 +158,8 @@ function go(i){R.i=i;R.phase='prep';R.left=R.steps[i].transition;R.at=performanc
 function toggle(on=!R.on){R.on=on;R.at=performance.now();if(on){snd.unlock(db.pref.get('mix',false));wake()}else{snd.hush();lock?.release?.().catch(()=>{});lock=null}draw()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(R?.on){toggle(false);R.auto=true}}else{if(R?.auto){R.auto=false;toast('Paused while the app was in the background.')}update()}});
 function draw(){
-  const x=R.steps[R.i],p=R.s.positions[x.position],b=R.p.blocks[x.block],prep=R.phase==='prep',n=R.steps[R.i+1],hidden=db.pref.get('hideTime',false),E=R.el;
+  const x=R.steps[R.i];if(R.marks.at(-1)?.type!==R.p.blocks[x.block].type)R.marks.push({t:Math.round((Date.now()-R.t0)/1000),type:R.p.blocks[x.block].type});
+  const p=R.s.positions[x.position],b=R.p.blocks[x.block],prep=R.phase==='prep',n=R.steps[R.i+1],hidden=db.pref.get('hideTime',false),E=R.el;
   const flip=!!x.side&&x.side!==(p.shows||'right');
   pl.className=(prep?'prep ':'')+(b.type==='close'&&!prep&&R.on?'dim':'');
   E.img=pic(p,'',0,flip);E.p=p;E.flip=flip;E.time=h('button',{class:'time'+(hidden?' off':''),type:'button','aria-label':hidden?'Show timer':'Hide timer',onclick:()=>{db.pref.set('hideTime',!hidden);draw()}});
@@ -176,8 +178,8 @@ function close(){clearInterval(R.timer);lock?.release?.().catch(()=>{});lock=nul
 function leave(){const was=R.on;toggle(false);
   open('End this session?',h('p',{},`You have practised for ${Math.round(R.active/60)} min.`),h('div',{class:'row wrap',style:{marginTop:'18px'}},h('button',{class:'btn main',type:'button',onclick:()=>{dlg.close();toggle(true)}},'Continue'),h('button',{class:'btn',type:'button',onclick:()=>{dlg.close();finish(false)}},'End and save'),h('button',{class:'btn bad',type:'button',onclick:()=>{dlg.close();close();show()}},'End without saving')))}
 async function finish(complete){
-  const{s,p,steps,held,active,begun}=R,seen=[...new Set([...held].map(i=>steps[i].position))];if(complete&&!muted())snd.say(CUES.done);close();
-  const e={id:uid(),session:s.id,name:s.name,discipline:'yoga',start:begun,updated:new Date().toISOString(),seconds:Math.round(active),planned:p.total,energy:p.energy,complete,positions:seen.map(i=>({id:i,name:s.positions[i].name})),feel:null,hurts:null,note:''};
+  const{s,p,steps,held,active,begun,marks,t0}=R,seen=[...new Set([...held].map(i=>steps[i].position))];if(complete&&!muted())snd.say(CUES.done);close();
+  const e={id:uid(),session:s.id,name:s.name,discipline:'yoga',start:begun,updated:new Date().toISOString(),seconds:Math.round(active),planned:p.total,wall:Math.round((Date.now()-t0)/1000),marks,energy:p.energy,complete,positions:seen.map(i=>({id:i,name:s.positions[i].name})),feel:null,hurts:null,note:''};
   try{await db.put('history',e)}catch(x){toast('Could not save this session: '+x.message)}
   ask(e,complete)}
 function ask(e,complete=e.complete){picked=null;const feel=new Set(e.feel==null?[]:[String(e.feel)]),hurts=new Set(e.hurts||[]),note=h('textarea',{value:e.note||''});let none=e.hurts?.length===0;
@@ -189,14 +191,38 @@ function ask(e,complete=e.complete){picked=null;const feel=new Set(e.feel==null?
 dlg.addEventListener('close',()=>{if(!R&&tab!=='build')show();else if(R&&!R.on&&!pl.hidden)draw()});
 
 /* ---------- history ---------- */
-async function pastTab(){const l=await past();if(!l.length)return[head('Past sessions'),h('p',{class:'soft',style:{marginTop:'12px'}},'Your finished sessions will show up here, with how you felt and what hurt.')];
+async function pastTab(){const l=await past();const imp=importer(l);if(!l.length)return[head('Past sessions'),h('p',{class:'soft',style:{margin:'12px 0 16px'}},'Your finished sessions will show up here, with how you felt and what hurt.'),imp];
   const week=l.filter(e=>Date.now()-new Date(e.start)<7*864e5),min=Math.round(week.reduce((s,e)=>s+e.seconds,0)/60);
   return[head('Past sessions'),h('p',{class:'soft',style:{margin:'6px 0 16px'}},week.length?`Last 7 days: ${week.length} session${week.length===1?'':'s'}, ${min} min`:'No session in the last 7 days'),
-    h('ul',{class:'list'},l.map(e=>h('li',{},h('button',{class:'sess',type:'button',style:{paddingLeft:'16px'},onclick:()=>entry(e)},h('span',{class:'grow'},h('b',{},e.name),h('span',{class:'soft small'},`${day(e.start)}, ${Math.round(e.seconds/60)} min${e.complete?'':', ended early'}`),h('span',{style:{display:'block'}},e.feel!=null?h('span',{class:'tag'},FEEL[e.feel]):null,(e.hurts||[]).map(k=>h('span',{class:'tag care'},HURTS[k]||k))))))))]}
-function entry(e){open(e.name,h('p',{class:'soft'},`${new Date(e.start).toLocaleString([],{dateStyle:'full',timeStyle:'short'})}`),h('p',{style:{marginTop:'8px'}},`${Math.round(e.seconds/60)} of ${Math.round(e.planned/60)} min, ${ENERGY[e.energy].toLowerCase()} energy`+(e.complete?'':', ended early')),
-  h('h2',{},'How you felt'),h('p',{},e.feel!=null?FEEL[e.feel]:'Not answered'),h('h2',{},'What hurt'),h('p',{},e.hurts?e.hurts.length?e.hurts.map(k=>HURTS[k]).join(', '):'Nothing':'Not answered'),e.note?[h('h2',{},'Note'),h('p',{},e.note)]:null,
-  h('h2',{},'Positions'),h('p',{},e.positions.map(p=>p.name).join(', ')||'None finished'),
-  h('div',{class:'row wrap',style:{marginTop:'22px'}},h('button',{class:'btn main',type:'button',onclick:async()=>{const s=await db.get('sessions',e.session);if(!s){toast('This session is no longer on this device.');return}picked=s;tab='run';dlg.close()}},'Do it again'),h('button',{class:'btn',type:'button',onclick:()=>ask(e)},'Change answers'),
+    h('ul',{class:'list'},l.map(e=>h('li',{},h('button',{class:'sess',type:'button',style:{paddingLeft:'16px'},onclick:()=>entry(e)},h('span',{class:'grow'},h('b',{},e.name),h('span',{class:'soft small'},`${day(e.start)}, ${Math.round(e.seconds/60)} min${e.complete?'':', ended early'}`),h('span',{style:{display:'block'}},e.feel!=null?h('span',{class:'tag'},FEEL[e.feel]):null,(e.hurts||[]).map(k=>h('span',{class:'tag care'},HURTS[k]||k)),e.heart?.avg?h('span',{class:'tag'},`${e.heart.avg} bpm`):null)))))),h('div',{style:{marginTop:'18px'}},imp)]}
+/* Heart rate or another training, from a file. If it ran at the same time as a session here, it is added to that session. */
+function importer(list){const file=h('input',{type:'file',accept:'.tcx,.csv,.gpx',multiple:true,hidden:true,onchange:async()=>{let last=null,n=0;
+    for(const f of file.files){try{const t=readTraining(await f.text()),e=match(t,list),heart={from:f.name.slice(0,80),...t},now=new Date().toISOString();
+      last=e?{...e,heart,updated:now}:{id:'training-'+Date.parse(t.start)/1000,name:t.sport,discipline:'training',start:t.start,seconds:t.seconds,complete:true,positions:[],feel:null,hurts:null,note:'',...(await db.get('history','training-'+Date.parse(t.start)/1000)),heart,updated:now};
+      await db.put('history',last);n++}catch(x){toast(/\.(zip|fit)$/i.test(f.name)?'Please export as TCX or CSV, not FIT or a zip package.':x.message)}}
+    if(n){gh.sync();await show();if(n===1)entry(last);toast(n>1?`${n} trainings added.`:last.session?'Heart rate added to this session.':'Training added.')}}});
+  return h('div',{},h('button',{class:'btn',type:'button',onclick:()=>file.click()},'Import from Polar'),file,h('p',{class:'soft small',style:{marginTop:'8px'}},'In Polar Flow on the web, open the training in your diary and choose Export, then TCX. Works for heart rate and for other trainings.'))}
+const NS='http://www.w3.org/2000/svg',sv=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
+/* Where the session's blocks lie on the time axis of the heart rate file */
+function parts(e){if(!e.marks?.length||!e.heart)return[];const off=(Date.parse(e.start)-Date.parse(e.heart.start))/1000,end=off+(e.wall||e.seconds);
+  return e.marks.map((m,i)=>{const from=off+m.t,to=i+1<e.marks.length?off+e.marks[i+1].t:end,s=e.heart.samples.filter(x=>x[0]>=from&&x[0]<to);return{type:m.type,from,to,avg:s.length?Math.round(s.reduce((a,x)=>a+x[1],0)/s.length):null}})}
+function heart(e){const H=e.heart;if(!H)return null;const p=parts(e),S=H.samples,short={warmup:'Warm-up',practice:'Exercise',close:'Savasana'};
+  const facts=[['Average',H.avg],['Highest',H.max],...p.filter(x=>x.avg).map(x=>[short[x.type],x.avg])].filter(x=>x[1]);
+  const out=[h('h2',{},'Heart rate'),facts.length?h('dl',{class:'facts'},facts.map(([k,v])=>h('div',{},h('dt',{},k),h('dd',{},v,h('small',{},' bpm'))))):h('p',{},'This file has no heart rate.')];
+  if(S.length>4){const W=600,HT=230,L=40,R=8,T=32,B=26,x1=S.at(-1)[0],lo=Math.floor((Math.min(...S.map(x=>x[1]))-4)/20)*20,hi=Math.ceil((Math.max(...S.map(x=>x[1]))+4)/20)*20,X=t=>L+(W-L-R)*Math.max(0,Math.min(1,t/x1)),Y=v=>T+(HT-T-B)*(1-(v-lo)/(hi-lo));
+    const g=sv('svg',{viewBox:`0 0 ${W} ${HT}`,class:'chart',role:'img','aria-label':`Heart rate over time, average ${H.avg}, highest ${H.max}`});
+    p.forEach((b,i)=>{const a=X(b.from),z=X(b.to);if(i&&a>L)g.append(sv('line',{x1:a,x2:a,y1:T-14,y2:HT-B,class:'cut'}));if(z-a>short[b.type].length*11+8)g.append(sv('text',{x:a+5,y:18},short[b.type]))});
+    for(let v=lo;v<=hi;v+=hi-lo>80?40:20)g.append(sv('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),class:'grid'}),sv('text',{x:L-6,y:Y(v)+5,'text-anchor':'end'},v));
+    const st=x1>5400?1800:x1>2400?900:x1>900?300:60;for(let t=0;t<=x1;t+=st)g.append(sv('text',{x:X(t),y:HT-6,'text-anchor':t?X(t)>W-40?'end':'middle':'start'},t/60+(t?'':' min')));
+    const gap=Math.max(30,x1/S.length*4);g.append(sv('path',{class:'hr',d:S.map((q,i)=>(i&&q[0]-S[i-1][0]<gap?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('')}));
+    const cur=sv('line',{y1:T,y2:HT-B,class:'cur',visibility:'hidden'}),dot=sv('circle',{r:5,class:'dot',visibility:'hidden'}),tip=h('p',{class:'soft small tip'},'Touch the line to read a value.');g.append(cur,dot);
+    const move=ev=>{const b=g.getBoundingClientRect(),t=((ev.clientX-b.left)/b.width*W-L)/(W-L-R)*x1,q=S.reduce((a,c)=>Math.abs(c[0]-t)<Math.abs(a[0]-t)?c:a);for(const[k,v]of[['x1',X(q[0])],['x2',X(q[0])],['visibility','visible']])cur.setAttribute(k,v);dot.setAttribute('cx',X(q[0]));dot.setAttribute('cy',Y(q[1]));dot.setAttribute('visibility','visible');tip.textContent=`${clock(q[0])}: ${q[1]} bpm`};
+    g.addEventListener('pointermove',move);g.addEventListener('pointerdown',move);out.push(g,tip)}
+  if(H.calories)out.push(h('p',{class:'soft small'},`${H.calories} kcal, as counted by your watch`));return out}
+function entry(e){const yoga=!!e.session;open(e.name,h('p',{class:'soft'},`${new Date(e.start).toLocaleString([],{dateStyle:'full',timeStyle:'short'})}`),h('p',{style:{marginTop:'8px'}},yoga?`${Math.round(e.seconds/60)} of ${Math.round(e.planned/60)} min, ${ENERGY[e.energy].toLowerCase()} energy`+(e.complete?'':', ended early'):`${Math.round(e.seconds/60)} min, imported`),
+  heart(e),h('h2',{},'How you felt'),h('p',{},e.feel!=null?FEEL[e.feel]:'Not answered'),h('h2',{},'What hurt'),h('p',{},e.hurts?e.hurts.length?e.hurts.map(k=>HURTS[k]).join(', '):'Nothing':'Not answered'),e.note?[h('h2',{},'Note'),h('p',{},e.note)]:null,
+  yoga?[h('h2',{},'Positions'),h('p',{},e.positions.map(p=>p.name).join(', ')||'None finished')]:null,
+  h('div',{class:'row wrap',style:{marginTop:'22px'}},yoga?h('button',{class:'btn main',type:'button',onclick:async()=>{const s=await db.get('sessions',e.session);if(!s){toast('This session is no longer on this device.');return}picked=s;tab='run';dlg.close()}},'Do it again'):null,h('button',{class:'btn',type:'button',onclick:()=>ask(e)},yoga?'Change answers':'Add how you felt'),
     h('button',{class:'btn bad',type:'button',onclick:()=>sure('Delete this entry?','Delete',async()=>{await db.del('history',e.id);gh.remember(e.id);gh.sync();show()})},'Delete')))}
 
 /* ---------- settings ---------- */
