@@ -6,7 +6,7 @@
  "name": "Warrior one",
  "sanskrit": "Virabhadrasana I",
  "kind": "strength",
- "effort": 3,
+ "effort": 4,
  "blocks": [
   "practice"
  ],
@@ -27,6 +27,11 @@
   "blood-pressure",
   "ankle"
  ],
+ "posture": "stand",
+ "spine": "back",
+ "deep": false,
+ "easier": "low-lunge",
+ "harder": null,
  "shows": "right",
  "sources": [
   {

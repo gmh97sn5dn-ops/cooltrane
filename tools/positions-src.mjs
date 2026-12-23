@@ -60,4 +60,18 @@ p('legs-up-wall','Legs up the wall','Viparita Karani','rest',1,['practice','clos
 p('constructive-rest','Belly breathing','Constructive rest','rest',1,['warmup','close'],120,false,'Slows the breath and lets the back settle.','Lie on your back with your knees bent and your hands on your belly. Breathe in and feel your hands rise. Make the breath out longer.',['stress','low-back'],['pregnancy'],['yjCorpse','nccih'],['low-back']);
 p('meditation','Seated meditation','Dhyana','rest',1,['close'],300,false,'Quiet attention after moving.','Sit comfortably, on a cushion or a chair. Rest your attention on the breath. When your mind wanders, simply come back.',['stress'],['knee'],['yjEasy'],['stress']);
 p('savasana','Savasana','Savasana','rest',1,['close'],1200,false,'Deep rest, so that the practice can sink in.','Lie on your back with your legs apart and your palms up. Put a rolled blanket under your knees if your back is sore. Do nothing.',['stress'],['pregnancy'],['yjCorpse','nccih']);
+/* Facts for timing, warnings and automatic changes. Meaning: see FORMAT.md. All of this is our own judgement.
+   id: [posture, strength 1-5, spine, easier, harder] */
+const F={
+ 'easy-seat':['sit',1],'seated-side-bend':['sit',2,'side'],'cat-cow':['fours',2,'neutral'],'childs-pose':['fours',1,'forward','','puppy'],
+ 'puppy':['fours',2,'back','childs-pose','downward-dog'],'mountain':['stand',1],'upward-salute':['stand',2],'standing-forward-fold':['fold',2,'forward','','downward-dog'],
+ 'half-lift':['fold',2,'neutral','','chair'],'downward-dog':['hands',3,'forward','puppy','plank'],'plank':['hands',5,'neutral','bird-dog'],'cobra':['prone',3,'back','sphinx','locust'],
+ 'sphinx':['prone',2,'back','','cobra'],'locust':['prone',4,'back','sphinx'],'bird-dog':['fours',3,'neutral','cat-cow','plank'],'low-lunge':['lunge',2,'back','','warrior-1'],
+ 'warrior-1':['stand',4,'back','low-lunge'],'warrior-2':['stand',4,'neutral','triangle'],'side-angle':['stand',4,'side','triangle'],'triangle':['stand',3,'side','standing-forward-fold','side-angle'],
+ 'chair':['stand',4,'neutral','half-lift'],'tree':['stand',3,'neutral','mountain'],'garland':['fold',3,'neutral','bound-angle','chair'],'bridge':['supine',3,'back','constructive-rest'],
+ 'boat':['sit',5,'neutral','staff'],'staff':['sit',2,'neutral','','boat'],'seated-forward-fold':['sit',2,'forward'],'bound-angle':['sit',1,'neutral','','garland'],
+ 'pigeon':['fours',2,'forward','reclined-figure-four'],'knees-to-chest':['supine',1,'forward'],'reclined-figure-four':['supine',2,'neutral','','pigeon'],'reclined-hamstring':['supine',2],
+ 'happy-baby':['supine',2,'forward'],'supine-twist':['supine',2,'twist'],'legs-up-wall':['supine',1],'constructive-rest':['supine',1,'neutral','','bridge'],'meditation':['sit',1],'savasana':['supine',1]};
+const DEEP=new Set(['standing-forward-fold','seated-forward-fold']);
+for(const p of P){const[posture,effort,spine='neutral',easier='',harder='']=F[p.id];Object.assign(p,{posture,effort,spine,deep:DEEP.has(p.id),easier:easier||null,harder:harder||null})}
 export const POSITIONS=P;

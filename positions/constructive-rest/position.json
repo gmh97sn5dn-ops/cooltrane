@@ -22,6 +22,11 @@
  "avoid": [
   "pregnancy"
  ],
+ "posture": "supine",
+ "spine": "neutral",
+ "deep": false,
+ "easier": null,
+ "harder": "bridge",
  "sources": [
   {
    "title": "Yoga Journal: Corpse pose",

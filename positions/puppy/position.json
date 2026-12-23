@@ -6,7 +6,7 @@
  "name": "Puppy pose",
  "sanskrit": "Uttana Shishosana",
  "kind": "stretch",
- "effort": 1,
+ "effort": 2,
  "blocks": [
   "warmup",
   "practice"
@@ -23,6 +23,11 @@
   "shoulder",
   "knee"
  ],
+ "posture": "fours",
+ "spine": "back",
+ "deep": false,
+ "easier": "childs-pose",
+ "harder": "downward-dog",
  "sources": [],
  "ownJudgement": [
   "shoulders",

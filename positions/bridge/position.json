@@ -6,7 +6,7 @@
  "name": "Bridge",
  "sanskrit": "Setu Bandha Sarvangasana",
  "kind": "strength",
- "effort": 2,
+ "effort": 3,
  "blocks": [
   "practice"
  ],
@@ -24,6 +24,11 @@
   "neck",
   "shoulder"
  ],
+ "posture": "supine",
+ "spine": "back",
+ "deep": false,
+ "easier": "constructive-rest",
+ "harder": null,
  "sources": [
   {
    "title": "Yoga Journal: Bridge pose",

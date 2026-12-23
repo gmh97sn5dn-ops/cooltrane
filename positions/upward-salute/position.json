@@ -6,7 +6,7 @@
  "name": "Upward salute",
  "sanskrit": "Urdhva Hastasana",
  "kind": "mobility",
- "effort": 1,
+ "effort": 2,
  "blocks": [
   "warmup"
  ],
@@ -22,6 +22,11 @@
   "shoulder",
   "neck"
  ],
+ "posture": "stand",
+ "spine": "neutral",
+ "deep": false,
+ "easier": null,
+ "harder": null,
  "sources": [
   {
    "title": "Cleveland Clinic: Sun salutations",

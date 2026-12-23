@@ -29,7 +29,7 @@ export function intensity(list,energy){const w=list.reduce((s,u)=>s+weight(u,ene
 export function plan(session,minutes=session.minutes,energy=session.energy){
   const total=Math.max(MINUTES_MIN,Math.round(minutes))*60, P=session.positions, by=t=>session.blocks.filter(b=>b.type===t);
   const practice=by('practice'), pu=practice.flatMap(b=>units(b.items,P));
-  let warm=Math.round((WARM_MIN+(intensity(pu,energy)-1)/1.6*(WARM_MAX-WARM_MIN))/30)*30;
+  let warm=Math.round((WARM_MIN+(intensity(pu,energy)-1)/3*(WARM_MAX-WARM_MIN))/30)*30;
   warm=Math.max(WARM_MIN,Math.min(warm,WARM_MAX,total-REST-PRACTICE_MIN));
   const work=total-REST-warm, blocks=[];
   const add=(type,title,r)=>blocks.push({type,title,seconds:r.steps.reduce((s,x)=>s+x.transition+x.hold,0),...r});

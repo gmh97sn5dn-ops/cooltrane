@@ -6,7 +6,7 @@
  "name": "Warrior two",
  "sanskrit": "Virabhadrasana II",
  "kind": "strength",
- "effort": 3,
+ "effort": 4,
  "blocks": [
   "practice"
  ],
@@ -26,6 +26,11 @@
   "blood-pressure",
   "ankle"
  ],
+ "posture": "stand",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "triangle",
+ "harder": null,
  "shows": "left",
  "sources": [
   {

@@ -6,7 +6,7 @@
  "name": "Happy baby",
  "sanskrit": "Ananda Balasana",
  "kind": "stretch",
- "effort": 1,
+ "effort": 2,
  "blocks": [
   "practice"
  ],
@@ -25,6 +25,11 @@
   "neck",
   "pregnancy"
  ],
+ "posture": "supine",
+ "spine": "forward",
+ "deep": false,
+ "easier": null,
+ "harder": null,
  "sources": [
   {
    "title": "Yoga Journal: Happy baby pose",

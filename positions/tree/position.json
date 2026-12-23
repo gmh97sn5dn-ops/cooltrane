@@ -6,7 +6,7 @@
  "name": "Tree pose",
  "sanskrit": "Vrikshasana",
  "kind": "strength",
- "effort": 2,
+ "effort": 3,
  "blocks": [
   "practice"
  ],
@@ -24,6 +24,11 @@
   "blood-pressure",
   "ankle"
  ],
+ "posture": "stand",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "mountain",
+ "harder": null,
  "shows": "left",
  "sources": [
   {

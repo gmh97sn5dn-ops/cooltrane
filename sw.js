@@ -1,11 +1,11 @@
-/* Keeps the app available offline and delivers new versions. To release: change VERSION here and in app.js to the same value.
+/* Keeps the app available offline and delivers new versions. To release: change VERSION here and in version.js to the same value.
    Sessions are not cached here: the app stores the ones you choose. */
-const VERSION='0.2.1',PREFIX='cooltrane-',CACHE=PREFIX+VERSION;
-const FILES=['index.html','style.css','app.js','plan.js','store.js','sound.js','sync.js','import.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','positions/index.json','positions/audio.json','cues/index.json'];
+const VERSION='0.3.0',PREFIX='cooltrane-',CACHE=PREFIX+VERSION;
+const FILES=['index.html','style.css','app.js','ui.js','catalog.js','body.js','build.js','session.js','settings.js','version.js','player.js','plan.js','store.js','sound.js','sync.js','import.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','positions/index.json','positions/audio.json','cues/index.json'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const get=async f=>{const r=await fetch(f+'?v='+VERSION,{cache:'reload'});if(!r.ok)throw Error(f);return r};
   const got=await Promise.all(FILES.map(async f=>[f,await get(f)]));
-  if(!(await got.find(x=>x[0]==='app.js')[1].clone().text()).includes("VERSION='"+VERSION+"'"))throw Error('app.js is not updated yet'); // the browser tries again later
+  if(!(await got.find(x=>x[0]==='version.js')[1].clone().text()).includes("VERSION='"+VERSION+"'"))throw Error('version.js is not updated yet'); // the browser tries again later
   const c=await caches.open(CACHE);for(const[f,r]of got)await c.put(f,r);
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(PREFIX)&&k!==CACHE)await caches.delete(k);await clients.claim()})()));

@@ -20,6 +20,11 @@
  "avoid": [
   "knee"
  ],
+ "posture": "sit",
+ "spine": "neutral",
+ "deep": false,
+ "easier": null,
+ "harder": null,
  "sources": [
   {
    "title": "Yoga Journal: Easy pose",

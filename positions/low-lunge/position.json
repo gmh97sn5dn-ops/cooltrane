@@ -22,6 +22,11 @@
  "avoid": [
   "knee"
  ],
+ "posture": "lunge",
+ "spine": "back",
+ "deep": false,
+ "easier": null,
+ "harder": "warrior-1",
  "shows": "right",
  "sources": [
   {

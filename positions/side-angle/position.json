@@ -6,7 +6,7 @@
  "name": "Side angle",
  "sanskrit": "Utthita Parsvakonasana",
  "kind": "strength",
- "effort": 3,
+ "effort": 4,
  "blocks": [
   "practice"
  ],
@@ -24,6 +24,11 @@
   "knee",
   "neck"
  ],
+ "posture": "stand",
+ "spine": "side",
+ "deep": false,
+ "easier": "triangle",
+ "harder": null,
  "shows": "left",
  "sources": [
   {

@@ -19,6 +19,6 @@ The app and the public sessions live here. Personal sessions and history stay on
 
 **Add a session.** Add it to `tools/sessions-src.mjs` and run `node tools/build.mjs`.
 
-**Release.** Change `VERSION` in `app.js` and `sw.js` to the same value.
+**Release.** Change `VERSION` in `version.js` and `sw.js` to the same value.
 
 Tags for body areas and cautions list their sources in each `position.json`; `ownJudgement` marks tags without one. Not medical advice. Voice: Kokoro-82M (Apache-2.0).

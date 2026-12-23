@@ -6,7 +6,7 @@
  "name": "Cobra",
  "sanskrit": "Bhujangasana",
  "kind": "strength",
- "effort": 2,
+ "effort": 3,
  "blocks": [
   "practice"
  ],
@@ -23,6 +23,11 @@
   "low-back",
   "wrist"
  ],
+ "posture": "prone",
+ "spine": "back",
+ "deep": false,
+ "easier": "sphinx",
+ "harder": "locust",
  "sources": [
   {
    "title": "Yoga Journal: Cobra pose",

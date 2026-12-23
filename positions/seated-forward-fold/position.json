@@ -6,7 +6,7 @@
  "name": "Seated forward fold",
  "sanskrit": "Paschimottanasana",
  "kind": "stretch",
- "effort": 1,
+ "effort": 2,
  "blocks": [
   "practice"
  ],
@@ -27,6 +27,11 @@
   "eyes",
   "pregnancy"
  ],
+ "posture": "sit",
+ "spine": "forward",
+ "deep": true,
+ "easier": null,
+ "harder": null,
  "sources": [
   {
    "title": "Yoga Journal: Seated forward bend",

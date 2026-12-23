@@ -6,7 +6,7 @@
  "name": "Seated side bend",
  "sanskrit": "Parsva Sukhasana",
  "kind": "stretch",
- "effort": 1,
+ "effort": 2,
  "blocks": [
   "warmup"
  ],
@@ -21,6 +21,11 @@
  "avoid": [
   "knee"
  ],
+ "posture": "sit",
+ "spine": "side",
+ "deep": false,
+ "easier": null,
+ "harder": null,
  "shows": "right",
  "sources": [
   {

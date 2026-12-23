@@ -6,7 +6,7 @@
  "name": "Plank",
  "sanskrit": "Phalakasana",
  "kind": "strength",
- "effort": 3,
+ "effort": 5,
  "blocks": [
   "practice"
  ],
@@ -22,6 +22,11 @@
   "wrist",
   "shoulder"
  ],
+ "posture": "hands",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "bird-dog",
+ "harder": null,
  "sources": [
   {
    "title": "Yoga Journal: Plank pose",

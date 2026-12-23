@@ -6,7 +6,7 @@
  "name": "Triangle",
  "sanskrit": "Utthita Trikonasana",
  "kind": "stretch",
- "effort": 2,
+ "effort": 3,
  "blocks": [
   "practice"
  ],
@@ -26,6 +26,11 @@
   "blood-pressure",
   "headache"
  ],
+ "posture": "stand",
+ "spine": "side",
+ "deep": false,
+ "easier": "standing-forward-fold",
+ "harder": "side-angle",
  "shows": "left",
  "sources": [
   {

@@ -24,6 +24,11 @@
  "avoid": [
   "knee"
  ],
+ "posture": "fours",
+ "spine": "forward",
+ "deep": false,
+ "easier": null,
+ "harder": "puppy",
  "sources": [
   {
    "title": "Cleveland Clinic: Child's pose",

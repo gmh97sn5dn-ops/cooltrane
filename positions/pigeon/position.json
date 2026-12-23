@@ -21,6 +21,11 @@
  "avoid": [
   "knee"
  ],
+ "posture": "fours",
+ "spine": "forward",
+ "deep": false,
+ "easier": "reclined-figure-four",
+ "harder": null,
  "shows": "right",
  "sources": [
   {
