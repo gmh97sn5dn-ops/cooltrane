@@ -1,0 +1,54 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "knee-rolls",
+ "name": "Knee rolls",
+ "sanskrit": "",
+ "kind": "mobility",
+ "effort": 1,
+ "blocks": [
+  "warmup"
+ ],
+ "seconds": 45,
+ "sided": false,
+ "what": "Loosens the lower back and the hips.",
+ "how": "Lie on your back with your knees bent and your arms out. Let both knees roll slowly from side to side. Keep your shoulders on the mat.",
+ "helps": [
+  "low-back",
+  "hips"
+ ],
+ "avoid": [
+  "pregnancy"
+ ],
+ "posture": "supine",
+ "spine": "twist",
+ "deep": false,
+ "easier": null,
+ "harder": "supine-twist",
+ "sources": [
+  {
+   "title": "Cambridge University Hospitals NHS: Back mobility exercises",
+   "url": "https://www.cuh.nhs.uk/patient-information/back-mobility-exercises/"
+  },
+  {
+   "title": "Cleveland Clinic: Exercises for low back pain",
+   "url": "https://health.clevelandclinic.org/exercises-and-stretches-for-low-back-pain/"
+  },
+  {
+   "title": "NCCIH (US National Institutes of Health): Yoga, effectiveness and safety",
+   "url": "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety"
+  }
+ ],
+ "ownJudgement": [
+  "hips"
+ ],
+ "images": [
+  "1.svg",
+  "2.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

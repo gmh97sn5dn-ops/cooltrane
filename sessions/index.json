@@ -9,7 +9,7 @@
    "minutes": 45,
    "energy": "low",
    "file": "gentle-back-care.json",
-   "bytes": 110671,
+   "bytes": 110725,
    "helps": [
     "low-back",
     "hips",
@@ -45,7 +45,7 @@
    "minutes": 40,
    "energy": "medium",
    "file": "shoulders-and-neck.json",
-   "bytes": 107361,
+   "bytes": 107427,
    "helps": [
     "shoulders",
     "upper-back",
@@ -77,7 +77,7 @@
    "minutes": 50,
    "energy": "medium",
    "file": "hips-and-legs.json",
-   "bytes": 118557,
+   "bytes": 118582,
    "helps": [
     "shoulders",
     "hamstrings",
@@ -113,7 +113,7 @@
    "minutes": 60,
    "energy": "high",
    "file": "strong-standing-flow.json",
-   "bytes": 176317,
+   "bytes": 176384,
    "helps": [
     "shoulders",
     "hamstrings",
@@ -160,7 +160,7 @@
    "minutes": 35,
    "energy": "low",
    "file": "short-evening-wind-down.json",
-   "bytes": 78190,
+   "bytes": 78246,
    "helps": [
     "hips",
     "low-back",

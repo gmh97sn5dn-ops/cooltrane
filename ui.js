@@ -40,7 +40,7 @@ export function sure(q,yes,then){open(q,h('div',{class:'row wrap'},h('button',{c
 export const sessItem=(s,sub,onclick,p)=>h('li',{},h('button',{class:'sess',type:'button',onclick},p?pic(p):null,h('span',{class:'grow'},h('b',{},s.name),h('span',{class:'soft small'},sub))));
 export const face=s=>{const items=s.blocks.find(b=>b.type==='practice').items;return s.positions[items[Math.min(1,items.length-1)].position]};
 export function about(p){const full=about.lib?.[p.id]||p,src=full.sources||[];
-  open(p.name,pic(p,'hero'),h('p',{class:'soft'},`${p.sanskrit}, ${EFFORT[p.effort].toLowerCase()}`),h('p',{style:{marginTop:'10px'}},p.what),h('p',{style:{marginTop:'10px'}},p.how),
+  open(p.name,pic(p,'hero'),h('p',{class:'soft'},p.sanskrit?`${p.sanskrit}, ${EFFORT[p.effort].toLowerCase()}`:EFFORT[p.effort]),h('p',{style:{marginTop:'10px'}},p.what),h('p',{style:{marginTop:'10px'}},p.how),
     h('h2',{},'Works on'),h('div',{},p.helps.map(k=>h('span',{class:'tag'},AREAS[k]||k))),p.avoid.length?[h('h2',{},'Take care or skip with'),h('div',{},p.avoid.map(k=>h('span',{class:'tag care'},CAUTIONS[k]||k)))]:null,
     h('h2',{},'Sources'),src.length?h('ul',{class:'src'},src.map(link)):h('p',{class:'soft'},'No page backs these tags yet.'),
     full.ownJudgement?.length?h('p',{class:'soft small'},`Not from a source, our own judgement: ${full.ownJudgement.map(k=>AREAS[k]||CAUTIONS[k]).join(', ')}.`):null,h('p',{class:'soft small',style:{marginTop:'10px'}},'How strong a position is, is our own estimate. This is general information, not medical advice.'))}

@@ -1,0 +1,56 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "pyramid",
+ "name": "Pyramid pose",
+ "sanskrit": "Parsvottanasana",
+ "kind": "stretch",
+ "effort": 2,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 40,
+ "sided": true,
+ "what": "Stretches the back of the front leg and the hips.",
+ "how": "Step one foot back and keep both legs almost straight. Hinge forward over the front leg with a flat back. Rest your hands on blocks or your shin.",
+ "helps": [
+  "hamstrings",
+  "hips",
+  "legs",
+  "shoulders"
+ ],
+ "avoid": [
+  "low-back",
+  "blood-pressure",
+  "eyes"
+ ],
+ "posture": "stand",
+ "spine": "forward",
+ "deep": true,
+ "easier": "half-split",
+ "harder": "revolved-triangle",
+ "shows": "right",
+ "sources": [
+  {
+   "title": "Yoga Journal: Pyramid pose",
+   "url": "https://www.yogajournal.com/poses/intense-side-stretch-pose/"
+  },
+  {
+   "title": "Cleveland Clinic: Yoga poses for flexibility",
+   "url": "https://health.clevelandclinic.org/yoga-poses-improve-flexibility"
+  }
+ ],
+ "ownJudgement": [
+  "low-back",
+  "blood-pressure",
+  "eyes"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

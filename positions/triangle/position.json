@@ -29,7 +29,7 @@
  "posture": "stand",
  "spine": "side",
  "deep": false,
- "easier": "standing-forward-fold",
+ "easier": "supported-triangle",
  "harder": "side-angle",
  "shows": "left",
  "sources": [

@@ -1,0 +1,47 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "side-lying-stretch",
+ "name": "Side stretch over a cushion",
+ "sanskrit": "",
+ "kind": "rest",
+ "effort": 1,
+ "blocks": [
+  "warmup",
+  "practice",
+  "close"
+ ],
+ "seconds": 60,
+ "sided": true,
+ "what": "Opens the side of the body while you rest.",
+ "how": "Lie on your side with a firm cushion or rolled blanket under your waist. Stretch both arms past your head. Breathe into the upper ribs.",
+ "helps": [
+  "side-body",
+  "stress"
+ ],
+ "avoid": [
+  "shoulder",
+  "pregnancy"
+ ],
+ "posture": "supine",
+ "spine": "side",
+ "deep": false,
+ "easier": null,
+ "harder": "supported-side-bend",
+ "shows": "left",
+ "sources": [],
+ "ownJudgement": [
+  "side-body",
+  "stress",
+  "shoulder",
+  "pregnancy"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

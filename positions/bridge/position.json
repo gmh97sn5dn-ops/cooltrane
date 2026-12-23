@@ -27,8 +27,8 @@
  "posture": "supine",
  "spine": "back",
  "deep": false,
- "easier": "constructive-rest",
- "harder": null,
+ "easier": "supported-bridge",
+ "harder": "reverse-tabletop",
  "sources": [
   {
    "title": "Yoga Journal: Bridge pose",

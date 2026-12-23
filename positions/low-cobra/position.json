@@ -1,0 +1,49 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "low-cobra",
+ "name": "Low cobra",
+ "sanskrit": "",
+ "kind": "strength",
+ "effort": 2,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 25,
+ "sided": false,
+ "what": "The light version of cobra. Wakes up the upper back.",
+ "how": "Lie on your front with your hands beside your ribs. Lift only your head and chest, a hand high. Keep almost no weight in your hands.",
+ "helps": [
+  "upper-back",
+  "low-back",
+  "chest"
+ ],
+ "avoid": [
+  "low-back"
+ ],
+ "posture": "prone",
+ "spine": "back",
+ "deep": false,
+ "easier": "sphinx",
+ "harder": "cobra",
+ "sources": [
+  {
+   "title": "Yoga Journal: Cobra pose",
+   "url": "https://www.yogajournal.com/poses/cobra-pose-2/"
+  },
+  {
+   "title": "Cleveland Clinic: Yoga for beginners",
+   "url": "https://health.clevelandclinic.org/yoga-for-beginners"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

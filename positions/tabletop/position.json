@@ -1,0 +1,48 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "tabletop",
+ "name": "Tabletop",
+ "sanskrit": "Bharmanasana",
+ "kind": "mobility",
+ "effort": 1,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 20,
+ "sided": false,
+ "what": "The neutral start for everything on hands and knees.",
+ "how": "Place your hands under your shoulders and your knees under your hips. Keep your back long and your belly lightly active. Look at the floor.",
+ "helps": [
+  "core",
+  "upper-back"
+ ],
+ "avoid": [
+  "wrist",
+  "knee"
+ ],
+ "posture": "fours",
+ "spine": "neutral",
+ "deep": false,
+ "easier": null,
+ "harder": "bird-dog",
+ "sources": [
+  {
+   "title": "Cleveland Clinic: Yoga poses for core strength",
+   "url": "https://health.clevelandclinic.org/yoga-poses-that-can-strengthen-your-core-muscles"
+  }
+ ],
+ "ownJudgement": [
+  "upper-back",
+  "wrist"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

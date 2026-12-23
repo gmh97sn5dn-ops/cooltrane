@@ -27,7 +27,7 @@
  "posture": "fours",
  "spine": "forward",
  "deep": false,
- "easier": null,
+ "easier": "supported-childs-pose",
  "harder": "puppy",
  "sources": [
   {

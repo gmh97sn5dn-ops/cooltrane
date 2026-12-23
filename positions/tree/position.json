@@ -27,8 +27,8 @@
  "posture": "stand",
  "spine": "neutral",
  "deep": false,
- "easier": "mountain",
- "harder": null,
+ "easier": "kickstand-tree",
+ "harder": "warrior-3",
  "shows": "left",
  "sources": [
   {

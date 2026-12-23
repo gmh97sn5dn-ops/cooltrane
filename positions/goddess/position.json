@@ -1,0 +1,47 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "goddess",
+ "name": "Goddess pose",
+ "sanskrit": "Utkata Konasana",
+ "kind": "strength",
+ "effort": 3,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 35,
+ "sided": false,
+ "what": "Strengthens thighs and buttocks and opens the hips.",
+ "how": "Take a wide stance with your toes turned out. Bend your knees in line with your toes. Bend your elbows and spread your fingers.",
+ "helps": [
+  "hips",
+  "glutes",
+  "legs",
+  "calves"
+ ],
+ "avoid": [
+  "knee"
+ ],
+ "posture": "stand",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "garland",
+ "harder": "warrior-2",
+ "sources": [
+  {
+   "title": "Liforme: Goddess pose",
+   "url": "https://liforme.com/blogs/blog/how-to-do-goddess-pose-utkata-konasana"
+  }
+ ],
+ "ownJudgement": [
+  "knee"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

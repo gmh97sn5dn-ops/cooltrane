@@ -1,0 +1,48 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "forearm-plank",
+ "name": "Forearm plank",
+ "sanskrit": "Makara Adho Mukha Svanasana",
+ "kind": "strength",
+ "effort": 4,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 30,
+ "sided": false,
+ "what": "Strengthens the whole core and is kinder to the wrists than plank.",
+ "how": "Place your elbows under your shoulders and step your feet back. Make one straight line. Lower your knees if your back sags.",
+ "helps": [
+  "core",
+  "arms",
+  "legs"
+ ],
+ "avoid": [
+  "low-back",
+  "neck",
+  "shoulder"
+ ],
+ "posture": "hands",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "kneeling-plank",
+ "harder": "plank",
+ "sources": [
+  {
+   "title": "Art of Living: Dolphin plank pose",
+   "url": "https://www.artofliving.org/in-en/yoga/yoga-poses/makara-adho-mukha-svanasana-dolphin-plank-pose"
+  }
+ ],
+ "ownJudgement": [
+  "shoulder"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

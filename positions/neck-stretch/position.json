@@ -1,0 +1,56 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "neck-stretch",
+ "name": "Neck side stretch",
+ "sanskrit": "",
+ "kind": "mobility",
+ "effort": 1,
+ "blocks": [
+  "warmup"
+ ],
+ "seconds": 40,
+ "sided": false,
+ "what": "Eases the sides of the neck.",
+ "how": "Sit tall and let one ear sink towards the shoulder. Reach the opposite hand towards the floor. Change sides slowly and do not pull on your head.",
+ "helps": [
+  "shoulders",
+  "upper-back"
+ ],
+ "avoid": [
+  "neck"
+ ],
+ "posture": "sit",
+ "spine": "side",
+ "deep": false,
+ "easier": null,
+ "harder": null,
+ "sources": [
+  {
+   "title": "Cleveland Clinic: Exercises for better posture",
+   "url": "https://health.clevelandclinic.org/posture-exercises"
+  },
+  {
+   "title": "Cleveland Clinic: Yoga poses for flexibility",
+   "url": "https://health.clevelandclinic.org/yoga-poses-improve-flexibility"
+  },
+  {
+   "title": "YogaEasy: A gentle yoga warm-up",
+   "url": "https://www.yogaeasy.com/artikel/a-gentle-yoga-warm-up"
+  }
+ ],
+ "ownJudgement": [
+  "shoulders",
+  "upper-back",
+  "neck"
+ ],
+ "images": [
+  "1.svg",
+  "2.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

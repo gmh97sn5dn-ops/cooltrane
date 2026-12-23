@@ -1,0 +1,56 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "three-legged-dog",
+ "name": "Three-legged dog",
+ "sanskrit": "Eka Pada Adho Mukha Svanasana",
+ "kind": "strength",
+ "effort": 4,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 25,
+ "sided": true,
+ "what": "Strengthens arms and shoulders and opens the lifted hip.",
+ "how": "From downward dog, lift one leg back and up. Keep both hands pressing evenly. Keep your hips level or let the lifted hip open.",
+ "helps": [
+  "shoulders",
+  "hamstrings",
+  "hips",
+  "core"
+ ],
+ "avoid": [
+  "wrist",
+  "shoulder",
+  "blood-pressure",
+  "eyes"
+ ],
+ "posture": "hands",
+ "spine": "forward",
+ "deep": false,
+ "easier": "downward-dog",
+ "harder": "plank",
+ "shows": "right",
+ "sources": [
+  {
+   "title": "Yoga Journal: Downward-facing dog",
+   "url": "https://www.yogajournal.com/poses/types/downward-facing-dog/"
+  },
+  {
+   "title": "Jasien et al. 2015, PLoS ONE: Eye pressure in four common yoga positions",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4689525"
+  }
+ ],
+ "ownJudgement": [
+  "hips",
+  "core"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

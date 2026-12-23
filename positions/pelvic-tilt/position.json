@@ -1,0 +1,52 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "pelvic-tilt",
+ "name": "Pelvic tilts",
+ "sanskrit": "",
+ "kind": "mobility",
+ "effort": 1,
+ "blocks": [
+  "warmup"
+ ],
+ "seconds": 45,
+ "sided": false,
+ "what": "Wakes up the lower back and the deep belly muscles.",
+ "how": "Lie on your back with your knees bent. Breathe out and press your lower back towards the mat. Breathe in and let it lift again.",
+ "helps": [
+  "low-back",
+  "core"
+ ],
+ "avoid": [
+  "pregnancy"
+ ],
+ "posture": "supine",
+ "spine": "neutral",
+ "deep": false,
+ "easier": null,
+ "harder": "bridge",
+ "sources": [
+  {
+   "title": "Cleveland Clinic: Exercises for better posture",
+   "url": "https://health.clevelandclinic.org/posture-exercises"
+  },
+  {
+   "title": "Cambridge University Hospitals NHS: Back mobility exercises",
+   "url": "https://www.cuh.nhs.uk/patient-information/back-mobility-exercises/"
+  },
+  {
+   "title": "NCCIH (US National Institutes of Health): Yoga, effectiveness and safety",
+   "url": "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg",
+  "2.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

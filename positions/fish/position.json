@@ -1,0 +1,49 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "fish",
+ "name": "Fish pose",
+ "sanskrit": "Matsyasana",
+ "kind": "stretch",
+ "effort": 3,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 30,
+ "sided": false,
+ "what": "Opens the chest and throat. A counter-stretch after folds.",
+ "how": "Lie on your back with your forearms close to your body. Press into your elbows and lift your chest. Keep almost no weight on your head.",
+ "helps": [
+  "chest",
+  "shoulders",
+  "upper-back"
+ ],
+ "avoid": [
+  "neck",
+  "low-back",
+  "blood-pressure",
+  "headache"
+ ],
+ "posture": "supine",
+ "spine": "back",
+ "deep": false,
+ "easier": "supported-fish",
+ "harder": null,
+ "sources": [
+  {
+   "title": "Art of Living: Fish pose",
+   "url": "https://www.artofliving.org/in-en/yoga/yoga-poses/matsyasana-fish-pose"
+  }
+ ],
+ "ownJudgement": [
+  "upper-back"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

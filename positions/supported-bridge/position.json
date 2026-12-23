@@ -1,0 +1,51 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "supported-bridge",
+ "name": "Supported bridge",
+ "sanskrit": "Salamba Setu Bandha",
+ "kind": "rest",
+ "effort": 1,
+ "blocks": [
+  "warmup",
+  "practice",
+  "close"
+ ],
+ "seconds": 60,
+ "sided": false,
+ "what": "The light version of bridge. A block carries your hips.",
+ "how": "Lie on your back with your knees bent. Lift your hips and slide a block or firm cushion under them. Let your weight rest on it.",
+ "helps": [
+  "low-back",
+  "hip-flexors",
+  "chest"
+ ],
+ "avoid": [
+  "neck",
+  "pregnancy"
+ ],
+ "posture": "supine",
+ "spine": "back",
+ "deep": false,
+ "easier": null,
+ "harder": "bridge",
+ "sources": [
+  {
+   "title": "Yoga Journal: Bridge pose",
+   "url": "https://www.yogajournal.com/poses/bridge-pose/"
+  },
+  {
+   "title": "NCCIH (US National Institutes of Health): Yoga, effectiveness and safety",
+   "url": "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

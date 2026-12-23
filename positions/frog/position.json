@@ -1,0 +1,46 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "frog",
+ "name": "Frog pose",
+ "sanskrit": "Mandukasana",
+ "kind": "stretch",
+ "effort": 3,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 45,
+ "sided": false,
+ "what": "A deep stretch for the inner thighs and hips.",
+ "how": "From hands and knees, slide your knees apart. Lower to your forearms and move your hips back. Go only as wide as feels easy.",
+ "helps": [
+  "hips"
+ ],
+ "avoid": [
+  "knee",
+  "low-back"
+ ],
+ "posture": "fours",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "bound-angle",
+ "harder": null,
+ "sources": [
+  {
+   "title": "Cleveland Clinic: Hip-opener stretches",
+   "url": "https://health.clevelandclinic.org/yoga-poses-that-can-stretch-your-hip-muscles/"
+  }
+ ],
+ "ownJudgement": [
+  "knee",
+  "low-back"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

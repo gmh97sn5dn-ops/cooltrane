@@ -1,0 +1,52 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "camel",
+ "name": "Camel",
+ "sanskrit": "Ustrasana",
+ "kind": "stretch",
+ "effort": 3,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 30,
+ "sided": false,
+ "what": "Opens the chest, the belly and the front of the hips.",
+ "how": "Kneel with your hips above your knees and your hands on your lower back. Lift your chest and lean back a little. Reach for your heels only if it feels easy.",
+ "helps": [
+  "chest",
+  "hip-flexors",
+  "upper-back",
+  "shoulders"
+ ],
+ "avoid": [
+  "low-back",
+  "neck",
+  "ankle",
+  "wrist",
+  "blood-pressure",
+  "headache",
+  "pregnancy",
+  "knee"
+ ],
+ "posture": "fours",
+ "spine": "back",
+ "deep": true,
+ "easier": "half-camel",
+ "harder": "bow",
+ "sources": [
+  {
+   "title": "Art of Living: Camel pose",
+   "url": "https://www.artofliving.org/us-en/yoga/poses/camel-pose-ustrasana"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

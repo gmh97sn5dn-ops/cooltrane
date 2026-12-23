@@ -1,0 +1,49 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "wide-angle-seat",
+ "name": "Wide-angle seat",
+ "sanskrit": "Upavistha Konasana",
+ "kind": "stretch",
+ "effort": 2,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 60,
+ "sided": false,
+ "what": "Stretches the inner thighs and hamstrings.",
+ "how": "Sit with your legs wide and your kneecaps facing up. Walk your hands forward with a long back. Sit on a blanket if you round.",
+ "helps": [
+  "hips",
+  "hamstrings",
+  "calves",
+  "low-back"
+ ],
+ "avoid": [
+  "low-back",
+  "knee"
+ ],
+ "posture": "sit",
+ "spine": "forward",
+ "deep": true,
+ "easier": "bound-angle",
+ "harder": null,
+ "sources": [
+  {
+   "title": "YogaUOnline: Wide-angle seated forward bend",
+   "url": "https://yogauonline.com/yoga-poses/wide-angle-seated-forward-bend-pose/"
+  }
+ ],
+ "ownJudgement": [
+  "low-back",
+  "knee"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

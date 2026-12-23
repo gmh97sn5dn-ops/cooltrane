@@ -27,7 +27,7 @@
  "posture": "fold",
  "spine": "forward",
  "deep": true,
- "easier": null,
+ "easier": "wall-dog",
  "harder": "downward-dog",
  "sources": [
   {

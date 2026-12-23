@@ -1,0 +1,44 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "shoulder-rolls",
+ "name": "Shoulder rolls",
+ "sanskrit": "",
+ "kind": "mobility",
+ "effort": 1,
+ "blocks": [
+  "warmup"
+ ],
+ "seconds": 30,
+ "sided": false,
+ "what": "Loosens the shoulders and the upper back.",
+ "how": "Sit tall and lift your shoulders towards your ears. Roll them back and down in slow circles. Let your arms stay heavy.",
+ "helps": [
+  "shoulders",
+  "upper-back"
+ ],
+ "avoid": [],
+ "posture": "sit",
+ "spine": "neutral",
+ "deep": false,
+ "easier": null,
+ "harder": null,
+ "sources": [
+  {
+   "title": "Cleveland Clinic: Yoga poses for flexibility",
+   "url": "https://health.clevelandclinic.org/yoga-poses-improve-flexibility"
+  }
+ ],
+ "ownJudgement": [
+  "upper-back"
+ ],
+ "images": [
+  "1.svg",
+  "2.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

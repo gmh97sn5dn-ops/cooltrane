@@ -9,7 +9,7 @@ for(const p of POSITIONS){
   images.forEach((s,i)=>fs.writeFileSync(path.join(root,'positions',p.id,`${i+1}.svg`),s));
   const {src,own,...rest}=p;
   // Front views face you, so the picture shows the left side; side views show the right side.
-  if(p.sided)rest.shows=SHAPES[p.id][0].view==='front'&&p.id!=='seated-side-bend'?'left':'right';
+  if(p.sided)rest.shows=SHAPES[p.id][0].shows??(SHAPES[p.id][0].view==='front'&&p.id!=='seated-side-bend'?'left':'right');
   const meta={...rest,sources:src.map(k=>({title:SOURCES[k][0],url:SOURCES[k][1]})),ownJudgement:own};
   J(`positions/${p.id}/position.json`,{format:'yoga-position',version:1,discipline:'yoga',...meta,images:images.map((_,i)=>`${i+1}.svg`),audio:{name:'name.mp3',guide:null}},1);
   lib[p.id]={...meta,images};

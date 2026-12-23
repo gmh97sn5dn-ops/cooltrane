@@ -1,0 +1,51 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "half-lord-twist",
+ "name": "Seated spinal twist",
+ "sanskrit": "Ardha Matsyendrasana",
+ "kind": "stretch",
+ "effort": 2,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 40,
+ "sided": true,
+ "what": "Turns the whole spine and opens the chest.",
+ "how": "Sit with one leg folded and cross the other foot over it. Hug the raised knee and place the other hand behind you. Sit tall, then turn.",
+ "helps": [
+  "upper-back",
+  "low-back",
+  "chest",
+  "hips"
+ ],
+ "avoid": [
+  "low-back",
+  "knee",
+  "pregnancy"
+ ],
+ "posture": "sit",
+ "spine": "twist",
+ "deep": false,
+ "easier": "seated-twist",
+ "harder": "revolved-triangle",
+ "shows": "right",
+ "sources": [
+  {
+   "title": "Art of Living: Sitting half spinal twist",
+   "url": "https://www.artofliving.org/us-en/sitting-half-spinal-twist-ardha-matsyendrasana"
+  }
+ ],
+ "ownJudgement": [
+  "hips",
+  "pregnancy"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}
