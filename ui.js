@@ -2,6 +2,7 @@
 /* state.draft: session being edited. state.picked: session opened on the Run tab. nav.show(tab) redraws; app.js fills it in. */
 export const state={tab:'run',draft:null,picked:null},nav={show:async()=>{}};
 import * as db from './store.js';
+import {speak} from './sound.js';
 /* ---------- small helpers ---------- */
 export const $=s=>document.querySelector(s), view=$('#view'), dlg=$('#dlg');
 export function h(tag,props,...kids){const e=tag==='svg'?null:document.createElement(tag);
@@ -40,7 +41,7 @@ export function sure(q,yes,then){open(q,h('div',{class:'row wrap'},h('button',{c
 export const sessItem=(s,sub,onclick,p)=>h('li',{},h('button',{class:'sess',type:'button',onclick},p?pic(p):null,h('span',{class:'grow'},h('b',{},s.name),h('span',{class:'soft small'},sub))));
 export const face=s=>{const items=s.blocks.find(b=>b.type==='practice').items;return s.positions[items[Math.min(1,items.length-1)].position]};
 export function about(p){const full=about.lib?.[p.id]||p,src=full.sources||[];
-  open(p.name,pic(p,'hero'),h('p',{class:'soft'},`${p.sanskrit}, ${EFFORT[p.effort].toLowerCase()}`),h('p',{style:{marginTop:'10px'}},p.what),h('p',{style:{marginTop:'10px'}},p.how),
+  open(nameOf(p),pic(p,'hero'),h('p',{class:'soft'},`${p.sanskrit}, ${EFFORT[p.effort].toLowerCase()}`),rename(p),h('p',{style:{marginTop:'10px'}},p.what),h('p',{style:{marginTop:'10px'}},p.how),
     h('h2',{},'Works on'),h('div',{},p.helps.map(k=>h('span',{class:'tag'},AREAS[k]||k))),p.avoid.length?[h('h2',{},'Take care or skip with'),h('div',{},p.avoid.map(k=>h('span',{class:'tag care'},CAUTIONS[k]||k)))]:null,
     h('h2',{},'Sources'),src.length?h('ul',{class:'src'},src.map(link)):h('p',{class:'soft'},'No page backs these tags yet.'),
     full.ownJudgement?.length?h('p',{class:'soft small'},`Not from a source, our own judgement: ${full.ownJudgement.map(k=>AREAS[k]||CAUTIONS[k]).join(', ')}.`):null,h('p',{class:'soft small',style:{marginTop:'10px'}},'How strong a position is, is our own estimate. This is general information, not medical advice.'))}
@@ -49,3 +50,11 @@ export const day=iso=>{const d=new Date(iso),n=Math.round((new Date().setHours(0
 /* Your own name for a position, or the name from the catalogue. Always show names through this. */
 export const ownNames=()=>db.pref.get('names',{});
 export const nameOf=p=>ownNames()[p.id]?.name||p.name;
+/* What the player says: the recording, or for your own names the text for the device's voice. */
+export const spoken=p=>{const o=ownNames()[p.id];return o?.name?{text:o.say||o.name}:p.audio?.name||{text:p.name}};
+/* An empty name brings the original back. The entry stays, so that the change also reaches your other devices. */
+export function setName(id,name,say=''){const all=ownNames();all[id]={name:name.trim().slice(0,60),say:say.trim().slice(0,90),updated:new Date().toISOString()};db.pref.set('names',all);document.dispatchEvent(new CustomEvent('names',{detail:id}))}
+function rename(p){const o=ownNames()[p.id],name=h('input',{value:nameOf(p),maxlength:60}),say=h('input',{value:o?.say||'',maxlength:90,placeholder:'Only if the voice gets it wrong'}),box=h('details',{class:'rename'});
+  const save=(n,s)=>{setName(p.id,n===p.name?'':n,s);dlg.querySelector('.head h3').textContent=nameOf(p);box.replaceWith(rename(p));toast(ownNames()[p.id].name?'Name saved.':'Original name restored.')};
+  box.append(h('summary',{},'Change name'),h('label',{},'Name',name),h('label',{},'Say it as (optional)',say),h('p',{class:'soft small',style:{marginTop:'8px'}},`Original name: ${p.name}. Your own names are read by the voice of your device.`),
+    h('div',{class:'row wrap',style:{marginTop:'12px'}},h('button',{class:'btn main',type:'button',onclick:()=>save(name.value,say.value)},'Save name'),h('button',{class:'btn',type:'button',onclick:()=>{window.speechSynthesis?.cancel();speak(say.value||name.value)}},'Listen'),o?.name?h('button',{class:'btn',type:'button',onclick:()=>save('','')},'Use original'):null));return box}

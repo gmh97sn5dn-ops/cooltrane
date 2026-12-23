@@ -20,7 +20,7 @@ Branch from `next`, open pull requests against `next`. `main` is the live app.
 
 `posture`, `effort`, `spine`, `deep`, `easier`, `harder` are set in the table `F` and are our own judgement. Every other tag needs a source or a place in `own`.
 
-Show a position's name with `nameOf(p)` from `ui.js`, never `p.name`: people can rename positions.
+Show a position's name with `nameOf(p)` from `ui.js`, never `p.name`: people can rename positions. `spoken(p)` is what the player says. The document fires `names` after a change, so lists can redraw.
 
 ## Transition: `transition(from, to, fromSide, toSide)` in `body.js`
 

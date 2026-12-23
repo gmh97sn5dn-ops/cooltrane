@@ -1,7 +1,7 @@
 import * as db from './store.js';
 import * as gh from './sync.js';
 import {readTraining,match} from './import.js';
-import {$,h,ib,toast,clock,load,pic,head,open,sure,sessItem,face,about,view,dlg,day,state,nav,HURTS,ENERGY,FEEL} from './ui.js';
+import {$,h,ib,toast,clock,load,pic,head,open,sure,sessItem,face,nameOf,about,view,dlg,day,state,nav,HURTS,ENERGY,FEEL} from './ui.js';
 import {LIB,lib,check,mine,past} from './catalog.js';
 import {buildTab} from './build.js';
 import {ask,playing} from './player.js';
@@ -58,9 +58,11 @@ function heart(e){const H=e.heart;if(!H)return null;const p=parts(e),S=H.samples
   if(H.calories)out.push(h('p',{class:'soft small'},`${H.calories} kcal, as counted by your watch`));return out}
 function entry(e){const yoga=!!e.session;open(e.name,h('p',{class:'soft'},`${new Date(e.start).toLocaleString([],{dateStyle:'full',timeStyle:'short'})}`),h('p',{style:{marginTop:'8px'}},yoga?`${Math.round(e.seconds/60)} of ${Math.round(e.planned/60)} min, ${ENERGY[e.energy].toLowerCase()} energy`+(e.complete?'':', ended early'):`${Math.round(e.seconds/60)} min, imported`),
   heart(e),h('h2',{},'How you felt'),h('p',{},e.feel!=null?FEEL[e.feel]:'Not answered'),h('h2',{},'What hurt'),h('p',{},e.hurts?e.hurts.length?e.hurts.map(k=>HURTS[k]).join(', '):'Nothing':'Not answered'),e.note?[h('h2',{},'Note'),h('p',{},e.note)]:null,
-  yoga?[h('h2',{},'Positions'),h('p',{},e.positions.map(p=>p.name).join(', ')||'None finished')]:null,
+  yoga?[h('h2',{},'Positions'),h('p',{},e.positions.map(nameOf).join(', ')||'None finished')]:null,
   h('div',{class:'row wrap',style:{marginTop:'22px'}},yoga?h('button',{class:'btn main',type:'button',onclick:async()=>{const s=await db.get('sessions',e.session);if(!s){toast('This session is no longer on this device.');return}state.picked=s;state.tab='run';dlg.close()}},'Do it again'):null,h('button',{class:'btn',type:'button',onclick:()=>ask(e)},yoga?'Change answers':'Add how you felt'),
     h('button',{class:'btn bad',type:'button',onclick:()=>sure('Delete this entry?','Delete',async()=>{await db.del('history',e.id);gh.remember(e.id);gh.sync();nav.show()})},'Delete')))}
+
+document.addEventListener('names',()=>gh.sync());
 
 /* ---------- offline and updates ---------- */
 let reg=null;const update=()=>reg?.update().catch(()=>{});
