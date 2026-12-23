@@ -1,5 +1,6 @@
 import {h,ib,icon,ICON,pic,clock,stepper,open,dlg,about,nameOf,AREAS,BLOCK} from './ui.js';
 import {LIB,slim} from './catalog.js';
+import {suggestWarmup} from './warmup.js';
 import {pair,place,review,between} from './check.js';
 ICON.grip='M9 6v.01M15 6v.01M9 12v.01M15 12v.01M9 18v.01M15 18v.01';
 /* The prep space: blocks as lanes, a tray with all positions, drag and drop by touch, mouse or keyboard. The hints come from check.js.
@@ -20,6 +21,8 @@ export function prepSpace(d,P,{search,changed}){
   const end=b=>b.type==='close'&&b.items.at(-1)?.position==='savasana'?b.items.length-1:b.items.length; // new ones go before savasana
   const add=(p,b=lane,i=end(b))=>{change(()=>{b.items.splice(i,0,fresh(p));lane=b});say.textContent=`${nameOf(p)} added to ${label(b)}`};
   const drop=it=>change(()=>{for(const b of d.blocks){const i=b.items.indexOf(it);if(i>=0)b.items.splice(i,1)}});
+  // Fits the exercises below it. Undo brings the earlier warm-up back.
+  function suggest(b){const l=suggestWarmup(d.blocks.filter(x=>x.type==='practice').flatMap(x=>x.items),LIB);if(!l.length)return;change(()=>{b.items=l.map(x=>({...fresh(LIB[x.position]),seconds:x.seconds}));lane=b});say.textContent=`Warm-up with ${l.length} positions added`}
   function move(it,to,i){change(()=>{const from=d.blocks.find(b=>b.items.includes(it)),at=from.items.indexOf(it);from.items.splice(at,1);to.items.splice(from===to&&at<i?i-1:i,0,it);lane=to})}
   function nudge(it,by){const b=d.blocks.find(b=>b.items.includes(it)),bi=d.blocks.indexOf(b),i=b.items.indexOf(it)+by;
     if(i>=0&&i<b.items.length)move(it,b,by>0?i+1:i);else{const n=d.blocks[bi+by];if(!n)return;move(it,n,by>0?0:n.items.length)}
@@ -40,7 +43,7 @@ export function prepSpace(d,P,{search,changed}){
     undo.disabled=!past.length;note.textContent=d.blocks.some(b=>!b.items.length)?'Drag positions from the tray into the blocks, or tap one to add it to the marked block.':openW?`${openW} hint${openW===1?'':'s'} to look at. You decide.`:ws.length?'Nothing else to look at.':'Everything flows well.';
     lanes.replaceChildren(...d.blocks.map((b,bi)=>h('section',{class:'lane'+(b===lane?' on':''),'data-lane':bi},
       h('div',{class:'row between'},h('button',{class:'pick',type:'button','aria-pressed':String(b===lane),onclick:()=>{lane=b;draw()}},label(b)),b.type==='practice'&&np>1?h('button',{class:'link small',type:'button',onclick:()=>change(()=>{d.blocks.splice(bi,1);lane=d.blocks[Math.max(0,bi-1)]})},'Remove block'):h('span',{class:'soft small'},b===lane?'tapping adds here':'')),
-      h('ul',{},b.items.length?b.items.flatMap((it,i)=>[...ws.filter(w=>w.bi===bi&&w.i===i).map(warning),row(it,b,bi,i)]):h('li',{class:'empty'},'Drop positions here')))),
+      h('ul',{},b.items.length?b.items.flatMap((it,i)=>[...ws.filter(w=>w.bi===bi&&w.i===i).map(warning),row(it,b,bi,i)]):h('li',{class:'empty'},'Drop positions here')),b.type==='warmup'&&d.blocks.some(x=>x.type==='practice'&&x.items.length)?h('button',{class:'link',type:'button',onclick:()=>suggest(b)},b.items.length?'Replace with a suggested warm-up':'Suggest a warm-up'):null)),
       h('button',{class:'link',type:'button',onclick:()=>change(()=>{const b={type:'practice',items:[]};d.blocks.splice(d.blocks.length-1,0,b);lane=b})},'+ Another exercise block'));
     drawTray();changed()}
 
@@ -99,4 +102,5 @@ export function prepSpace(d,P,{search,changed}){
     removeEventListener('pointermove',moved);removeEventListener('pointerup',up);removeEventListener('pointercancel',cancel);removeEventListener('keydown',esc,true);if(g.on)setTimeout(()=>swallow=false,60)}
 
   tray.append(filters,tiles,h('p',{class:'binmsg'},'Drop here to take it out'));
-  root.append(h('div',{class:'space'},h('div',{},h('div',{class:'row between status'},note,undo),lanes),tray),say);draw();return root}
+  root.append(h('div',{class:'space'},h('div',{},h('div',{class:'row between status'},note,undo),lanes),tray),say);draw();
+  const renamed=()=>root.isConnected?draw():document.removeEventListener('names',renamed);document.addEventListener('names',renamed);return root}
