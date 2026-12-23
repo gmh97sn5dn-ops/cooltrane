@@ -74,7 +74,7 @@ export function prepSpace(d,P,{search,changed}){
   root.addEventListener('contextmenu',e=>{if(G?.touch||G?.on)e.preventDefault()});
   root.addEventListener('dragstart',e=>e.preventDefault());
   root.addEventListener('click',e=>{if(swallow){swallow=false;e.stopPropagation();e.preventDefault()}},true);
-  function moved(e){if(!G||e.pointerId!==G.id)return;G.x=e.clientX;G.y=e.clientY;if(G.on)return place();
+  function moved(e){if(!G||e.pointerId!==G.id)return;G.x=e.clientX;G.y=e.clientY;if(G.on)return follow();
     const dx=Math.abs(G.x-G.x0),dy=Math.abs(G.y-G.y0);if(Math.max(dx,dy)<(G.grip?3:SLOP))return;
     if(!G.touch||G.grip||(G.tile&&(wide()?dx>dy:dy>dx)))lift();else stop()} // otherwise it is a scroll
   function lift(){clearTimeout(G.timer);G.on=true;swallow=true;const r=G.src.getBoundingClientRect(),w=Math.min(r.width,300);
@@ -83,8 +83,8 @@ export function prepSpace(d,P,{search,changed}){
     const loop=()=>{if(!G?.on)return;const bottom=wide()?innerHeight-70:tray.getBoundingClientRect().top,over=G.over,E=80;let v=0;if(!over){if(G.y<E)v=-(E-G.y)/6;else if(G.y>bottom-E)v=(G.y-bottom+E)/6}
       // Passing by an edge does not scroll: it takes a short stay there.
       if(!v)G.since=0;else G.since||=performance.now();
-      if(v&&performance.now()-G.since>250){scrollBy(0,Math.max(-14,Math.min(14,v)));place()}G.raf=requestAnimationFrame(loop)};G.raf=requestAnimationFrame(loop);place()}
-  function place(){G.ghost.style.transform=`translate(${Math.max(4,Math.min(innerWidth-G.ghost.offsetWidth-4,G.x-(G.touch?60:30)))}px,${G.y-(G.touch?74:30)}px)`;
+      if(v&&performance.now()-G.since>250){scrollBy(0,Math.max(-14,Math.min(14,v)));follow()}G.raf=requestAnimationFrame(loop)};G.raf=requestAnimationFrame(loop);follow()}
+  function follow(){G.ghost.style.transform=`translate(${Math.max(4,Math.min(innerWidth-G.ghost.offsetWidth-4,G.x-(G.touch?60:30)))}px,${G.y-(G.touch?74:30)}px)`;
     const tr=tray.getBoundingClientRect();G.over=G.x>=tr.left&&G.x<=tr.right&&G.y>=tr.top&&G.y<=tr.bottom;tray.classList.toggle('hot',G.over);
     if(G.over){G.gap.remove();G.to=null;return}
     let best=null,near=1e9;for(const s of lanes.querySelectorAll('.lane')){const r=s.getBoundingClientRect(),q=G.y<r.top?r.top-G.y:G.y>r.bottom?G.y-r.bottom:0;if(q<near){near=q;best=s}}
@@ -92,7 +92,7 @@ export function prepSpace(d,P,{search,changed}){
     if(G.to?.b===b&&G.to.i===i&&G.gap.isConnected)return;G.to={b,i};next?ul.insertBefore(G.gap,next):ul.append(G.gap);
     const seq=d.blocks.flatMap(x=>x===b?[...x.items.slice(0,i).filter(y=>y!==G.it),null,...x.items.slice(i).filter(y=>y!==G.it)]:x.items.filter(y=>y!==G.it)),n=seq.indexOf(null),a=seq[n-1]&&P(seq[n-1].position),z=seq[n+1]&&P(seq[n+1].position);
     const w=(a&&pair(a,G.p))||(z&&pair(G.p,z))||place(G.p,b.type);G.gap.classList.toggle('odd',!!w);G.gap.firstChild.textContent=w?w.text:a||z?'Flows well':'Drop here'}
-  function up(e){if(!G||e.pointerId!==G.id)return;const g=G;if(!g.on)return stop();G.x=e.clientX;G.y=e.clientY;place();const{to,over}=G;stop();
+  function up(e){if(!G||e.pointerId!==G.id)return;const g=G;if(!g.on)return stop();G.x=e.clientX;G.y=e.clientY;follow();const{to,over}=G;stop();
     if(over){if(!g.tile)drop(g.it)}else if(to){if(g.tile)add(g.p,to.b,to.i);else move(g.it,to.b,to.i)}}
   const cancel=e=>{if(G&&e.pointerId===G.id)stop()},esc=e=>{if(e.key==='Escape'&&G?.on){e.preventDefault();e.stopPropagation();stop()}};
   function stop(){const g=G;G=null;clearTimeout(g.timer);cancelAnimationFrame(g.raf);g.ghost?.remove();g.gap?.remove();g.src.classList.remove('lifted');root.classList.remove('dragging');tray.classList.remove('bin','hot');document.documentElement.classList.remove('grabbing');
