@@ -1,11 +1,11 @@
 /* Builds the public repository from the sources in this folder. Run: node tools/build.mjs [positions]
    With "positions" it only writes the position folders, so that voice.py can record the names first. */
 import fs from 'fs';import path from 'path';import {createHash} from 'crypto';import {fileURLToPath} from 'url';
-import {POSITIONS,SOURCES} from './positions-src.mjs';import {SHAPES} from './poses.mjs';import {figure} from './figure.mjs';import {SESSIONS} from './sessions-src.mjs';
+import {POSITIONS,SOURCES} from './positions-src.mjs';import {SHAPES} from './poses.mjs';import {figures} from './figure.mjs';import {SESSIONS} from './sessions-src.mjs';
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..'),J=(f,o,s)=>{fs.mkdirSync(path.dirname(path.join(root,f)),{recursive:true});fs.writeFileSync(path.join(root,f),JSON.stringify(o,null,s)+'\n')};
 const lib={};
 for(const p of POSITIONS){
-  const images=SHAPES[p.id].map(figure);fs.mkdirSync(path.join(root,'positions',p.id),{recursive:true});
+  const images=figures(SHAPES[p.id]);fs.mkdirSync(path.join(root,'positions',p.id),{recursive:true});
   images.forEach((s,i)=>fs.writeFileSync(path.join(root,'positions',p.id,`${i+1}.svg`),s));
   const {src,own,...rest}=p;
   // Front views face you, so the picture shows the left side; side views show the right side.

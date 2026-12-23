@@ -10,7 +10,7 @@
    "energy": "low",
    "rev": "81a3137cf7",
    "file": "gentle-back-care.json",
-   "bytes": 152857,
+   "bytes": 154689,
    "helps": [
     "core",
     "low-back",
@@ -51,7 +51,7 @@
    "energy": "low",
    "rev": "0f9e179aa8",
    "file": "first-steps.json",
-   "bytes": 163531,
+   "bytes": 165378,
    "helps": [
     "core",
     "arms",
@@ -95,7 +95,7 @@
    "energy": "medium",
    "rev": "afb5d2aa01",
    "file": "shoulders-and-neck.json",
-   "bytes": 154828,
+   "bytes": 156002,
    "helps": [
     "shoulders",
     "upper-back",
@@ -134,7 +134,7 @@
    "energy": "medium",
    "rev": "bd288e8f62",
    "file": "hips-and-legs.json",
-   "bytes": 144202,
+   "bytes": 146057,
    "helps": [
     "legs",
     "hip-flexors",
@@ -173,7 +173,7 @@
    "energy": "medium",
    "rev": "b2e4c74dc8",
    "file": "open-chest.json",
-   "bytes": 150330,
+   "bytes": 152058,
    "helps": [
     "shoulders",
     "hamstrings",
@@ -215,7 +215,7 @@
    "energy": "high",
    "rev": "a33b9c6f37",
    "file": "strong-standing-flow.json",
-   "bytes": 196345,
+   "bytes": 198818,
    "helps": [
     "legs",
     "core",
@@ -264,7 +264,7 @@
    "energy": "high",
    "rev": "58032cbe57",
    "file": "strength-and-balance.json",
-   "bytes": 197605,
+   "bytes": 199963,
    "helps": [
     "legs",
     "hip-flexors",
@@ -313,7 +313,7 @@
    "energy": "low",
    "rev": "bc0299dd63",
    "file": "short-evening-wind-down.json",
-   "bytes": 102278,
+   "bytes": 103146,
    "helps": [
     "hips",
     "low-back",
