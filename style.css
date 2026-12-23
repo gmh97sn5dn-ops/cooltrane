@@ -83,3 +83,6 @@ dialog .body{padding:14px 16px calc(28px + env(safe-area-inset-bottom))}
 .chart{display:block;width:100%;height:auto;touch-action:pan-y;fill:var(--soft);stroke:none;font-size:15px;cursor:crosshair}.chart .hr{fill:none;stroke:var(--pen);stroke-width:2.5}.chart .grid{stroke:var(--line);stroke-width:1}.chart .cut,.chart .cur{stroke:var(--soft);stroke-width:1}.chart .cut{stroke-dasharray:3 4}.chart .dot{fill:var(--pen);stroke:var(--card);stroke-width:2}.tip{min-height:1.5em}
 @media(max-width:480px){.chart{font-size:21px}}
 .brand{color:var(--pen);font:700 1rem var(--round);margin-bottom:4px}
+
+.rename{margin-top:12px}.rename summary{cursor:pointer;padding:8px 0;color:var(--pen);font-weight:600}
+#player .soon{font-weight:600;font-size:1.05rem;color:inherit;opacity:1}

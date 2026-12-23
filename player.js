@@ -2,7 +2,7 @@ import * as db from './store.js';
 import * as snd from './sound.js';
 import * as gh from './sync.js';
 import {plan} from './plan.js';
-import {$,h,ib,icon,toast,uid,clock,pic,svgURI,chips,open,dlg,state,nav,HURTS,FEEL} from './ui.js';
+import {$,h,ib,icon,toast,uid,clock,pic,svgURI,chips,open,dlg,state,nav,nameOf,spoken,HURTS,FEEL} from './ui.js';
 import {CUES} from './catalog.js';
 
 /* ---------- run: the player ---------- */
@@ -12,19 +12,22 @@ const wake=async()=>{try{lock=await navigator.wakeLock?.request('screen')}catch{
 export function start(s,minutes,energy){
   const p=plan(s,minutes,energy),steps=p.blocks.flatMap((b,bi)=>b.steps.map((x,i)=>({...x,block:bi,first:i===0})));
   snd.unlock(db.pref.get('mix',false));
-  R={s,p,steps,i:0,phase:'prep',left:steps[0].transition,on:true,at:performance.now(),active:0,held:new Set(),begun:new Date().toISOString(),t0:Date.now(),marks:[],timer:setInterval(tick,200),el:{}};
+  R={s,p,steps,i:0,phase:steps[0].transition?'prep':'hold',left:steps[0].transition||steps[0].hold,told:0,on:true,at:performance.now(),active:0,held:new Set(),begun:new Date().toISOString(),t0:Date.now(),marks:[],timer:setInterval(tick,200),el:{}};
   $('#toast').classList.remove('on');document.body.style.overflow='hidden';pl.hidden=false;wake();draw();announce()}
 const muted=()=>!db.pref.get('voice',true);
-function announce(){const x=R.steps[R.i],p=R.s.positions[x.position],prev=R.steps[R.i-1];if(muted())return;snd.hush();
+/* A change without a pause is named a few seconds early, while the current position still runs. */
+const EARLY=5;
+function announce(i=R.i){R.told=i;const x=R.steps[i],p=R.s.positions[x.position],prev=R.steps[i-1];if(muted())return;snd.hush();
   if(prev&&!x.first&&prev.position===x.position&&prev.side&&x.side!==prev.side&&prev.round===x.round)return snd.say(CUES.switch,CUES[x.side]);
-  snd.say(x.first?CUES[R.p.blocks[x.block].type]:null,p.audio?.name,x.side?CUES[x.side]:null)}
+  snd.say(x.first?CUES[R.p.blocks[x.block].type]:null,spoken(p),x.side?CUES[x.side]:null)}
 function tick(){if(!R?.on)return;const now=performance.now(),d=Math.min((now-R.at)/1000,5);R.at=now;R.left-=d;R.active+=d;
-  while(R&&R.left<=0){const over=R.left;advance();if(!R)return;R.left+=over}paint()}
+  while(R&&R.left<=0){const over=R.left;advance();if(!R)return;R.left+=over}
+  const n=R.steps[R.i+1];if(R.phase==='hold'&&n&&!n.transition&&R.told<=R.i&&R.left<=EARLY)announce(R.i+1);paint()}
 function advance(){const x=R.steps[R.i];
   if(R.phase==='prep'){R.phase='hold';R.left=x.hold;if(!muted())snd.bell();draw();return}
   R.held.add(R.i);if(R.i===R.steps.length-1){if(!muted())snd.bell(3);finish(true);return}
-  go(R.i+1)}
-function go(i){R.i=i;R.phase='prep';R.left=R.steps[i].transition;R.at=performance.now();draw();announce()}
+  go(R.i+1,false)}
+function go(i,byHand=true){const x=R.steps[i],told=R.told===i&&!byHand;R.i=i;R.phase=x.transition?'prep':'hold';R.left=x.transition||x.hold;R.at=performance.now();draw();if(!told)announce();else if(!muted())snd.bell()}
 function toggle(on=!R.on){R.on=on;R.at=performance.now();if(on){snd.unlock(db.pref.get('mix',false));wake()}else{snd.hush();lock?.release?.().catch(()=>{});lock=null}draw()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(R?.on){toggle(false);R.auto=true}}else{if(R?.auto){R.auto=false;toast('Paused while the app was in the background.')}update()}});
 function draw(){
@@ -36,12 +39,12 @@ function draw(){
   E.bars=R.p.blocks.map(b=>h('b'));const nx=n?R.s.positions[n.position]:null;
   pl.replaceChildren(h('div',{class:'row between'},ib('x','End session',leave),h('span',{class:'soft small'},b.title+(b.rounds>1?`, round ${x.round} of ${b.rounds}`:'')),h('button',{class:'icon',type:'button','aria-label':muted()?'Turn sound on':'Turn sound off',onclick:()=>{const m=muted();db.pref.set('voice',m);if(!m)snd.hush();draw()}},icon(muted()?'off':'on'))),
     h('div',{class:'prog','aria-hidden':'true'},R.p.blocks.map((b,i)=>h('i',{style:{flex:String(b.seconds)}},E.bars[i]))),
-    h('div',{class:'stage'},E.img,h('div',{},h('span',{class:'state'},!R.on?'Paused':prep?'Get into position':x.side?(x.side==='right'?'Right side':'Left side'):p.kind==='rest'?'Rest':'Hold'),h('h1',{},p.name),h('p',{class:'soft small'},(p.sanskrit===p.name?'':p.sanskrit)+(prep&&x.side?', '+x.side+' side':'')),h('p',{class:'how'},p.how))),
+    h('div',{class:'stage'},E.img,h('div',{},h('span',{class:'state'},!R.on?'Paused':prep?'Get into position':x.side?(x.side==='right'?'Right side':'Left side'):p.kind==='rest'?'Rest':'Hold'),h('h1',{},nameOf(p)),h('p',{class:'soft small'},(p.sanskrit===p.name?'':p.sanskrit)+(prep&&x.side?', '+x.side+' side':'')),h('p',{class:'how'},p.how))),
     E.time,
     h('div',{},h('div',{class:'ctrl'},h('button',{type:'button','aria-label':'Previous position',onclick:()=>go(Math.max(0,R.i-1))},icon('prev')),h('button',{class:'play',type:'button','aria-label':R.on?'Pause':'Play',onclick:()=>toggle()},icon(R.on?'pause':'play')),h('button',{type:'button','aria-label':'Next position',onclick:()=>R.i<R.steps.length-1?go(R.i+1):leave()},icon('next'))),
-      h('p',{class:'soft small',style:{marginTop:'12px',minHeight:'1.5em'}},nx?`Next: ${nx.name}${n.side?', '+n.side+' side':''}`:'This is the last one')));
+      E.next=h('p',{class:'soft small',style:{marginTop:'12px',minHeight:'1.5em'}},nx?`Next: ${nameOf(nx)}${n.side?', '+n.side+' side':''}`:'This is the last one')));
   paint()}
-function paint(){const E=R.el,hidden=E.time.classList.contains('off'),t=hidden?'Show timer':clock(R.left);if(E.time.textContent!==t)E.time.textContent=t;
+function paint(){const E=R.el;E.next.classList.toggle('soon',R.on&&R.phase==='hold'&&R.left<=EARLY&&R.i<R.steps.length-1);const hidden=E.time.classList.contains('off'),t=hidden?'Show timer':clock(R.left);if(E.time.textContent!==t)E.time.textContent=t;
   if(E.p.images.length>1){const k=Math.floor((R.steps[R.i].hold-R.left)/4)%2&&R.phase==='hold'?1:0;if(E.k!==k||E.src!==E.img){E.k=k;E.src=E.img;E.img.src=svgURI(E.p.images[k])}}
   R.p.blocks.forEach((b,bi)=>{let done=0;R.steps.forEach((x,i)=>{if(x.block!==bi)return;const all=x.transition+x.hold;done+=i<R.i?all:i===R.i?(R.phase==='prep'?x.transition-R.left:all-R.left):0});E.bars[bi].style.width=Math.min(100,done/b.seconds*100)+'%'})}
 function close(){clearInterval(R.timer);lock?.release?.().catch(()=>{});lock=null;pl.hidden=true;document.body.style.overflow='';R=null}
