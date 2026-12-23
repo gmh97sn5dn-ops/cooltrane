@@ -7,6 +7,8 @@ import {buildTab} from './build.js';
 import {ask,playing} from './player.js';
 import {detail} from './session.js';
 import {settings} from './settings.js';
+import {LEVELS} from './adapt.js';
+import {rulesConsole} from './console.js';
 
 
 about.lib=LIB;
@@ -60,7 +62,7 @@ function heart(e){const H=e.heart;if(!H)return null;const p=parts(e),S=H.samples
     const move=ev=>{const b=g.getBoundingClientRect(),t=((ev.clientX-b.left)/b.width*W-L)/(W-L-R)*x1,q=S.reduce((a,c)=>Math.abs(c[0]-t)<Math.abs(a[0]-t)?c:a);for(const[k,v]of[['x1',X(q[0])],['x2',X(q[0])],['visibility','visible']])cur.setAttribute(k,v);dot.setAttribute('cx',X(q[0]));dot.setAttribute('cy',Y(q[1]));dot.setAttribute('visibility','visible');tip.textContent=`${clock(q[0])}: ${q[1]} bpm`};
     g.addEventListener('pointermove',move);g.addEventListener('pointerdown',move);out.push(g,tip)}
   if(H.calories)out.push(h('p',{class:'soft small'},`${H.calories} kcal, as counted by your watch`));return out}
-function entry(e){const yoga=!!e.session;open(e.name,h('p',{class:'soft'},`${new Date(e.start).toLocaleString([],{dateStyle:'full',timeStyle:'short'})}`),h('p',{style:{marginTop:'8px'}},yoga?`${Math.round(e.seconds/60)} of ${Math.round(e.planned/60)} min, ${ENERGY[e.energy].toLowerCase()} energy`+(e.complete?'':', ended early'):`${Math.round(e.seconds/60)} min, imported`),
+function entry(e){const yoga=!!e.session;open(e.name,h('p',{class:'soft'},`${new Date(e.start).toLocaleString([],{dateStyle:'full',timeStyle:'short'})}`),h('p',{style:{marginTop:'8px'}},yoga?`${Math.round(e.seconds/60)} of ${Math.round(e.planned/60)} min, ${e.asked?LEVELS[e.asked.level-1]?.toLowerCase():ENERGY[e.energy].toLowerCase()+' energy'}`+(e.complete?'':', ended early'):`${Math.round(e.seconds/60)} min, imported`),
   heart(e),h('h2',{},'How you felt'),h('p',{},e.feel!=null?FEEL[e.feel]:'Not answered'),h('h2',{},'What hurt'),h('p',{},e.hurts?e.hurts.length?e.hurts.map(k=>HURTS[k]).join(', '):'Nothing':'Not answered'),e.note?[h('h2',{},'Note'),h('p',{},e.note)]:null,
   yoga?[h('h2',{},'Positions'),h('p',{},e.positions.map(nameOf).join(', ')||'None finished')]:null,
   h('div',{class:'row wrap',style:{marginTop:'22px'}},yoga?h('button',{class:'btn main',type:'button',onclick:async()=>{const s=await db.get('sessions',e.session);if(!s){toast('This session is no longer on this device.');return}state.picked=fresh(s);state.tab='run';dlg.close()}},'Do it again'):null,h('button',{class:'btn',type:'button',onclick:()=>ask(e)},yoga?'Change answers':'Add how you felt'),
@@ -74,4 +76,4 @@ if('serviceWorker'in navigator){const offer=w=>{if(!navigator.serviceWorker.cont
   let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)location.reload();had=true});
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{reg=r;if(r.waiting)offer(r.waiting);r.addEventListener('updatefound',()=>{const w=r.installing;w.addEventListener('statechange',()=>{if(w.state==='installed')offer(w)})})}).catch(()=>{})}
 addEventListener('online',()=>gh.sync());
-await nav.show('run');lib.catch(()=>toast('The positions could not be loaded.'));gh.sync()?.then(()=>{if(gh.cloud()&&!playing()&&!state.draft&&!dlg.open&&!state.picked)nav.show()});
+await nav.show('run');if(location.hash==='#console')rulesConsole();lib.catch(()=>toast('The positions could not be loaded.'));gh.sync()?.then(()=>{if(gh.cloud()&&!playing()&&!state.draft&&!dlg.open&&!state.picked)nav.show()});

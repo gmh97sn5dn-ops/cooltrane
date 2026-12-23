@@ -3,6 +3,7 @@ import * as db from './store.js';
 import * as gh from './sync.js';
 import {h,open,link} from './ui.js';
 import {GENERAL} from './catalog.js';
+import {rulesConsole} from './console.js';
 import {VERSION} from './version.js';
 
 const owner=()=>/^(.+)\.github\.io$/.exec(location.hostname)?.[1];
@@ -13,5 +14,5 @@ export function settings(){const c=gh.cloud(),tick=(k,d,t,sub)=>h('label',{class
     h('h2',{},'Your data'),h('p',{},'Your sessions and history are stored on this device. To use them on several devices, connect a private GitHub repository.'),
     c?[h('p',{style:{marginTop:'10px'}},'Connected to '+c.repo),h('div',{class:'row wrap',style:{marginTop:'12px'}},h('button',{class:'btn',type:'button',onclick:()=>gh.sync()},'Save now'),h('button',{class:'btn bad',type:'button',onclick:()=>{gh.disconnect();settings()}},'Disconnect')),st]
       :[h('label',{},'Private repository',repo),h('label',{},'Access key',key),h('p',{class:'soft small',style:{marginTop:'8px'}},'Make a fine-grained key on GitHub for this one repository, with "Contents: Read and write". It is stored on this device only.'),go,st],
-    h('h2',{},'Sources'),h('p',{},'Every position lists the pages behind its tags. These cover safety and intensity in general:'),h('ul',{class:'src'},GENERAL.map(link)),h('p',{class:'soft small',style:{marginTop:'20px'}},'Cooltrane '+VERSION))}
+    h('h2',{},'Sources'),h('p',{},'Every position lists the pages behind its tags. These cover safety and intensity in general:'),h('ul',{class:'src'},GENERAL.map(link)),h('button',{class:'quiet',type:'button',onclick:rulesConsole},'Cooltrane '+VERSION))}
 
