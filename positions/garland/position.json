@@ -6,7 +6,7 @@
  "name": "Garland squat",
  "sanskrit": "Malasana",
  "kind": "stretch",
- "effort": 2,
+ "effort": 3,
  "blocks": [
   "practice"
  ],
@@ -23,6 +23,11 @@
   "knee",
   "low-back"
  ],
+ "posture": "fold",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "supported-garland",
+ "harder": "chair",
  "sources": [
   {
    "title": "Yoga Journal: Garland pose",

@@ -6,7 +6,7 @@
  "name": "Bird dog",
  "sanskrit": "Dandayamana Bharmanasana",
  "kind": "strength",
- "effort": 2,
+ "effort": 3,
  "blocks": [
   "warmup",
   "practice"
@@ -25,6 +25,11 @@
   "wrist",
   "shoulder"
  ],
+ "posture": "fours",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "cat-cow",
+ "harder": "plank",
  "shows": "right",
  "sources": [
   {

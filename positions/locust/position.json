@@ -6,7 +6,7 @@
  "name": "Locust",
  "sanskrit": "Salabhasana",
  "kind": "strength",
- "effort": 2,
+ "effort": 4,
  "blocks": [
   "practice"
  ],
@@ -24,6 +24,11 @@
   "neck",
   "headache"
  ],
+ "posture": "prone",
+ "spine": "back",
+ "deep": false,
+ "easier": "half-locust",
+ "harder": "bow",
  "sources": [
   {
    "title": "Yoga Journal: Locust pose",

@@ -1,0 +1,50 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "half-split",
+ "name": "Half split",
+ "sanskrit": "Ardha Hanumanasana",
+ "kind": "stretch",
+ "effort": 2,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 45,
+ "sided": true,
+ "what": "Stretches the back of the front leg.",
+ "how": "From a low lunge, move your hips back above the back knee. Straighten the front leg and flex the foot. Fold forward with a long back.",
+ "helps": [
+  "hamstrings",
+  "hips",
+  "low-back",
+  "calves"
+ ],
+ "avoid": [
+  "knee"
+ ],
+ "posture": "lunge",
+ "spine": "forward",
+ "deep": false,
+ "easier": "reclined-hamstring",
+ "harder": "pyramid",
+ "shows": "right",
+ "sources": [
+  {
+   "title": "Yogapedia: Half splits pose",
+   "url": "https://www.yogapedia.com/yoga-poses/half-splits-pose/11/11963"
+  }
+ ],
+ "ownJudgement": [
+  "calves",
+  "knee"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

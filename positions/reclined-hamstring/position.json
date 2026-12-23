@@ -6,7 +6,7 @@
  "name": "Reclined hamstring stretch",
  "sanskrit": "Supta Padangusthasana",
  "kind": "stretch",
- "effort": 1,
+ "effort": 2,
  "blocks": [
   "warmup",
   "practice"
@@ -23,6 +23,11 @@
  "avoid": [
   "pregnancy"
  ],
+ "posture": "supine",
+ "spine": "neutral",
+ "deep": false,
+ "easier": null,
+ "harder": null,
  "shows": "right",
  "sources": [
   {

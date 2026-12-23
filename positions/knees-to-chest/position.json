@@ -21,6 +21,11 @@
  "avoid": [
   "pregnancy"
  ],
+ "posture": "supine",
+ "spine": "forward",
+ "deep": false,
+ "easier": null,
+ "harder": null,
  "sources": [
   {
    "title": "Cedars-Sinai: Stretches and exercises for lower back pain",

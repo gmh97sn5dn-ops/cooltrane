@@ -1,0 +1,50 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "crow",
+ "name": "Crow pose",
+ "sanskrit": "Bakasana",
+ "kind": "strength",
+ "effort": 5,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 15,
+ "sided": false,
+ "what": "Strengthens arms, wrists and core.",
+ "how": "Squat and place your hands on the mat. Rest your knees on your upper arms and lean forward. Lift one foot, then the other. Put a cushion in front of you.",
+ "helps": [
+  "arms",
+  "core",
+  "upper-back",
+  "balance"
+ ],
+ "avoid": [
+  "wrist",
+  "shoulder",
+  "pregnancy"
+ ],
+ "posture": "fold",
+ "spine": "forward",
+ "deep": false,
+ "easier": "garland",
+ "harder": null,
+ "sources": [
+  {
+   "title": "Beyogi: Crow pose",
+   "url": "https://beyogi.com/learn-yoga/poses/crow-pose/"
+  }
+ ],
+ "ownJudgement": [
+  "balance",
+  "shoulder"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

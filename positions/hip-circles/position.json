@@ -1,0 +1,42 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "hip-circles",
+ "name": "Hip circles",
+ "sanskrit": "",
+ "kind": "mobility",
+ "effort": 1,
+ "blocks": [
+  "warmup"
+ ],
+ "seconds": 40,
+ "sided": false,
+ "what": "Loosens the hips and the lower back before standing work.",
+ "how": "Stand with your feet hip-width apart and your hands on your hips. Draw slow circles with your hips. Change direction halfway.",
+ "helps": [
+  "hips",
+  "low-back"
+ ],
+ "avoid": [
+  "low-back"
+ ],
+ "posture": "stand",
+ "spine": "neutral",
+ "deep": false,
+ "easier": null,
+ "harder": null,
+ "sources": [],
+ "ownJudgement": [
+  "hips",
+  "low-back"
+ ],
+ "images": [
+  "1.svg",
+  "2.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

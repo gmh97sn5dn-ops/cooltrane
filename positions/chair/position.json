@@ -6,7 +6,7 @@
  "name": "Chair pose",
  "sanskrit": "Utkatasana",
  "kind": "strength",
- "effort": 3,
+ "effort": 4,
  "blocks": [
   "practice"
  ],
@@ -24,6 +24,11 @@
   "ankle",
   "headache"
  ],
+ "posture": "stand",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "half-chair",
+ "harder": null,
  "sources": [
   {
    "title": "Art of Living: Chair pose",

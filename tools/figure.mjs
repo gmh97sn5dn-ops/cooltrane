@@ -21,7 +21,7 @@ const STYLE=`.t{fill:#e39a2d}.l1{fill:#4a4196}.l0{fill:#362f70}.s1{fill:#d29a78}
 export function figure(f){
   const front=f.view==='front', hw=front?6:0, sw=front?12:0;
   const p=f.p, t=f.t??90, S=at(p,t,L.torso*(f.torso??1)), side=t-90;
-  const hips=[[p[0]-hw,p[1]],[p[0]+hw,p[1]]], sh=[at(at(S,t,-3),side+180,sw),at(at(S,t,-3),side,sw)];
+  const hips=[[p[0]-hw,p[1]],[p[0]+hw,p[1]]], sh=[at(at(S,t,-3+(f.shrug??0)),side+180,sw),at(at(S,t,-3+(f.shrug??0)),side,sw)];
   const b=f.b??0, C=at(at(p,t,L.torso/2),t+90,b);
   const curve=[];for(let i=0;i<=10;i++){const u=i/10,v=1-u;curve.push([v*v*p[0]+2*v*u*C[0]+u*u*S[0],v*v*p[1]+2*v*u*C[1]+u*u*S[1]])}
   let torso='';
@@ -31,7 +31,7 @@ export function figure(f){
   const ha=f.h??t, hd=at(S,ha,L.neck), neck=path('s1',cap(S,at(S,ha,10),4,3.6));
   const face=f.face??1; // 1: looks to the clockwise side of the head axis
   const bun=front?at(hd,ha,9.5):at(hd,ha+face*(f.bun??118),9.5);
-  const head=path('h',circ(bun,4.2))+path('s1',circ(hd,L.head))+(f.back||front?`<path class="h" d="${hair(hd,ha,front?0:face*62,front?200:190)}"/>`:`<path class="h" d="${hair(hd,ha,face*62,190)}"/>`);
+  const head=path('h',circ(bun,4.2))+path('s1',circ(hd,L.head))+(f.back&&front?path('h',circ(hd,L.head+.3)):f.back||front?`<path class="h" d="${hair(hd,ha,front?0:face*62,front?200:190)}"/>`:`<path class="h" d="${hair(hd,ha,face*62,190)}"/>`);
   const legs=f.legs.map((s,i)=>limb(hips[i],s,L.thigh,L.shin,L.foot)), arms=f.arms.map((s,i)=>limb(sh[i],s,L.up,L.fore,L.hand));
   const near=front?1:0; const [A0,A1]=arms.map((q,i)=>arm(q,front||i===near?1:0)), [G0,G1]=legs.map((q,i)=>leg(q,front||i===near?1:0));
   let o=front?[G0,G1,f.armsBehind?A0+A1:'',torso,neck,head,f.armsBehind?'':A0+A1]:[A1,f.nearBehind?G1+G0:G1,torso,f.nearBehind?'':G0,neck,head,A0];

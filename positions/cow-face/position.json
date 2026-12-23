@@ -1,0 +1,49 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "cow-face",
+ "name": "Cow face pose",
+ "sanskrit": "Gomukhasana",
+ "kind": "stretch",
+ "effort": 2,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 45,
+ "sided": true,
+ "what": "Stretches the outer hips and the shoulders.",
+ "how": "Sit and stack one knee over the other. Reach one arm up and the other behind your back. Use a strap between your hands.",
+ "helps": [
+  "hips",
+  "shoulders",
+  "chest",
+  "upper-back"
+ ],
+ "avoid": [
+  "shoulder",
+  "knee"
+ ],
+ "posture": "sit",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "bound-angle",
+ "harder": null,
+ "shows": "right",
+ "sources": [
+  {
+   "title": "Art of Living: Cow face pose",
+   "url": "https://www.artofliving.org/in-en/yoga/yoga-poses/gomukhasana-cow-face-pose"
+  }
+ ],
+ "ownJudgement": [
+  "knee"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

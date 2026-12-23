@@ -1,0 +1,54 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "reverse-plank",
+ "name": "Reverse plank",
+ "sanskrit": "Purvottanasana",
+ "kind": "strength",
+ "effort": 5,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 30,
+ "sided": false,
+ "what": "Strengthens arms, back and legs and opens the front of the body.",
+ "how": "Sit with your legs straight and your hands behind your hips. Press down and lift your hips into one line. Keep your chin slightly tucked.",
+ "helps": [
+  "arms",
+  "upper-back",
+  "legs",
+  "chest",
+  "shoulders"
+ ],
+ "avoid": [
+  "wrist",
+  "neck",
+  "shoulder"
+ ],
+ "posture": "sit",
+ "spine": "back",
+ "deep": false,
+ "easier": "reverse-tabletop",
+ "harder": null,
+ "sources": [
+  {
+   "title": "Yoga Journal: Reverse plank",
+   "url": "https://www.yogajournal.com/poses/upward-plank-pose-2/"
+  },
+  {
+   "title": "Art of Living: Upward plank pose",
+   "url": "https://www.artofliving.org/in-en/yoga/yoga-poses/poorvottanasana-upward-plank-pose"
+  }
+ ],
+ "ownJudgement": [
+  "shoulder"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

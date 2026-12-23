@@ -1,0 +1,49 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "gate",
+ "name": "Gate pose",
+ "sanskrit": "Parighasana",
+ "kind": "stretch",
+ "effort": 2,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 35,
+ "sided": true,
+ "what": "Opens the side of the body and the inner leg.",
+ "how": "Kneel and stretch one leg out to the side. Slide that hand down the leg and reach the other arm over. Put a blanket under the knee.",
+ "helps": [
+  "side-body",
+  "hamstrings",
+  "calves",
+  "shoulders",
+  "balance"
+ ],
+ "avoid": [
+  "knee",
+  "neck"
+ ],
+ "posture": "fours",
+ "spine": "side",
+ "deep": false,
+ "easier": "seated-side-bend",
+ "harder": "side-angle",
+ "shows": "left",
+ "sources": [
+  {
+   "title": "YogaEasy: Gate pose",
+   "url": "https://www.yogaeasy.com/artikel/gate-pose"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

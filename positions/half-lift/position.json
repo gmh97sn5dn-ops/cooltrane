@@ -6,7 +6,7 @@
  "name": "Half lift",
  "sanskrit": "Ardha Uttanasana",
  "kind": "stretch",
- "effort": 1,
+ "effort": 2,
  "blocks": [
   "warmup",
   "practice"
@@ -22,6 +22,11 @@
  "avoid": [
   "low-back"
  ],
+ "posture": "fold",
+ "spine": "neutral",
+ "deep": false,
+ "easier": null,
+ "harder": "chair",
  "sources": [
   {
    "title": "Cleveland Clinic: Sun salutations",

@@ -1,0 +1,49 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "upward-dog",
+ "name": "Upward dog",
+ "sanskrit": "Urdhva Mukha Svanasana",
+ "kind": "strength",
+ "effort": 3,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 25,
+ "sided": false,
+ "what": "Opens the chest and strengthens the arms and back.",
+ "how": "Lie on your front with your hands beside your ribs. Straighten your arms and lift chest and thighs. Draw your shoulders back and down.",
+ "helps": [
+  "chest",
+  "arms",
+  "upper-back",
+  "low-back"
+ ],
+ "avoid": [
+  "low-back",
+  "wrist",
+  "pregnancy"
+ ],
+ "posture": "prone",
+ "spine": "back",
+ "deep": false,
+ "easier": "cobra",
+ "harder": "bow",
+ "sources": [
+  {
+   "title": "Art of Living: Upward-facing dog",
+   "url": "https://www.artofliving.org/in-en/yoga/yoga-poses/urdhva-mukha-svanasana-the-upward-facing-dog-pose"
+  }
+ ],
+ "ownJudgement": [
+  "chest"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

@@ -6,7 +6,7 @@
  "name": "Cat and cow",
  "sanskrit": "Marjaryasana, Bitilasana",
  "kind": "mobility",
- "effort": 1,
+ "effort": 2,
  "blocks": [
   "warmup",
   "practice"
@@ -25,6 +25,11 @@
   "knee",
   "wrist"
  ],
+ "posture": "fours",
+ "spine": "neutral",
+ "deep": false,
+ "easier": null,
+ "harder": null,
  "sources": [
   {
    "title": "Yoga Journal: Cat pose",

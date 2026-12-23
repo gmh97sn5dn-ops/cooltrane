@@ -1,0 +1,59 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "side-plank",
+ "name": "Side plank",
+ "sanskrit": "Vasisthasana",
+ "kind": "strength",
+ "effort": 5,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 25,
+ "sided": true,
+ "what": "Strengthens the side of the trunk, the arms and the legs.",
+ "how": "From plank, roll onto one hand and stack your feet. Lift your hips and reach the top arm up. Lower the bottom knee to make it easier.",
+ "helps": [
+  "core",
+  "arms",
+  "legs",
+  "balance",
+  "side-body"
+ ],
+ "avoid": [
+  "wrist",
+  "shoulder"
+ ],
+ "posture": "hands",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "kneeling-side-plank",
+ "harder": null,
+ "shows": "left",
+ "sources": [
+  {
+   "title": "Yoga Journal: Side plank",
+   "url": "https://www.yogajournal.com/poses/side-plank-pose/"
+  },
+  {
+   "title": "YogaEasy: Side plank",
+   "url": "https://www.yogaeasy.com/artikel/side-plank-pose"
+  },
+  {
+   "title": "Cleveland Clinic: Yoga poses for core strength",
+   "url": "https://health.clevelandclinic.org/yoga-poses-that-can-strengthen-your-core-muscles"
+  }
+ ],
+ "ownJudgement": [
+  "side-body",
+  "shoulder"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

@@ -1,6 +1,7 @@
 /* Optional: keeps your own sessions and history in a private GitHub repository.
    sessions/<id>.json   one complete file per session
-   history.json         past sessions, plus the ids of sessions you deleted */
+   history.json         past sessions, plus the ids of sessions you deleted
+   names.json           your own names for positions */
 import * as db from './store.js';
 let conf=db.pref.get('cloud',null),busy=null,again=false;export const cloud=()=>conf;
 export const state={text:'',bad:false,on:null};
@@ -34,6 +35,10 @@ async function run(){
   const next={format:'yoga-history',version:1,entries,deleted:gone};
   if(JSON.stringify(next.entries)!==JSON.stringify(remote.entries)||JSON.stringify(gone)!==JSON.stringify(remote.deleted))await write('history.json',next,'Update history');
   db.pref.set('deleted',gone);
+  // your own names: per position, the newer change counts
+  const theirs=sha.has('names.json')?(await read('names.json')).names||{}:{},names={...theirs};for(const[k,v]of Object.entries(db.pref.get('names',{})))if(!(names[k]?.updated>=v.updated))names[k]=v;
+  if(Object.keys(names).some(k=>names[k]!==theirs[k]))await write('names.json',{format:'yoga-names',version:1,names},'Update position names');
+  db.pref.set('names',names);
   // sessions: one file each
   const local=new Map((await db.all('sessions')).filter(s=>s.own).map(s=>[s.id,s]));
   for(const[path]of sha){const id=/^sessions\/([\w-]+)\.json$/.exec(path)?.[1];if(!id)continue;const l=local.get(id);

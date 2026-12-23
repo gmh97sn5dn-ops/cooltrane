@@ -1,0 +1,49 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "chaturanga",
+ "name": "Low plank",
+ "sanskrit": "Chaturanga Dandasana",
+ "kind": "strength",
+ "effort": 5,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 15,
+ "sided": false,
+ "what": "Strengthens the chest, arms and core.",
+ "how": "From plank, lower halfway with your elbows close to your ribs. Do not let your shoulders drop below your elbows. Keep your knees down until it feels easy.",
+ "helps": [
+  "arms",
+  "core",
+  "chest",
+  "glutes"
+ ],
+ "avoid": [
+  "shoulder",
+  "wrist"
+ ],
+ "posture": "hands",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "kneeling-low-plank",
+ "harder": null,
+ "ends": "prone",
+ "sources": [
+  {
+   "title": "YogaUOnline: Four-limbed staff pose",
+   "url": "https://yogauonline.com/yoga-poses/four-limbed-staff-pose/"
+  }
+ ],
+ "ownJudgement": [
+  "wrist"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

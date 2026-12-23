@@ -6,7 +6,7 @@
  "name": "Boat pose",
  "sanskrit": "Paripurna Navasana",
  "kind": "strength",
- "effort": 3,
+ "effort": 5,
  "blocks": [
   "practice"
  ],
@@ -22,6 +22,11 @@
   "low-back",
   "pregnancy"
  ],
+ "posture": "sit",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "half-boat",
+ "harder": null,
  "sources": [
   {
    "title": "Yoga Journal: Boat pose",

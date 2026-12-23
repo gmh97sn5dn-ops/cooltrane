@@ -1,0 +1,53 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "reverse-tabletop",
+ "name": "Reverse tabletop",
+ "sanskrit": "Ardha Purvottanasana",
+ "kind": "strength",
+ "effort": 3,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 30,
+ "sided": false,
+ "what": "Opens the chest and shoulders. The easier version of reverse plank.",
+ "how": "Sit with your knees bent and your hands behind you. Press into hands and feet and lift your hips. Keep your chin slightly tucked.",
+ "helps": [
+  "chest",
+  "core",
+  "legs",
+  "shoulders",
+  "glutes"
+ ],
+ "avoid": [
+  "shoulder",
+  "knee",
+  "wrist"
+ ],
+ "posture": "sit",
+ "spine": "back",
+ "deep": false,
+ "easier": "bridge",
+ "harder": "reverse-plank",
+ "sources": [
+  {
+   "title": "Beyogi: Reverse tabletop pose",
+   "url": "https://beyogi.com/learn-yoga/poses/reverse-tabletop-pose/"
+  }
+ ],
+ "ownJudgement": [
+  "shoulders",
+  "glutes",
+  "wrist"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

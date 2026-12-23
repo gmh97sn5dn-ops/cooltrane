@@ -22,6 +22,11 @@
  "avoid": [
   "knee"
  ],
+ "posture": "sit",
+ "spine": "neutral",
+ "deep": false,
+ "easier": null,
+ "harder": "garland",
  "sources": [
   {
    "title": "Yoga Journal: Bound angle pose",

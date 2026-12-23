@@ -1,0 +1,52 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "dolphin",
+ "name": "Dolphin",
+ "sanskrit": "Ardha Pincha Mayurasana",
+ "kind": "strength",
+ "effort": 4,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 35,
+ "sided": false,
+ "what": "Strengthens the shoulders and stretches the backs of the legs.",
+ "how": "From hands and knees, lower your forearms to the mat. Lift your hips up and back. Bend your knees as much as you need.",
+ "helps": [
+  "shoulders",
+  "upper-back",
+  "core",
+  "hamstrings",
+  "calves"
+ ],
+ "avoid": [
+  "shoulder",
+  "eyes",
+  "blood-pressure"
+ ],
+ "posture": "hands",
+ "spine": "forward",
+ "deep": false,
+ "easier": "downward-dog",
+ "harder": "forearm-plank",
+ "sources": [
+  {
+   "title": "YogaUOnline: Dolphin pose",
+   "url": "https://yogauonline.com/yoga-poses/dolphin-pose/"
+  }
+ ],
+ "ownJudgement": [
+  "shoulder",
+  "eyes",
+  "blood-pressure"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

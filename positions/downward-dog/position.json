@@ -6,7 +6,7 @@
  "name": "Downward dog",
  "sanskrit": "Adho Mukha Svanasana",
  "kind": "strength",
- "effort": 2,
+ "effort": 3,
  "blocks": [
   "practice"
  ],
@@ -27,6 +27,11 @@
   "blood-pressure",
   "eyes"
  ],
+ "posture": "hands",
+ "spine": "forward",
+ "deep": false,
+ "easier": "wall-dog",
+ "harder": "plank",
  "sources": [
   {
    "title": "Yoga Journal: Downward-facing dog",
