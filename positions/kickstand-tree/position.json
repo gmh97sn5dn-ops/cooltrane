@@ -1,0 +1,52 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "kickstand-tree",
+ "name": "Kickstand tree",
+ "sanskrit": "Vrikshasana",
+ "kind": "strength",
+ "effort": 2,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 35,
+ "sided": true,
+ "what": "The light version of tree, with your toes on the floor.",
+ "how": "Stand on one leg and turn the other knee out. Rest that heel on your ankle and keep the toes on the floor. Look at one still point.",
+ "helps": [
+  "balance",
+  "legs",
+  "hips"
+ ],
+ "avoid": [
+  "ankle"
+ ],
+ "posture": "stand",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "mountain",
+ "harder": "tree",
+ "shows": "left",
+ "sources": [
+  {
+   "title": "Art of Living: Tree pose",
+   "url": "https://www.artofliving.org/uk-en/yoga/yoga-poses/tree-pose-vrikshasana"
+  },
+  {
+   "title": "Cleveland Clinic: Yoga for beginners",
+   "url": "https://health.clevelandclinic.org/yoga-for-beginners"
+  }
+ ],
+ "ownJudgement": [
+  "ankle"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

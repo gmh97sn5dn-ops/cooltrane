@@ -1,0 +1,51 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "standing-side-bend",
+ "name": "Standing side bend",
+ "sanskrit": "Parsva Urdhva Hastasana",
+ "kind": "stretch",
+ "effort": 2,
+ "blocks": [
+  "warmup"
+ ],
+ "seconds": 30,
+ "sided": true,
+ "what": "Lengthens the side of the body from hip to hand.",
+ "how": "Stand tall and reach both arms up. Lean to one side without tipping forward. Press both feet down evenly.",
+ "helps": [
+  "side-body",
+  "upper-back"
+ ],
+ "avoid": [
+  "low-back",
+  "shoulder"
+ ],
+ "posture": "stand",
+ "spine": "side",
+ "deep": false,
+ "easier": null,
+ "harder": "triangle",
+ "shows": "right",
+ "sources": [
+  {
+   "title": "Art of Living: Sideways bending pose",
+   "url": "https://www.artofliving.org/in-en/yoga/yoga-poses/konasana-the-restrained-angle-pose"
+  },
+  {
+   "title": "Cleveland Clinic: Exercises for low back pain",
+   "url": "https://health.clevelandclinic.org/exercises-and-stretches-for-low-back-pain/"
+  }
+ ],
+ "ownJudgement": [
+  "shoulder"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

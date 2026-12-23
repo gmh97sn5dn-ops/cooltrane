@@ -1,0 +1,51 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "wide-legged-fold",
+ "name": "Wide-legged fold",
+ "sanskrit": "Prasarita Padottanasana",
+ "kind": "stretch",
+ "effort": 2,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 50,
+ "sided": false,
+ "what": "Stretches the inner and back legs and releases the upper back.",
+ "how": "Take a wide stance with your feet parallel. Hinge forward from the hips and place your hands on the floor or on blocks. Keep your knees soft.",
+ "helps": [
+  "hamstrings",
+  "hips",
+  "upper-back",
+  "shoulders"
+ ],
+ "avoid": [
+  "low-back",
+  "blood-pressure",
+  "eyes"
+ ],
+ "posture": "fold",
+ "spine": "forward",
+ "deep": true,
+ "easier": null,
+ "harder": "pyramid",
+ "sources": [
+  {
+   "title": "YogaEasy: Wide-legged forward bend",
+   "url": "https://www.yogaeasy.com/artikel/wide-legged-forward-bend"
+  }
+ ],
+ "ownJudgement": [
+  "low-back",
+  "blood-pressure",
+  "eyes"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

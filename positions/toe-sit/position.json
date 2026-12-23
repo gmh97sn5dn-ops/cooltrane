@@ -1,0 +1,45 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "toe-sit",
+ "name": "Toe sit",
+ "sanskrit": "",
+ "kind": "stretch",
+ "effort": 2,
+ "blocks": [
+  "warmup"
+ ],
+ "seconds": 30,
+ "sided": false,
+ "what": "Stretches the soles of the feet and the ankles.",
+ "how": "Kneel, tuck your toes under and sit back on your heels. Lean forward onto your hands if it is too strong. Stop if it turns from strong to painful.",
+ "helps": [
+  "calves"
+ ],
+ "avoid": [
+  "ankle",
+  "knee"
+ ],
+ "posture": "fours",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "thunderbolt",
+ "harder": null,
+ "sources": [
+  {
+   "title": "Byron Yoga: Toe sit",
+   "url": "https://www.byronyoga.com/toe-sit/"
+  }
+ ],
+ "ownJudgement": [
+  "calves"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

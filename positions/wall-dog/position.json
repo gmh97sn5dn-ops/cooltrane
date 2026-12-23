@@ -1,0 +1,49 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "wall-dog",
+ "name": "Dog at the wall",
+ "sanskrit": "",
+ "kind": "stretch",
+ "effort": 1,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 40,
+ "sided": false,
+ "what": "Stretches shoulders, back and hamstrings without weight on the wrists.",
+ "how": "Place your hands on a wall at hip height. Walk back until your back is long and flat. Keep your knees soft and your ears between your arms.",
+ "helps": [
+  "shoulders",
+  "hamstrings",
+  "upper-back",
+  "calves"
+ ],
+ "avoid": [
+  "shoulder"
+ ],
+ "posture": "stand",
+ "spine": "neutral",
+ "deep": false,
+ "easier": null,
+ "harder": "downward-dog",
+ "sources": [
+  {
+   "title": "Yoga Journal: Downward-facing dog",
+   "url": "https://www.yogajournal.com/poses/types/downward-facing-dog/"
+  }
+ ],
+ "ownJudgement": [
+  "calves",
+  "shoulder"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

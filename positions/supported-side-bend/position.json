@@ -1,0 +1,51 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "supported-side-bend",
+ "name": "Supported side bend",
+ "sanskrit": "Parsva Sukhasana",
+ "kind": "stretch",
+ "effort": 1,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 45,
+ "sided": true,
+ "what": "The light version of the seated side bend, with your arm resting.",
+ "how": "Sit cross-legged and rest one forearm on a cushion or block. Reach the other arm over. Let the support carry your weight.",
+ "helps": [
+  "side-body",
+  "low-back"
+ ],
+ "avoid": [
+  "knee"
+ ],
+ "posture": "sit",
+ "spine": "side",
+ "deep": false,
+ "easier": null,
+ "harder": "seated-side-bend",
+ "shows": "right",
+ "sources": [
+  {
+   "title": "Cleveland Clinic: Exercises for low back pain",
+   "url": "https://health.clevelandclinic.org/exercises-and-stretches-for-low-back-pain/"
+  },
+  {
+   "title": "Yoga Journal: Easy pose",
+   "url": "https://www.yogajournal.com/poses/easy-pose-3/"
+  }
+ ],
+ "ownJudgement": [
+  "side-body"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

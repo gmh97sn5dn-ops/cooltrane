@@ -27,8 +27,8 @@
  "posture": "prone",
  "spine": "back",
  "deep": false,
- "easier": "sphinx",
- "harder": null,
+ "easier": "half-locust",
+ "harder": "bow",
  "sources": [
   {
    "title": "Yoga Journal: Locust pose",

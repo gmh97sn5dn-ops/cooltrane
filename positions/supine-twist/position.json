@@ -24,8 +24,8 @@
  "posture": "supine",
  "spine": "twist",
  "deep": false,
- "easier": null,
- "harder": null,
+ "easier": "knee-rolls",
+ "harder": "seated-twist",
  "shows": "left",
  "sources": [
   {

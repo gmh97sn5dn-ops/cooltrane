@@ -1,0 +1,45 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "thunderbolt",
+ "name": "Thunderbolt",
+ "sanskrit": "Vajrasana",
+ "kind": "rest",
+ "effort": 1,
+ "blocks": [
+  "warmup",
+  "close"
+ ],
+ "seconds": 45,
+ "sided": false,
+ "what": "A simple kneeling seat for arriving and breathing.",
+ "how": "Kneel with your knees together and sit back on your heels. Put a cushion between heels and hips if you like. Sit tall and breathe slowly.",
+ "helps": [
+  "legs",
+  "stress"
+ ],
+ "avoid": [
+  "knee",
+  "ankle"
+ ],
+ "posture": "fours",
+ "spine": "neutral",
+ "deep": false,
+ "easier": null,
+ "harder": "toe-sit",
+ "sources": [
+  {
+   "title": "Art of Living: Thunderbolt pose",
+   "url": "https://www.artofliving.org/in-en/yoga/yoga-poses/vajrasana-the-thunderbolt-or-diamond-pose"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

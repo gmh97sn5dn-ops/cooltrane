@@ -1,0 +1,60 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "walking-dog",
+ "name": "Walking the dog",
+ "sanskrit": "Adho Mukha Svanasana",
+ "kind": "mobility",
+ "effort": 2,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 40,
+ "sided": false,
+ "what": "Warms up calves, hamstrings and shoulders.",
+ "how": "From hands and knees, lift your hips up and back. Bend one knee and press the other heel towards the floor. Change legs slowly, like walking on the spot.",
+ "helps": [
+  "calves",
+  "hamstrings",
+  "shoulders"
+ ],
+ "avoid": [
+  "wrist",
+  "shoulder",
+  "ankle",
+  "blood-pressure",
+  "eyes"
+ ],
+ "posture": "hands",
+ "spine": "forward",
+ "deep": false,
+ "easier": "puppy",
+ "harder": "downward-dog",
+ "sources": [
+  {
+   "title": "Yoga Journal: Downward-facing dog",
+   "url": "https://www.yogajournal.com/poses/types/downward-facing-dog/"
+  },
+  {
+   "title": "Jasien et al. 2015, PLoS ONE: Eye pressure in four common yoga positions",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4689525"
+  }
+ ],
+ "ownJudgement": [
+  "calves",
+  "wrist",
+  "shoulder",
+  "ankle",
+  "blood-pressure"
+ ],
+ "images": [
+  "1.svg",
+  "2.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

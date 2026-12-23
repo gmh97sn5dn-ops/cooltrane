@@ -1,0 +1,51 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "warrior-3",
+ "name": "Warrior three",
+ "sanskrit": "Virabhadrasana III",
+ "kind": "strength",
+ "effort": 5,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 30,
+ "sided": true,
+ "what": "Trains balance and strengthens legs, back and core.",
+ "how": "Stand on one leg and tip forward while the other leg lifts behind you. Keep both hips level. Keep the standing knee soft.",
+ "helps": [
+  "balance",
+  "legs",
+  "core",
+  "upper-back"
+ ],
+ "avoid": [
+  "knee",
+  "ankle",
+  "blood-pressure"
+ ],
+ "posture": "stand",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "supported-warrior-3",
+ "harder": null,
+ "shows": "right",
+ "sources": [
+  {
+   "title": "YogaEasy: Warrior three",
+   "url": "https://www.yogaeasy.com/artikel/warrior-3"
+  }
+ ],
+ "ownJudgement": [
+  "ankle",
+  "blood-pressure"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

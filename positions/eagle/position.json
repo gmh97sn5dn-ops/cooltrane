@@ -1,0 +1,48 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "eagle",
+ "name": "Eagle pose",
+ "sanskrit": "Garudasana",
+ "kind": "strength",
+ "effort": 3,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 30,
+ "sided": true,
+ "what": "Trains balance and stretches shoulders, hips and upper back.",
+ "how": "Bend your knees and cross one thigh over the other. Cross your arms the other way round and lift your elbows. Keep a toe on the floor if you wobble.",
+ "helps": [
+  "balance",
+  "hips",
+  "shoulders",
+  "upper-back",
+  "calves"
+ ],
+ "avoid": [
+  "knee",
+  "ankle"
+ ],
+ "posture": "stand",
+ "spine": "neutral",
+ "deep": false,
+ "easier": "tree",
+ "harder": "warrior-3",
+ "shows": "right",
+ "sources": [
+  {
+   "title": "Art of Living: Eagle pose",
+   "url": "https://www.artofliving.org/in-en/yoga/yoga-poses/garudasana-eagle-pose"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

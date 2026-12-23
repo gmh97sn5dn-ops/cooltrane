@@ -26,7 +26,7 @@
  "posture": "fold",
  "spine": "neutral",
  "deep": false,
- "easier": "bound-angle",
+ "easier": "supported-garland",
  "harder": "chair",
  "sources": [
   {

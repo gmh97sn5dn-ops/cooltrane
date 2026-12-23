@@ -1,0 +1,49 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "supported-triangle",
+ "name": "Triangle with a block",
+ "sanskrit": "Utthita Trikonasana",
+ "kind": "stretch",
+ "effort": 2,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 40,
+ "sided": true,
+ "what": "The light version of triangle. The block keeps your side long.",
+ "how": "Stand wide with soft knees. Reach forward, then rest your hand on a tall block or a chair. Lift the other arm or keep it on your hip.",
+ "helps": [
+  "hamstrings",
+  "hips",
+  "side-body",
+  "legs"
+ ],
+ "avoid": [
+  "low-back",
+  "neck",
+  "blood-pressure",
+  "headache"
+ ],
+ "posture": "stand",
+ "spine": "side",
+ "deep": false,
+ "easier": "standing-side-bend",
+ "harder": "triangle",
+ "shows": "left",
+ "sources": [
+  {
+   "title": "Art of Living: Triangle pose",
+   "url": "https://www.artofliving.org/in-en/yoga/yoga-poses/trikonasana-triangle-pose"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

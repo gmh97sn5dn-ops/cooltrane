@@ -1,0 +1,49 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "lizard",
+ "name": "Lizard",
+ "sanskrit": "Utthan Pristhasana",
+ "kind": "stretch",
+ "effort": 3,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 45,
+ "sided": true,
+ "what": "A deep stretch for the hips.",
+ "how": "From a low lunge, bring both hands inside the front foot. Lower to your forearms if you can. Keep the back knee on the mat.",
+ "helps": [
+  "hips",
+  "hip-flexors",
+  "hamstrings"
+ ],
+ "avoid": [
+  "knee"
+ ],
+ "posture": "lunge",
+ "spine": "forward",
+ "deep": false,
+ "easier": "low-lunge",
+ "harder": null,
+ "shows": "right",
+ "sources": [
+  {
+   "title": "Cleveland Clinic: Hip-opener stretches",
+   "url": "https://health.clevelandclinic.org/yoga-poses-that-can-stretch-your-hip-muscles/"
+  }
+ ],
+ "ownJudgement": [
+  "hip-flexors",
+  "hamstrings",
+  "knee"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

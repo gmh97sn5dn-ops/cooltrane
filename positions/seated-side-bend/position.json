@@ -24,8 +24,8 @@
  "posture": "sit",
  "spine": "side",
  "deep": false,
- "easier": null,
- "harder": null,
+ "easier": "supported-side-bend",
+ "harder": "gate",
  "shows": "right",
  "sources": [
   {

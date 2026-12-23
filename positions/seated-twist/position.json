@@ -1,0 +1,45 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "seated-twist",
+ "name": "Easy seated twist",
+ "sanskrit": "Parivrtta Sukhasana",
+ "kind": "stretch",
+ "effort": 2,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 35,
+ "sided": true,
+ "what": "Turns the spine gently while you sit.",
+ "how": "Sit cross-legged and place one hand on the opposite knee. Put the other hand behind you. Grow tall as you breathe in, turn as you breathe out.",
+ "helps": [
+  "upper-back",
+  "low-back"
+ ],
+ "avoid": [
+  "low-back",
+  "knee"
+ ],
+ "posture": "sit",
+ "spine": "twist",
+ "deep": false,
+ "easier": null,
+ "harder": "half-lord-twist",
+ "shows": "left",
+ "sources": [],
+ "ownJudgement": [
+  "upper-back",
+  "low-back",
+  "knee"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "half-camel",
+ "name": "Half camel",
+ "sanskrit": "Ardha Ustrasana",
+ "kind": "stretch",
+ "effort": 2,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 30,
+ "sided": true,
+ "what": "The light version of camel. Opens chest and hips one side at a time.",
+ "how": "Kneel with your hips above your knees. Rest one hand on a tall block or your heel and reach the other arm up. Lift your chest instead of leaning far back.",
+ "helps": [
+  "chest",
+  "hip-flexors",
+  "shoulders"
+ ],
+ "avoid": [
+  "low-back",
+  "neck",
+  "knee",
+  "ankle"
+ ],
+ "posture": "fours",
+ "spine": "back",
+ "deep": false,
+ "easier": "sphinx",
+ "harder": "camel",
+ "shows": "right",
+ "sources": [
+  {
+   "title": "Art of Living: Camel pose",
+   "url": "https://www.artofliving.org/us-en/yoga/poses/camel-pose-ustrasana"
+  }
+ ],
+ "ownJudgement": [
+  "knee"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

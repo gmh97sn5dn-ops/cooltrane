@@ -1,0 +1,52 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "bow",
+ "name": "Bow pose",
+ "sanskrit": "Dhanurasana",
+ "kind": "strength",
+ "effort": 4,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 25,
+ "sided": false,
+ "what": "Opens the whole front of the body and strengthens the back.",
+ "how": "Lie on your front, bend your knees and hold your ankles. Press your feet back into your hands and let your chest lift. Keep breathing.",
+ "helps": [
+  "chest",
+  "upper-back",
+  "low-back",
+  "shoulders",
+  "hip-flexors"
+ ],
+ "avoid": [
+  "low-back",
+  "neck",
+  "blood-pressure",
+  "headache",
+  "pregnancy"
+ ],
+ "posture": "prone",
+ "spine": "back",
+ "deep": true,
+ "easier": "half-bow",
+ "harder": null,
+ "sources": [
+  {
+   "title": "Art of Living: Bow pose",
+   "url": "https://www.artofliving.org/in-en/yoga/yoga-poses/dhanurasana-bow-pose"
+  }
+ ],
+ "ownJudgement": [
+  "hip-flexors"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

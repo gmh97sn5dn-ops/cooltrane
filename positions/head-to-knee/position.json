@@ -1,0 +1,53 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "head-to-knee",
+ "name": "Head to knee",
+ "sanskrit": "Janu Sirsasana",
+ "kind": "stretch",
+ "effort": 2,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 50,
+ "sided": true,
+ "what": "Stretches one leg at a time and the lower back.",
+ "how": "Sit with one leg straight and the other foot against the inner thigh. Turn towards the straight leg and fold. Keep the straight knee soft.",
+ "helps": [
+  "hamstrings",
+  "low-back",
+  "calves",
+  "hips"
+ ],
+ "avoid": [
+  "knee",
+  "low-back"
+ ],
+ "posture": "sit",
+ "spine": "forward",
+ "deep": true,
+ "easier": "reclined-hamstring",
+ "harder": null,
+ "shows": "left",
+ "sources": [
+  {
+   "title": "Art of Living: One-legged forward bend",
+   "url": "https://www.artofliving.org/in-en/yoga/yoga-poses/janu-shirasasana-one-legged-forward-bend"
+  }
+ ],
+ "ownJudgement": [
+  "hamstrings",
+  "calves",
+  "hips",
+  "knee",
+  "low-back"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}
