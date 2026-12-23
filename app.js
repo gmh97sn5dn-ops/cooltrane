@@ -2,7 +2,7 @@ import * as db from './store.js';
 import * as gh from './sync.js';
 import {readTraining,match} from './import.js';
 import {$,h,ib,toast,clock,load,pic,head,open,sure,sessItem,face,nameOf,about,view,dlg,day,state,nav,HURTS,ENERGY,FEEL} from './ui.js';
-import {LIB,lib,check,mine,past} from './catalog.js';
+import {LIB,lib,check,fresh,mine,past} from './catalog.js';
 import {buildTab} from './build.js';
 import {ask,playing} from './player.js';
 import {detail} from './session.js';
@@ -17,15 +17,19 @@ nav.show=show;
 $('#tabs').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.tab;if(t){if(t==='build'&&state.tab==='build')state.draft=null;state.picked=null;nav.show(t)}});
 
 /* ---------- run: choose ---------- */
+const fetchPreset=async s=>{const f={...check(await load('sessions/'+s.file)),own:false};await db.put('sessions',f);return f};
 async function runTab(){
   if(state.picked)return detail(state.picked);
   const own=await mine(),hist=await past(),have=new Set(own.map(s=>s.id)),out=[h('p',{class:'brand'},'Cooltrane'),head('Choose a session',ib('gear','Settings',settings))];
   if(hist[0])out.push(h('p',{class:'soft',style:{marginTop:'6px'}},`Last time: ${hist[0].name}, ${day(hist[0].start).toLowerCase()}, ${Math.round(hist[0].seconds/60)} min`+(hist[0].hurts?.length?`. You noted: ${hist[0].hurts.map(k=>HURTS[k]?.toLowerCase()).join(', ')}.`:'.')));
   if(own.length)out.push(h('h2',{},'On this device'),h('ul',{class:'list'},own.map(s=>sessItem(s,`${s.minutes} min, ${ENERGY[s.energy].toLowerCase()} energy${s.own?'':', from the repository'}`,()=>{state.picked=s;nav.show()},face(s)))));
   const box=h('div',{},h('h2',{},'Session repository'),h('p',{class:'soft'},'Loading …'));out.push(box);
-  load('sessions/index.json').then(async j=>{await lib;const rest=j.sessions.filter(s=>!have.has(s.id));
+  load('sessions/index.json').then(async j=>{await lib;
+    // presets on this device follow the repository when it has a newer edition
+    const old=j.sessions.filter(s=>own.some(o=>o.id===s.id&&!o.own&&o.rev!==s.rev));if(old.length&&(await Promise.allSettled(old.map(fetchPreset))).some(r=>r.status==='fulfilled')&&state.tab==='run'&&!state.picked&&!playing()&&!dlg.open&&!state.fetched){state.fetched=true;return nav.show()}
+    const rest=j.sessions.filter(s=>!have.has(s.id));
     box.replaceChildren(h('h2',{},'Session repository'),rest.length?h('ul',{class:'list'},rest.map(s=>sessItem(s,`${s.minutes} min. ${s.note} (${Math.round(s.bytes/1024)} KB)`,async e=>{const b=e.currentTarget;b.disabled=true;
-      try{const f={...check(await load('sessions/'+s.file)),own:false};await db.put('sessions',f);navigator.storage?.persist?.();state.picked=f;toast('Saved on this device. It works offline now.');nav.show()}catch{b.disabled=false;toast('Could not download it. Are you online?')}},LIB[s.positions[Math.min(4,s.positions.length-1)]]))):h('p',{class:'soft'},'You have them all on this device.'))}).catch(()=>box.replaceChildren(h('h2',{},'Session repository'),h('p',{class:'soft'},'You are offline. Your saved sessions still work.')));
+      try{const f=await fetchPreset(s);navigator.storage?.persist?.();state.picked=f;toast('Saved on this device. It works offline now.');nav.show()}catch{b.disabled=false;toast('Could not download it. Are you online?')}},LIB[s.positions[Math.min(4,s.positions.length-1)]]))):h('p',{class:'soft'},'You have them all on this device.'))}).catch(()=>box.replaceChildren(h('h2',{},'Session repository'),h('p',{class:'soft'},'You are offline. Your saved sessions still work.')));
   return out}
 /* ---------- history ---------- */
 async function pastTab(){const l=await past();const imp=importer(l);if(!l.length)return[head('Past sessions'),h('p',{class:'soft',style:{margin:'12px 0 16px'}},'Your finished sessions will show up here, with how you felt and what hurt.'),imp];
@@ -59,7 +63,7 @@ function heart(e){const H=e.heart;if(!H)return null;const p=parts(e),S=H.samples
 function entry(e){const yoga=!!e.session;open(e.name,h('p',{class:'soft'},`${new Date(e.start).toLocaleString([],{dateStyle:'full',timeStyle:'short'})}`),h('p',{style:{marginTop:'8px'}},yoga?`${Math.round(e.seconds/60)} of ${Math.round(e.planned/60)} min, ${ENERGY[e.energy].toLowerCase()} energy`+(e.complete?'':', ended early'):`${Math.round(e.seconds/60)} min, imported`),
   heart(e),h('h2',{},'How you felt'),h('p',{},e.feel!=null?FEEL[e.feel]:'Not answered'),h('h2',{},'What hurt'),h('p',{},e.hurts?e.hurts.length?e.hurts.map(k=>HURTS[k]).join(', '):'Nothing':'Not answered'),e.note?[h('h2',{},'Note'),h('p',{},e.note)]:null,
   yoga?[h('h2',{},'Positions'),h('p',{},e.positions.map(nameOf).join(', ')||'None finished')]:null,
-  h('div',{class:'row wrap',style:{marginTop:'22px'}},yoga?h('button',{class:'btn main',type:'button',onclick:async()=>{const s=await db.get('sessions',e.session);if(!s){toast('This session is no longer on this device.');return}state.picked=s;state.tab='run';dlg.close()}},'Do it again'):null,h('button',{class:'btn',type:'button',onclick:()=>ask(e)},yoga?'Change answers':'Add how you felt'),
+  h('div',{class:'row wrap',style:{marginTop:'22px'}},yoga?h('button',{class:'btn main',type:'button',onclick:async()=>{const s=await db.get('sessions',e.session);if(!s){toast('This session is no longer on this device.');return}state.picked=fresh(s);state.tab='run';dlg.close()}},'Do it again'):null,h('button',{class:'btn',type:'button',onclick:()=>ask(e)},yoga?'Change answers':'Add how you felt'),
     h('button',{class:'btn bad',type:'button',onclick:()=>sure('Delete this entry?','Delete',async()=>{await db.del('history',e.id);gh.remember(e.id);gh.sync();nav.show()})},'Delete')))}
 
 document.addEventListener('names',()=>gh.sync());
