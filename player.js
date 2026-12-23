@@ -9,17 +9,19 @@ import {CUES} from './catalog.js';
 const pl=$('#player');let R=null,lock=null;
 export const playing=()=>!!R;
 const wake=async()=>{try{lock=await navigator.wakeLock?.request('screen')}catch{}};
-export function start(s,minutes,energy){
-  const p=plan(s,minutes,energy),steps=p.blocks.flatMap((b,bi)=>b.steps.map((x,i)=>({...x,block:bi,first:i===0})));
+/* tune: see plan.js. asked: the two answers {time, level}, kept in the history. */
+export function start(s,minutes,energy,tune,asked=null){
+  const p=plan(s,minutes,energy,tune),steps=p.blocks.flatMap((b,bi)=>b.steps.map((x,i)=>({...x,block:bi,first:i===0})));
   snd.unlock(db.pref.get('mix',false));
-  R={s,p,steps,i:0,phase:steps[0].transition?'prep':'hold',left:steps[0].transition||steps[0].hold,told:0,on:true,at:performance.now(),active:0,held:new Set(),begun:new Date().toISOString(),t0:Date.now(),marks:[],timer:setInterval(tick,200),el:{}};
+  R={s,p,asked,steps,i:0,phase:steps[0].transition?'prep':'hold',left:steps[0].transition||steps[0].hold,told:0,on:true,at:performance.now(),active:0,held:new Set(),begun:new Date().toISOString(),t0:Date.now(),marks:[],timer:setInterval(tick,200),el:{}};
   $('#toast').classList.remove('on');document.body.style.overflow='hidden';pl.hidden=false;wake();draw();announce()}
 const muted=()=>!db.pref.get('voice',true);
 /* A change without a pause is named a few seconds early, while the current position still runs. */
 const EARLY=5;
 function announce(i=R.i){R.told=i;const x=R.steps[i],p=R.s.positions[x.position],prev=R.steps[i-1];if(muted())return;snd.hush();
   if(prev&&!x.first&&prev.position===x.position&&prev.side&&x.side!==prev.side&&prev.round===x.round)return snd.say(CUES.switch,CUES[x.side]);
-  snd.say(x.first?CUES[R.p.blocks[x.block].type]:null,spoken(p),x.side?CUES[x.side]:null)}
+  const type=R.p.blocks[x.block].type,fresh=x.first&&(!prev||R.p.blocks[prev.block].type!==type); // several exercise blocks are announced once
+  snd.say(fresh?CUES[type]:null,spoken(p),x.side?CUES[x.side]:null)}
 function tick(){if(!R?.on)return;const now=performance.now(),d=Math.min((now-R.at)/1000,5);R.at=now;R.left-=d;R.active+=d;
   while(R&&R.left<=0){const over=R.left;advance();if(!R)return;R.left+=over}
   const n=R.steps[R.i+1];if(R.phase==='hold'&&n&&!n.transition&&R.told<=R.i&&R.left<=EARLY)announce(R.i+1);paint()}
@@ -39,7 +41,7 @@ function draw(){
   E.bars=R.p.blocks.map(b=>h('b'));const nx=n?R.s.positions[n.position]:null;
   pl.replaceChildren(h('div',{class:'row between'},ib('x','End session',leave),h('span',{class:'soft small'},b.title+(b.rounds>1?`, round ${x.round} of ${b.rounds}`:'')),h('button',{class:'icon',type:'button','aria-label':muted()?'Turn sound on':'Turn sound off',onclick:()=>{const m=muted();db.pref.set('voice',m);if(!m)snd.hush();draw()}},icon(muted()?'off':'on'))),
     h('div',{class:'prog','aria-hidden':'true'},R.p.blocks.map((b,i)=>h('i',{style:{flex:String(b.seconds)}},E.bars[i]))),
-    h('div',{class:'stage'},E.img,h('div',{},h('span',{class:'state'},!R.on?'Paused':prep?'Get into position':x.side?(x.side==='right'?'Right side':'Left side'):p.kind==='rest'?'Rest':'Hold'),h('h1',{},nameOf(p)),h('p',{class:'soft small'},(p.sanskrit===p.name?'':p.sanskrit||'')+(prep&&x.side?', '+x.side+' side':'')),h('p',{class:'how'},p.how))),
+    h('div',{class:'stage'},E.img,h('div',{},h('span',{class:'state'},!R.on?'Paused':prep?'Get into position':x.side?(x.side==='right'?'Right side':'Left side'):p.kind==='rest'?(b.type==='warmup'&&!R.i?'Arrive and breathe':'Rest'):p.images.length>1?'Move with your breath':'Hold'),h('h1',{},nameOf(p)),h('p',{class:'soft small'},(p.sanskrit===p.name?'':p.sanskrit||'')+(prep&&x.side?', '+x.side+' side':'')),h('p',{class:'how'},p.how))),
     E.time,
     h('div',{},h('div',{class:'ctrl'},h('button',{type:'button','aria-label':'Previous position',onclick:()=>go(Math.max(0,R.i-1))},icon('prev')),h('button',{class:'play',type:'button','aria-label':R.on?'Pause':'Play',onclick:()=>toggle()},icon(R.on?'pause':'play')),h('button',{type:'button','aria-label':'Next position',onclick:()=>R.i<R.steps.length-1?go(R.i+1):leave()},icon('next'))),
       E.next=h('p',{class:'soft small',style:{marginTop:'12px',minHeight:'1.5em'}},nx?`Next: ${nameOf(nx)}${n.side?', '+n.side+' side':''}`:'This is the last one')));
@@ -51,8 +53,8 @@ function close(){clearInterval(R.timer);lock?.release?.().catch(()=>{});lock=nul
 function leave(){const was=R.on;toggle(false);
   open('End this session?',h('p',{},`You have practised for ${Math.round(R.active/60)} min.`),h('div',{class:'row wrap',style:{marginTop:'18px'}},h('button',{class:'btn main',type:'button',onclick:()=>{dlg.close();toggle(true)}},'Continue'),h('button',{class:'btn',type:'button',onclick:()=>{dlg.close();finish(false)}},'End and save'),h('button',{class:'btn bad',type:'button',onclick:()=>{dlg.close();close();nav.show()}},'End without saving')))}
 async function finish(complete){
-  const{s,p,steps,held,active,begun,marks,t0}=R,seen=[...new Set([...held].map(i=>steps[i].position))];if(complete&&!muted())snd.say(CUES.done);close();
-  const e={id:uid(),session:s.id,name:s.name,discipline:'yoga',start:begun,updated:new Date().toISOString(),seconds:Math.round(active),planned:p.total,wall:Math.round((Date.now()-t0)/1000),marks,energy:p.energy,complete,positions:seen.map(i=>({id:i,name:s.positions[i].name})),feel:null,hurts:null,note:''};
+  const{s,p,asked,steps,held,active,begun,marks,t0}=R,seen=[...new Set([...held].map(i=>steps[i].position))];if(complete&&!muted())snd.say(CUES.done);close();
+  const e={id:uid(),session:s.id,name:s.name,discipline:'yoga',start:begun,updated:new Date().toISOString(),seconds:Math.round(active),planned:p.total,wall:Math.round((Date.now()-t0)/1000),marks,energy:p.energy,asked,complete,positions:seen.map(i=>({id:i,name:s.positions[i].name})),feel:null,hurts:null,note:''};
   try{await db.put('history',e)}catch(x){toast('Could not save this session: '+x.message)}
   ask(e,complete)}
 export function ask(e,complete=e.complete){state.picked=null;const feel=new Set(e.feel==null?[]:[String(e.feel)]),hurts=new Set(e.hurts||[]),note=h('textarea',{value:e.note||''});let none=e.hurts?.length===0;

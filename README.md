@@ -16,6 +16,8 @@ The app and the public sessions live here. Personal sessions and history stay on
 
 **Timing.** Warm-up 5 to 10 minutes, longer before a stronger session. Exercise at least 10 minutes. Rest block always 20 minutes. Low energy means longer transitions and shorter strength holds, high energy the reverse.
 
+**Time and intensity.** Before a session you answer two questions on a scale of 1 to 5. `rules.js` turns the answers into minutes per block and picks positions, without AI or network; `adapt.js` is the prompt and explains the result. To tune the rules, tap the version number at the bottom of Settings, or add `#console` to the address. Changes stay on that device; use "Copy table" to turn them into new defaults in `RULES`. Check with `node tests/rules.mjs` (`-v` lists examples).
+
 **Add a position.** Describe it in `tools/positions-src.mjs`, draw it in `tools/poses.mjs`, run `node tools/build.mjs positions`, `python tools/voice.py <model folder>`, then `node tools/build.mjs`.
 
 **Add a session.** Add it to `tools/sessions-src.mjs` and run `node tools/build.mjs`.
