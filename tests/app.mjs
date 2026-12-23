@@ -1,7 +1,7 @@
 import {createRequire} from 'module';import fs from 'fs';const {chromium}=createRequire('/opt/node22/lib/node_modules/')('playwright');
 const U='http://localhost:8123/',S='/tmp/shots/';fs.mkdirSync(S,{recursive:true});
 const ok=(c,m)=>console.log(c?'ok  ':'FAIL',m);const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
-async function ctx(o={}){const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:1.5,hasTouch:true,isMobile:true,...o});const p=await c.newPage();p.on('console',m=>['error','warning'].includes(m.type())&&console.log('console',m.text()));p.on('pageerror',e=>console.log('PAGEERROR',e.stack));return[c,p]}
+async function ctx(o={}){const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:1.5,hasTouch:true,isMobile:true,...o});const p=await c.newPage();p.setDefaultTimeout(6000);p.on('console',m=>['error','warning'].includes(m.type())&&console.log('console',m.text()));p.on('pageerror',e=>console.log('PAGEERROR',e.stack));return[c,p]}
 const wide=p=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('dialog[open]')].every(d=>d.scrollWidth<=d.clientWidth));
 const T={
 async main(){const[c,p]=await ctx({serviceWorkers:'block'});await p.clock.install();await p.goto(U);await p.getByText('Session repository').waitFor();await p.getByText('Gentle back care').waitFor();

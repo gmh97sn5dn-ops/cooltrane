@@ -1,7 +1,7 @@
 import * as db from './store.js';
 import * as gh from './sync.js';
 import {readTraining,match} from './import.js';
-import {$,h,ib,toast,clock,load,pic,head,open,sure,sessItem,face,view,dlg,day,state,nav,HURTS,ENERGY,FEEL} from './ui.js';
+import {$,h,ib,toast,clock,load,pic,head,open,sure,sessItem,face,about,view,dlg,day,state,nav,HURTS,ENERGY,FEEL} from './ui.js';
 import {LIB,lib,check,mine,past} from './catalog.js';
 import {buildTab} from './build.js';
 import {ask,playing} from './player.js';
