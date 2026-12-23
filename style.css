@@ -82,3 +82,4 @@ dialog .body{padding:14px 16px calc(28px + env(safe-area-inset-bottom))}
 .facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:0 0 12px}.facts dt{color:var(--soft);font-size:.875rem}.facts dd{margin:0;font:700 1.4rem var(--round);font-variant-numeric:tabular-nums}.facts small{font-size:.8rem;font-weight:500}
 .chart{display:block;width:100%;height:auto;touch-action:pan-y;fill:var(--soft);stroke:none;font-size:15px;cursor:crosshair}.chart .hr{fill:none;stroke:var(--pen);stroke-width:2.5}.chart .grid{stroke:var(--line);stroke-width:1}.chart .cut,.chart .cur{stroke:var(--soft);stroke-width:1}.chart .cut{stroke-dasharray:3 4}.chart .dot{fill:var(--pen);stroke:var(--card);stroke-width:2}.tip{min-height:1.5em}
 @media(max-width:480px){.chart{font-size:21px}}
+.brand{color:var(--pen);font:700 1rem var(--round);margin-bottom:4px}

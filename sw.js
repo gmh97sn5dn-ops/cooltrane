@@ -1,6 +1,6 @@
 /* Keeps the app available offline and delivers new versions. To release: change VERSION here and in app.js to the same value.
    Sessions are not cached here: the app stores the ones you choose. */
-const VERSION='0.2.0',PREFIX='yoga-',CACHE=PREFIX+VERSION;
+const VERSION='0.2.1',PREFIX='cooltrane-',CACHE=PREFIX+VERSION;
 const FILES=['index.html','style.css','app.js','plan.js','store.js','sound.js','sync.js','import.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','positions/index.json','positions/audio.json','cues/index.json'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const get=async f=>{const r=await fetch(f+'?v='+VERSION,{cache:'reload'});if(!r.ok)throw Error(f);return r};

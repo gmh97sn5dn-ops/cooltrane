@@ -3,7 +3,7 @@ import * as db from './store.js';
 import * as snd from './sound.js';
 import * as gh from './sync.js';
 import {readTraining,match} from './import.js';
-export const VERSION='0.2.0';
+export const VERSION='0.2.1';
 
 /* ---------- small helpers ---------- */
 const $=s=>document.querySelector(s), view=$('#view'), dlg=$('#dlg'), PV=window.__PREVIEW;
@@ -65,7 +65,7 @@ const sessItem=(s,sub,onclick,p)=>h('li',{},h('button',{class:'sess',type:'butto
 const face=s=>{const items=s.blocks.find(b=>b.type==='practice').items;return s.positions[items[Math.min(1,items.length-1)].position]};
 async function runTab(){
   if(picked)return detail(picked);
-  const own=await mine(),hist=await past(),have=new Set(own.map(s=>s.id)),out=[head('Choose a session',ib('gear','Settings',settings))];
+  const own=await mine(),hist=await past(),have=new Set(own.map(s=>s.id)),out=[h('p',{class:'brand'},'Cooltrane'),head('Choose a session',ib('gear','Settings',settings))];
   if(hist[0])out.push(h('p',{class:'soft',style:{marginTop:'6px'}},`Last time: ${hist[0].name}, ${day(hist[0].start).toLowerCase()}, ${Math.round(hist[0].seconds/60)} min`+(hist[0].hurts?.length?`. You noted: ${hist[0].hurts.map(k=>HURTS[k]?.toLowerCase()).join(', ')}.`:'.')));
   if(own.length)out.push(h('h2',{},'On this device'),h('ul',{class:'list'},own.map(s=>sessItem(s,`${s.minutes} min, ${ENERGY[s.energy].toLowerCase()} energy${s.own?'':', from the repository'}`,()=>{picked=s;show()},face(s)))));
   const box=h('div',{},h('h2',{},'Session repository'),h('p',{class:'soft'},'Loading …'));out.push(box);
@@ -229,12 +229,12 @@ function entry(e){const yoga=!!e.session;open(e.name,h('p',{class:'soft'},`${new
 const owner=()=>/^(.+)\.github\.io$/.exec(location.hostname)?.[1];
 function settings(){const c=gh.cloud(),tick=(k,d,t,sub)=>h('label',{class:'row',style:{fontWeight:'400'}},h('input',{type:'checkbox',...(db.pref.get(k,d)?{checked:true}:{}),onchange:e=>db.pref.set(k,e.target.checked)}),h('span',{},h('b',{},t),h('span',{class:'soft small',style:{display:'block'}},sub)));
   const st=h('p',{class:'soft small',style:{marginTop:'10px'}});gh.state.on=()=>{st.textContent=gh.state.text};gh.state.on();
-  const repo=h('input',{value:c?.repo||(owner()?owner()+'/yoga-data':''),autocapitalize:'none',spellcheck:'false',placeholder:'your-name/yoga-data'}),key=h('input',{type:'password',autocomplete:'off'}),go=h('button',{class:'btn main',type:'button',style:{marginTop:'14px'},onclick:async()=>{go.disabled=true;try{await gh.connect(repo.value,key.value);settings()}catch(e){st.textContent=e.message;go.disabled=false}}},'Connect');
+  const repo=h('input',{value:c?.repo||(owner()?owner()+'/cooltrane-data':''),autocapitalize:'none',spellcheck:'false',placeholder:'your-name/cooltrane-data'}),key=h('input',{type:'password',autocomplete:'off'}),go=h('button',{class:'btn main',type:'button',style:{marginTop:'14px'},onclick:async()=>{go.disabled=true;try{await gh.connect(repo.value,key.value);settings()}catch(e){st.textContent=e.message;go.disabled=false}}},'Connect');
   open('Settings',h('h2',{style:{marginTop:0}},'Sound'),tick('voice',true,'Bell and spoken names','You can also switch this during a session.'),tick('mix',false,'Play over my own music','On a phone, the voice then follows the silent switch.'),
     h('h2',{},'Your data'),h('p',{},'Your sessions and history are stored on this device. To use them on several devices, connect a private GitHub repository.'),
     PV?h('p',{class:'soft small',style:{marginTop:'10px'}},'Connecting is not possible in this preview.'):c?[h('p',{style:{marginTop:'10px'}},'Connected to '+c.repo),h('div',{class:'row wrap',style:{marginTop:'12px'}},h('button',{class:'btn',type:'button',onclick:()=>gh.sync()},'Save now'),h('button',{class:'btn bad',type:'button',onclick:()=>{gh.disconnect();settings()}},'Disconnect')),st]
       :[h('label',{},'Private repository',repo),h('label',{},'Access key',key),h('p',{class:'soft small',style:{marginTop:'8px'}},'Make a fine-grained key on GitHub for this one repository, with "Contents: Read and write". It is stored on this device only.'),go,st],
-    h('h2',{},'Sources'),h('p',{},'Every position lists the pages behind its tags. These cover safety and intensity in general:'),h('ul',{class:'src'},GENERAL.map(link)),h('p',{class:'soft small',style:{marginTop:'20px'}},'Version '+VERSION))}
+    h('h2',{},'Sources'),h('p',{},'Every position lists the pages behind its tags. These cover safety and intensity in general:'),h('ul',{class:'src'},GENERAL.map(link)),h('p',{class:'soft small',style:{marginTop:'20px'}},'Cooltrane '+VERSION))}
 
 /* ---------- offline and updates ---------- */
 let reg=null;const update=()=>reg?.update().catch(()=>{});

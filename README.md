@@ -1,4 +1,4 @@
-# Yoga
+# Cooltrane
 
 A small, offline-first yoga app. Build a session, run it with a timer, pictures and spoken names, and look back at past sessions.
 The app and the public sessions live here. Personal sessions and history stay on the device, or in a private repository you connect in Settings.
