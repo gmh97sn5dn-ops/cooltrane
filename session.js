@@ -4,7 +4,7 @@ import {energyOf} from './rules.js';
 import {unlock} from './sound.js';
 import * as db from './store.js';
 import * as gh from './sync.js';
-import {h,clock,pic,sure,about,state,nav,nameOf,HURTS,CAUTIONS} from './ui.js';
+import {h,clock,pic,sure,about,state,nav,nameOf,ownVoice,HURTS,CAUTIONS} from './ui.js';
 import {lib,past,bundle} from './catalog.js';
 import {edit} from './build.js';
 import {start} from './player.js';
@@ -17,7 +17,7 @@ export async function detail(s){
     listBox.replaceChildren(...p.blocks.map(b=>{const seen=new Set();return h('section',{},h('h2',{},b.title+(b.rounds>1?`, ${b.rounds} rounds`:'')),h('ul',{class:'list'},b.steps.filter(x=>x.round===1&&!seen.has(x.position)&&seen.add(x.position)).map(x=>{const q=d.session.positions[x.position];return h('li',{class:'pos'},pic(q),h('button',{class:'grow',type:'button',onclick:()=>about(q)},h('b',{},nameOf(q)),h('span',{class:'soft small'},clock(x.hold)+(x.side?' each side':'')))) })))}))};
   const ask=chooser(s,sore,draw);
   bundle(s).catch(()=>{}); // fetches the spoken names early, for positions the rules add
-  const go=async()=>{unlock(db.pref.get('mix',false));const d=now;let r=d.session;try{r=await bundle(r)}catch{} // without the names it still runs
+  const go=async()=>{unlock({voice:ownVoice(s)});const d=now;let r=d.session;try{r=await bundle(r)}catch{} // without the names it still runs
     start(r,d.total,energyOf(d.level),d.tune,{time:d.time,level:d.level})};
   return[h('button',{class:'link',type:'button',onclick:()=>{state.picked=null;nav.show()}},'‹ All sessions'),h('h1',{},s.name),s.note?h('p',{class:'soft',style:{marginTop:'6px'}},s.note):null,
     ask,

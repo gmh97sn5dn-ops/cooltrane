@@ -52,6 +52,8 @@ export const ownNames=()=>db.pref.get('names',{});
 export const nameOf=p=>ownNames()[p.id]?.name||p.name;
 /* What the player says: the recording, or for your own names the text for the device's voice. */
 export const spoken=p=>{const o=ownNames()[p.id];return o?.name?{text:o.say||o.name}:p.audio?.name||{text:p.name}};
+/* Does this session need the device's own voice? */
+export const ownVoice=s=>{const o=ownNames();return Object.keys(s.positions).some(id=>o[id]?.name)};
 /* An empty name brings the original back. The entry stays, so that the change also reaches your other devices. */
 export function setName(id,name,say=''){const all=ownNames();all[id]={name:name.trim().slice(0,60),say:say.trim().slice(0,90),updated:new Date().toISOString()};db.pref.set('names',all);document.dispatchEvent(new CustomEvent('names',{detail:id}))}
 function rename(p){const o=ownNames()[p.id],name=h('input',{value:nameOf(p),maxlength:60}),say=h('input',{value:o?.say||'',maxlength:90,placeholder:'Only if the voice gets it wrong'}),box=h('details',{class:'rename'});

@@ -2,17 +2,16 @@ import * as db from './store.js';
 import * as snd from './sound.js';
 import * as gh from './sync.js';
 import {plan} from './plan.js';
-import {$,h,ib,icon,toast,uid,clock,pic,svgURI,chips,open,dlg,state,nav,nameOf,spoken,HURTS,FEEL} from './ui.js';
+import {$,h,ib,icon,toast,uid,clock,pic,svgURI,chips,open,dlg,state,nav,nameOf,spoken,ownVoice,HURTS,FEEL} from './ui.js';
 import {CUES} from './catalog.js';
 
 /* ---------- run: the player ---------- */
 const pl=$('#player');let R=null,lock=null;
 export const playing=()=>!!R;
 const wake=async()=>{try{lock=await navigator.wakeLock?.request('screen')}catch{}};
-/* tune: see plan.js. asked: the two answers {time, level}, kept in the history. */
+/* The caller unlocks the sound first, directly in the tap. tune: see plan.js. asked: the two answers {time, level}, kept in the history. */
 export function start(s,minutes,energy,tune,asked=null){
   const p=plan(s,minutes,energy,tune),steps=p.blocks.flatMap((b,bi)=>b.steps.map((x,i)=>({...x,block:bi,first:i===0})));
-  snd.unlock(db.pref.get('mix',false));
   R={s,p,asked,steps,i:0,phase:steps[0].transition?'prep':'hold',left:steps[0].transition||steps[0].hold,told:0,on:true,at:performance.now(),active:0,held:new Set(),begun:new Date().toISOString(),t0:Date.now(),marks:[],timer:setInterval(tick,200),el:{}};
   $('#toast').classList.remove('on');document.body.style.overflow='hidden';pl.hidden=false;wake();draw();announce()}
 const muted=()=>!db.pref.get('voice',true);
@@ -30,7 +29,7 @@ function advance(){const x=R.steps[R.i];
   R.held.add(R.i);if(R.i===R.steps.length-1){if(!muted())snd.bell(3);finish(true);return}
   go(R.i+1,false)}
 function go(i,byHand=true){const x=R.steps[i],told=R.told===i&&!byHand;R.i=i;R.phase=x.transition?'prep':'hold';R.left=x.transition||x.hold;R.at=performance.now();draw();if(!told)announce();else if(!muted())snd.bell()}
-function toggle(on=!R.on){R.on=on;R.at=performance.now();if(on){snd.unlock(db.pref.get('mix',false));wake()}else{snd.hush();lock?.release?.().catch(()=>{});lock=null}draw()}
+function toggle(on=!R.on){R.on=on;R.at=performance.now();if(on){snd.unlock({voice:ownVoice(R.s)});wake()}else{snd.hush();lock?.release?.().catch(()=>{});lock=null}draw()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(R?.on){toggle(false);R.auto=true}}else{if(R?.auto){R.auto=false;toast('Paused while the app was in the background.')}update()}});
 function draw(){
   const x=R.steps[R.i];if(R.marks.at(-1)?.type!==R.p.blocks[x.block].type)R.marks.push({t:Math.round((Date.now()-R.t0)/1000),type:R.p.blocks[x.block].type});
