@@ -15,7 +15,7 @@ export function check(s){const bad=()=>{throw Error('This is not a session file 
   if(s?.format!=='yoga-session'||!/^[\w-]{1,64}$/.test(s.id)||!Array.isArray(s.blocks)||typeof s.positions!=='object')bad();if(s.version>1)throw Error('This session was made by a newer version of the app.');
   for(const b of s.blocks){if(!BLOCK[b.type]||!Array.isArray(b.items))bad();for(const i of b.items){const p=s.positions[i.position];if(!p||!Array.isArray(p.images)||!p.images.every(x=>typeof x==='string')||!p.images.length||!(i.seconds>0))bad()}}
   for(const t in BLOCK)if(!s.blocks.some(b=>b.type===t&&b.items.length))bad();
-  return{...s,name:String(s.name||'Session').slice(0,80),minutes:Math.max(MINUTES_MIN,+s.minutes||45),energy:ENERGY[s.energy]?s.energy:'medium'}}
+  return{...s,ok:Array.isArray(s.ok)?s.ok.map(String):[],name:String(s.name||'Session').slice(0,80),minutes:Math.max(MINUTES_MIN,+s.minutes||45),energy:ENERGY[s.energy]?s.energy:'medium'}}
 /* Pictures, texts and strength follow the catalogue of this app version; a position it no longer has keeps its saved copy. */
 export const fresh=s=>({...s,positions:Object.fromEntries(Object.entries(s.positions).map(([id,p])=>[id,LIB[id]?{...slim(LIB[id]),audio:p.audio}:p]))});
 export const mine=async()=>(await lib.catch(()=>{}),await db.all('sessions')).map(fresh).sort((a,b)=>a.name.localeCompare(b.name));
