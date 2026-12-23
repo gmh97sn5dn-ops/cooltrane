@@ -1,0 +1,45 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "bridge",
+ "name": "Bridge",
+ "sanskrit": "Setu Bandha Sarvangasana",
+ "kind": "strength",
+ "effort": 2,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 40,
+ "sided": false,
+ "what": "Strengthens the buttocks and thighs and opens the chest.",
+ "how": "Lie on your back with your knees bent and feet near your hips. Press down and lift your hips. Do not turn your head.",
+ "helps": [
+  "glutes",
+  "low-back",
+  "chest",
+  "hip-flexors"
+ ],
+ "avoid": [
+  "neck",
+  "shoulder"
+ ],
+ "sources": [
+  {
+   "title": "Yoga Journal: Bridge pose",
+   "url": "https://www.yogajournal.com/poses/bridge-pose/"
+  },
+  {
+   "title": "Cleveland Clinic: Exercises for low back pain",
+   "url": "https://health.clevelandclinic.org/exercises-and-stretches-for-low-back-pain/"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

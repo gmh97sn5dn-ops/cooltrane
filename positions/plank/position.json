@@ -1,0 +1,46 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "plank",
+ "name": "Plank",
+ "sanskrit": "Phalakasana",
+ "kind": "strength",
+ "effort": 3,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 30,
+ "sided": false,
+ "what": "Strengthens the core, arms and shoulders.",
+ "how": "Place your hands under your shoulders and step your feet back. Make one straight line. Lower your knees if your hips sag.",
+ "helps": [
+  "core",
+  "arms"
+ ],
+ "avoid": [
+  "wrist",
+  "shoulder"
+ ],
+ "sources": [
+  {
+   "title": "Yoga Journal: Plank pose",
+   "url": "https://www.yogajournal.com/poses/plank-pose/"
+  },
+  {
+   "title": "Cleveland Clinic: Yoga poses for core strength",
+   "url": "https://health.clevelandclinic.org/yoga-poses-that-can-strengthen-your-core-muscles"
+  }
+ ],
+ "ownJudgement": [
+  "wrist",
+  "shoulder"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

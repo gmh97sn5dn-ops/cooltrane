@@ -1,0 +1,51 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "childs-pose",
+ "name": "Child's pose",
+ "sanskrit": "Balasana",
+ "kind": "rest",
+ "effort": 1,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 60,
+ "sided": false,
+ "what": "A resting stretch for the back, hips and shoulders.",
+ "how": "Kneel, sit back towards your heels and fold forward. Reach your arms ahead and rest your forehead on the mat or a cushion.",
+ "helps": [
+  "low-back",
+  "hips",
+  "shoulders",
+  "stress"
+ ],
+ "avoid": [
+  "knee"
+ ],
+ "sources": [
+  {
+   "title": "Cleveland Clinic: Child's pose",
+   "url": "https://health.clevelandclinic.org/childs-pose"
+  },
+  {
+   "title": "Cleveland Clinic: Hip-opener stretches",
+   "url": "https://health.clevelandclinic.org/yoga-poses-that-can-stretch-your-hip-muscles/"
+  },
+  {
+   "title": "Cramer et al. 2013, PLoS ONE: Adverse events associated with yoga",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3797727/"
+  }
+ ],
+ "ownJudgement": [
+  "knee"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

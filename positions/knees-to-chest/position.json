@@ -1,0 +1,42 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "knees-to-chest",
+ "name": "Knees to chest",
+ "sanskrit": "Apanasana",
+ "kind": "rest",
+ "effort": 1,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 45,
+ "sided": false,
+ "what": "Releases the lower back.",
+ "how": "Lie on your back and hug both knees in. Keep your shoulders down. Rock gently from side to side if it feels good.",
+ "helps": [
+  "low-back"
+ ],
+ "avoid": [
+  "pregnancy"
+ ],
+ "sources": [
+  {
+   "title": "Cedars-Sinai: Stretches and exercises for lower back pain",
+   "url": "https://www.cedars-sinai.org/stories-and-insights/expert-advice/the-best-stretches-and-exercises-for-lower-back-pain"
+  },
+  {
+   "title": "NCCIH (US National Institutes of Health): Yoga, effectiveness and safety",
+   "url": "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

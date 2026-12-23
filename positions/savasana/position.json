@@ -1,0 +1,41 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "savasana",
+ "name": "Savasana",
+ "sanskrit": "Savasana",
+ "kind": "rest",
+ "effort": 1,
+ "blocks": [
+  "close"
+ ],
+ "seconds": 1200,
+ "sided": false,
+ "what": "Deep rest, so that the practice can sink in.",
+ "how": "Lie on your back with your legs apart and your palms up. Put a rolled blanket under your knees if your back is sore. Do nothing.",
+ "helps": [
+  "stress"
+ ],
+ "avoid": [
+  "pregnancy"
+ ],
+ "sources": [
+  {
+   "title": "Yoga Journal: Corpse pose",
+   "url": "https://www.yogajournal.com/poses/corpse-pose-2/"
+  },
+  {
+   "title": "NCCIH (US National Institutes of Health): Yoga, effectiveness and safety",
+   "url": "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

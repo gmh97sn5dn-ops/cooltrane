@@ -1,0 +1,43 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "boat",
+ "name": "Boat pose",
+ "sanskrit": "Paripurna Navasana",
+ "kind": "strength",
+ "effort": 3,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 25,
+ "sided": false,
+ "what": "Strengthens the core and the hip flexors.",
+ "how": "Sit, lean back a little and lift your legs. Keep your back straight. Bend your knees to make it easier.",
+ "helps": [
+  "core",
+  "legs"
+ ],
+ "avoid": [
+  "low-back",
+  "pregnancy"
+ ],
+ "sources": [
+  {
+   "title": "Yoga Journal: Boat pose",
+   "url": "https://www.yogajournal.com/poses/full-boat-pose-2/"
+  },
+  {
+   "title": "Cleveland Clinic: Yoga poses for core strength",
+   "url": "https://health.clevelandclinic.org/yoga-poses-that-can-strengthen-your-core-muscles"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

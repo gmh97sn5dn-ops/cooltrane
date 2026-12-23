@@ -1,0 +1,45 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "warrior-1",
+ "name": "Warrior one",
+ "sanskrit": "Virabhadrasana I",
+ "kind": "strength",
+ "effort": 3,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 40,
+ "sided": true,
+ "what": "Strengthens the legs and builds stamina.",
+ "how": "Step one foot back and turn it slightly out. Bend the front knee above the ankle. Raise your arms and keep your ribs soft.",
+ "helps": [
+  "legs",
+  "core",
+  "shoulders",
+  "balance"
+ ],
+ "avoid": [
+  "knee",
+  "shoulder",
+  "neck",
+  "blood-pressure",
+  "ankle"
+ ],
+ "shows": "right",
+ "sources": [
+  {
+   "title": "Art of Living: Warrior pose",
+   "url": "https://www.artofliving.org/us-en/yoga/poses/yoga-warrior-pose"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

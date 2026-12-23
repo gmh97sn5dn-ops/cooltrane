@@ -1,0 +1,43 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "half-lift",
+ "name": "Half lift",
+ "sanskrit": "Ardha Uttanasana",
+ "kind": "stretch",
+ "effort": 1,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 30,
+ "sided": false,
+ "what": "Lengthens the spine and wakes up the back muscles.",
+ "how": "From the forward fold, rest your hands on your shins or thighs. Lift halfway until your back is flat. Look down.",
+ "helps": [
+  "hamstrings",
+  "upper-back"
+ ],
+ "avoid": [
+  "low-back"
+ ],
+ "sources": [
+  {
+   "title": "Cleveland Clinic: Sun salutations",
+   "url": "https://health.clevelandclinic.org/sun-salutation"
+  }
+ ],
+ "ownJudgement": [
+  "hamstrings",
+  "upper-back",
+  "low-back"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

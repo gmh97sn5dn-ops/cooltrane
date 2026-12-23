@@ -1,0 +1,44 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "triangle",
+ "name": "Triangle",
+ "sanskrit": "Utthita Trikonasana",
+ "kind": "stretch",
+ "effort": 2,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 40,
+ "sided": true,
+ "what": "Stretches the hamstrings, hips and side body.",
+ "how": "Stand wide with straight, unlocked legs. Reach forward, then lower your hand to your shin or a block. Lift the other arm.",
+ "helps": [
+  "hamstrings",
+  "hips",
+  "side-body",
+  "legs"
+ ],
+ "avoid": [
+  "low-back",
+  "neck",
+  "blood-pressure",
+  "headache"
+ ],
+ "shows": "left",
+ "sources": [
+  {
+   "title": "Art of Living: Triangle pose",
+   "url": "https://www.artofliving.org/in-en/yoga/yoga-poses/trikonasana-triangle-pose"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

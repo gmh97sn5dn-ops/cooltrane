@@ -1,0 +1,42 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "easy-seat",
+ "name": "Easy seat",
+ "sanskrit": "Sukhasana",
+ "kind": "rest",
+ "effort": 1,
+ "blocks": [
+  "warmup",
+  "close"
+ ],
+ "seconds": 60,
+ "sided": false,
+ "what": "Settles the breath and gets you sitting tall.",
+ "how": "Cross your shins and sit on a folded blanket if your back rounds. Rest your hands on your knees. Breathe slowly through the nose.",
+ "helps": [
+  "upper-back",
+  "hips",
+  "stress"
+ ],
+ "avoid": [
+  "knee"
+ ],
+ "sources": [
+  {
+   "title": "Yoga Journal: Easy pose",
+   "url": "https://www.yogajournal.com/poses/easy-pose-3/"
+  }
+ ],
+ "ownJudgement": [
+  "stress"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

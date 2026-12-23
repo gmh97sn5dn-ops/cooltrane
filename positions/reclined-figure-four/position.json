@@ -1,0 +1,49 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "reclined-figure-four",
+ "name": "Reclined figure four",
+ "sanskrit": "Supta Kapotasana",
+ "kind": "stretch",
+ "effort": 1,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 60,
+ "sided": true,
+ "what": "Stretches the buttocks and the outer hip, kindly to the knees.",
+ "how": "Lie on your back and cross one ankle over the other thigh. Pull the lower leg towards you. Keep your head down.",
+ "helps": [
+  "glutes",
+  "hips",
+  "low-back"
+ ],
+ "avoid": [
+  "pregnancy"
+ ],
+ "shows": "right",
+ "sources": [
+  {
+   "title": "Cedars-Sinai: Stretches and exercises for lower back pain",
+   "url": "https://www.cedars-sinai.org/stories-and-insights/expert-advice/the-best-stretches-and-exercises-for-lower-back-pain"
+  },
+  {
+   "title": "Cleveland Clinic: Hip-opener stretches",
+   "url": "https://health.clevelandclinic.org/yoga-poses-that-can-stretch-your-hip-muscles/"
+  },
+  {
+   "title": "NCCIH (US National Institutes of Health): Yoga, effectiveness and safety",
+   "url": "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f4f2fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15131f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Yoga">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<title>Yoga</title>
+</head>
+<body>
+<div id="banner" hidden></div>
+<main id="view"></main>
+<nav id="tabs" aria-label="Main">
+ <button data-tab="build"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h10M4 18h6M18 13v8M14 17h8"/></svg>Build</button>
+ <button data-tab="run"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.500z"/></svg>Run</button>
+ <button data-tab="past"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4h4M12 8v4.500l3 2"/></svg>History</button>
+</nav>
+<div id="player" hidden></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<noscript>This app needs JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

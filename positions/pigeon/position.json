@@ -1,0 +1,42 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "pigeon",
+ "name": "Sleeping pigeon",
+ "sanskrit": "Eka Pada Rajakapotasana",
+ "kind": "stretch",
+ "effort": 2,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 60,
+ "sided": true,
+ "what": "A deep stretch for the outer hip.",
+ "how": "Bring one shin forward and slide the other leg back. Fold over the front leg. Choose the reclined figure four if your knee complains.",
+ "helps": [
+  "hips",
+  "glutes"
+ ],
+ "avoid": [
+  "knee"
+ ],
+ "shows": "right",
+ "sources": [
+  {
+   "title": "Cleveland Clinic: Hip-opener stretches",
+   "url": "https://health.clevelandclinic.org/yoga-poses-that-can-stretch-your-hip-muscles/"
+  }
+ ],
+ "ownJudgement": [
+  "glutes",
+  "knee"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

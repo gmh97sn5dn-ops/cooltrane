@@ -1,0 +1,40 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "mountain",
+ "name": "Mountain pose",
+ "sanskrit": "Tadasana",
+ "kind": "mobility",
+ "effort": 1,
+ "blocks": [
+  "warmup"
+ ],
+ "seconds": 30,
+ "sided": false,
+ "what": "Finds good posture and balance before you move.",
+ "how": "Stand with your feet hip-width apart and your knees soft. Spread your weight evenly. Let your shoulders drop.",
+ "helps": [
+  "balance",
+  "upper-back"
+ ],
+ "avoid": [],
+ "sources": [
+  {
+   "title": "Yoga Journal: Mountain pose",
+   "url": "https://www.yogajournal.com/poses/mountain-pose/"
+  },
+  {
+   "title": "Cleveland Clinic: Yoga for beginners",
+   "url": "https://health.clevelandclinic.org/yoga-for-beginners"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

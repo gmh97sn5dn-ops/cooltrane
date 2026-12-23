@@ -1,0 +1,45 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "chair",
+ "name": "Chair pose",
+ "sanskrit": "Utkatasana",
+ "kind": "strength",
+ "effort": 3,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 30,
+ "sided": false,
+ "what": "Strengthens the thighs, ankles and core.",
+ "how": "Stand with your feet together or hip-width apart. Bend your knees and sit back as if into a chair. Keep your weight in your heels.",
+ "helps": [
+  "legs",
+  "core",
+  "low-back"
+ ],
+ "avoid": [
+  "knee",
+  "ankle",
+  "headache"
+ ],
+ "sources": [
+  {
+   "title": "Art of Living: Chair pose",
+   "url": "https://www.artofliving.org/in-en/yoga/yoga-poses/utkatasana-chair-pose"
+  },
+  {
+   "title": "Cleveland Clinic: Yoga poses for core strength",
+   "url": "https://health.clevelandclinic.org/yoga-poses-that-can-strengthen-your-core-muscles"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

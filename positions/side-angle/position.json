@@ -1,0 +1,45 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "side-angle",
+ "name": "Side angle",
+ "sanskrit": "Utthita Parsvakonasana",
+ "kind": "strength",
+ "effort": 3,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 40,
+ "sided": true,
+ "what": "Strengthens the legs and stretches the whole side of the body.",
+ "how": "From warrior two, rest your forearm on the front thigh. Reach the top arm over your ear. Keep both sides of your waist long.",
+ "helps": [
+  "legs",
+  "side-body",
+  "hips",
+  "balance"
+ ],
+ "avoid": [
+  "knee",
+  "neck"
+ ],
+ "shows": "left",
+ "sources": [
+  {
+   "title": "Yoga Journal: Extended side angle pose",
+   "url": "https://www.yogajournal.com/poses/extended-side-angle-pose-2/"
+  }
+ ],
+ "ownJudgement": [
+  "knee",
+  "neck"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

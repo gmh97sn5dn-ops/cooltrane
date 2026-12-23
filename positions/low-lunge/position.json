@@ -1,0 +1,42 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "low-lunge",
+ "name": "Low lunge",
+ "sanskrit": "Anjaneyasana",
+ "kind": "stretch",
+ "effort": 2,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 45,
+ "sided": true,
+ "what": "Opens the front of the hip of the back leg.",
+ "how": "Step one foot forward and lower the back knee. Lift your chest and raise your arms. Put a blanket under the knee if it is sore.",
+ "helps": [
+  "hip-flexors",
+  "hips"
+ ],
+ "avoid": [
+  "knee"
+ ],
+ "shows": "right",
+ "sources": [
+  {
+   "title": "Cleveland Clinic: Hip-opener stretches",
+   "url": "https://health.clevelandclinic.org/yoga-poses-that-can-stretch-your-hip-muscles/"
+  }
+ ],
+ "ownJudgement": [
+  "knee"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

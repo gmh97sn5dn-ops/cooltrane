@@ -1,0 +1,47 @@
+/* Body shapes for figure.mjs. In side views the first limb is the near one. Two shapes = the picture alternates. */
+const G=4; const same=x=>[x,x];
+const lying={t:180,h:180,face:-1};           // on the back, head to the left
+const thighUp=(to,bend=1)=>({to,bend});
+const legV=(k,a,e)=>({a:[k,a],e});
+export const SHAPES={
+ 'easy-seat':[{view:'front',p:[120,12],h:90,legs:[{pts:[[82,13],[124,7]],e:0},{pts:[[158,13],[114,6]],e:180}],arms:[{to:[90,20],bend:-1,e:-100},{to:[150,20],bend:1,e:-80}]}],
+ 'meditation':[{view:'front',p:[120,12],h:90,legs:[{pts:[[82,13],[124,7]],e:0},{pts:[[158,13],[114,6]],e:180}],arms:[{to:[113,24],bend:-1,e:0},{to:[127,24],bend:1,e:180}]}],
+ 'seated-side-bend':[{view:'front',p:[120,12],t:112,h:122,legs:[{pts:[[82,13],[124,7]],e:0},{pts:[[158,13],[114,6]],e:180}],arms:[{to:[68,5],bend:-1,e:180},{a:[118,150]}]}],
+ 'cat-cow':[
+  {p:[88,43],t:9,b:19,h:-58,legs:same({a:[-90,180],e:180}),arms:same({to:[132,4],bend:1,e:0})},
+  {p:[88,43],t:9,b:-17,h:55,legs:same({a:[-90,180],e:180}),arms:same({to:[132,4],bend:1,e:0})}],
+ 'childs-pose':[{p:[84,21],t:-10,b:13,h:-24,legs:same({pts:[[118,7],[80,4]],e:180}),arms:same({pts:[[153,8],[175,4]],e:0}),headLast:true}],
+ 'puppy':[{p:[90,43],t:-33,b:-4,h:-24,legs:same({a:[-90,180],e:180}),arms:same({pts:[[151,8],[173,4]],e:0})}],
+ 'mountain':[{view:'front',p:[120,81],legs:[{a:[-91,-90],e:-100},{a:[-89,-90],e:-80}].map(x=>({...x,end:.45})),arms:[{a:[-104,-96]},{a:[-76,-84]}]}],
+ 'upward-salute':[{view:'front',p:[120,81],legs:[{a:[-91,-90],e:-100,end:.45},{a:[-89,-90],e:-80,end:.45}],arms:[{a:[102,86]},{a:[78,94]}],armsBehind:true}],
+ 'standing-forward-fold':[{p:[112,81],t:-66,b:8,h:-92,legs:same({a:[-88,-92],e:0}),arms:same({to:[147,5],bend:1,e:0})}],
+ 'half-lift':[{p:[104,81],t:4,b:-3,h:2,legs:same({a:[-88,-92],e:0}),arms:same({to:[128,48],bend:-1,e:-100})}],
+ 'downward-dog':[{p:[112,79],t:-41,b:-3,h:-52,legs:same({to:[70,9],bend:1,e:-35}),arms:same({a:[-41,-41],e:0})}],
+ 'plank':[{p:[108,38],t:17,h:12,legs:same({a:[202,202],e:-70}),arms:same({to:[152,4],bend:1,e:0})}],
+ 'cobra':[{p:[92,9],t:30,b:-11,h:62,legs:same({a:[181,181],e:180}),arms:same({to:[134,4],bend:-1,e:0})}],
+ 'sphinx':[{p:[90,9],t:24,b:-9,h:55,legs:same({a:[181,181],e:180}),arms:same({pts:[[132,5],[153,4]],e:0})}],
+ 'locust':[{p:[108,10],t:16,b:-8,h:28,legs:[{a:[170,166]},{a:[172,169]}],arms:same({a:[178,176]})}],
+ 'low-lunge':[{p:[108,42],t:88,b:-4,h:88,legs:[{to:[146,6],bend:1,e:0},{pts:[[76,6],[40,4]],e:180}],arms:[{a:[84,88]},{a:[78,86]}]}],
+ 'warrior-1':[{p:[106,54],t:88,h:88,legs:[{to:[148,6],bend:1,e:0},{to:[42,7],bend:1,e:-10}],arms:[{a:[86,90]},{a:[80,88]}]}],
+ 'warrior-2':[{view:'front',p:[116,54],h:90,legs:[{to:[44,7],bend:1,e:-150,end:.6},{to:[160,6],bend:1,e:0}],arms:[{a:[180,180]},{a:[0,0]}]}],
+ 'side-angle':[{view:'front',p:[112,52],t:30,h:32,legs:[{to:[38,5],bend:1,e:-150,end:.6},{to:[158,6],bend:1,e:0}],arms:[{a:[38,34]},{pts:[[150,55],[128,61]],e:172}],armsBehind:false}],
+ 'triangle':[{view:'front',p:[112,66],t:8,h:8,legs:[{to:[54,5],bend:1,e:-150,end:.6},{to:[168,4],bend:1,e:0}],arms:[{a:[90,90]},{a:[-90,-91]}]}],
+ 'chair':[{p:[96,50],t:62,b:-2,h:64,legs:same({to:[112,6],bend:1,e:0}),arms:[{a:[70,70]},{a:[63,65]}]}],
+ 'tree':[{view:'front',p:[120,81],legs:[{a:[-86,-90],e:-90,end:.45},{pts:[[155,68],[127,61]],e:-75}],arms:[{pts:[[92,122],[117,110]],e:78},{pts:[[148,122],[123,110]],e:102}]}],
+ 'garland':[{p:[96,22],t:72,b:3,h:80,legs:same({to:[112,6],bend:1,e:0}),arms:same({pts:[[126,42],[134,62]],e:80})}],
+ 'bird-dog':[{p:[100,43],t:9,h:14,legs:[{a:[178,180]},{a:[-90,180],e:180}],arms:[{to:[144,4],bend:1,e:0},{a:[-2,2]}]}],
+ 'bridge':[{p:[116,40],t:211,b:-3,h:180,face:-1,legs:same({to:[150,6],bend:1,e:0}),arms:same({pts:[[98,5],[120,4]],e:0})}],
+ 'boat':[{p:[104,13],t:122,h:112,legs:same({a:[44,44]}),arms:same({a:[4,4]})}],
+ 'staff':[{p:[82,10],t:90,h:90,legs:same({a:[0,0],e:80}),arms:same({to:[80,8],bend:-1,e:0})}],
+ 'seated-forward-fold':[{p:[76,10],t:26,b:12,h:12,legs:same({a:[0,0],e:80}),arms:same({to:[156,17],bend:-1,e:0})}],
+ 'bound-angle':[{view:'front',p:[120,12],h:90,legs:[{pts:[[84,10],[115,5]],e:-20},{pts:[[156,10],[125,5]],e:200}].map(x=>({...x,end:.6})),arms:[{to:[116,9],bend:-1,e:0,end:.5},{to:[124,9],bend:1,e:180,end:.5}]}],
+ 'pigeon':[{p:[104,15],t:12,b:9,h:-2,legs:[{pts:[[140,8],[116,6]],e:180},{a:[184,181],e:180}],arms:same({pts:[[170,8],[190,4]],e:0})}],
+ 'knees-to-chest':[{...lying,p:[130,10],legs:same({pts:[[103,38],[138,46]],e:30}),arms:same({pts:[[88,32],[109,42]],e:20})}],
+ 'reclined-hamstring':[{...lying,p:[126,9],legs:[{a:[92,92],e:170},{a:[0,0],e:80}],arms:same({pts:[[104,24],[120,41]],e:60})}],
+ 'reclined-figure-four':[{...lying,p:[124,10],legs:[{pts:[[134,46],[113,52]],e:120},{pts:[[112,46],[148,56]],e:60}],arms:same({pts:[[100,28],[116,42]],e:30})}],
+ 'happy-baby':[{...lying,p:[128,12],b:-3,legs:same({pts:[[104,40],[108,77]],e:180}),arms:same({pts:[[92,30],[104,72]],e:80,end:.4})}],
+ 'supine-twist':[{view:'front',top:true,p:[120,82],h:96,legs:[{pts:[[152,100],[176,72]],e:-60},{pts:[[156,92],[182,64]],e:-60}],arms:[{a:[178,180]},{a:[2,0]}]}],
+ 'legs-up-wall':[{...lying,p:[150,10],legs:same({a:[88,89],e:170}),arms:same({a:[-8,2],e:0}),extra:'<path class="w" d="M166 20V186"/>'}],
+ 'constructive-rest':[{...lying,p:[122,10],legs:same({to:[154,6],bend:1,e:0}),arms:same({pts:[[94,22],[112,20]],e:0})}],
+ 'savasana':[{...lying,p:[118,10],legs:same({a:[-2,-3],e:58}),arms:same({a:[-8,0],e:0})}],
+};

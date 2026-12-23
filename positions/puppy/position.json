@@ -1,0 +1,40 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "puppy",
+ "name": "Puppy pose",
+ "sanskrit": "Uttana Shishosana",
+ "kind": "stretch",
+ "effort": 1,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 45,
+ "sided": false,
+ "what": "Stretches the shoulders and the upper back.",
+ "how": "From hands and knees, walk your hands forward and let your chest sink. Keep your hips above your knees.",
+ "helps": [
+  "shoulders",
+  "upper-back"
+ ],
+ "avoid": [
+  "shoulder",
+  "knee"
+ ],
+ "sources": [],
+ "ownJudgement": [
+  "shoulders",
+  "upper-back",
+  "shoulder",
+  "knee"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

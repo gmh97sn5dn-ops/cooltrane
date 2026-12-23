@@ -1,0 +1,45 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "seated-side-bend",
+ "name": "Seated side bend",
+ "sanskrit": "Parsva Sukhasana",
+ "kind": "stretch",
+ "effort": 1,
+ "blocks": [
+  "warmup"
+ ],
+ "seconds": 40,
+ "sided": true,
+ "what": "Opens the side of the trunk.",
+ "how": "Sit cross-legged with one hand on the floor. Reach the other arm up and over. Keep both sitting bones heavy.",
+ "helps": [
+  "side-body",
+  "low-back"
+ ],
+ "avoid": [
+  "knee"
+ ],
+ "shows": "right",
+ "sources": [
+  {
+   "title": "Cleveland Clinic: Exercises for low back pain",
+   "url": "https://health.clevelandclinic.org/exercises-and-stretches-for-low-back-pain/"
+  },
+  {
+   "title": "Yoga Journal: Easy pose",
+   "url": "https://www.yogajournal.com/poses/easy-pose-3/"
+  }
+ ],
+ "ownJudgement": [
+  "side-body"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

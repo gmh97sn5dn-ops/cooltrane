@@ -1,0 +1,41 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "upward-salute",
+ "name": "Upward salute",
+ "sanskrit": "Urdhva Hastasana",
+ "kind": "mobility",
+ "effort": 1,
+ "blocks": [
+  "warmup"
+ ],
+ "seconds": 30,
+ "sided": false,
+ "what": "Stretches the shoulders and lengthens the spine.",
+ "how": "From mountain pose, breathe in and reach both arms up. Keep your shoulders away from your ears. Skip any back arch if your back is sore.",
+ "helps": [
+  "shoulders",
+  "upper-back"
+ ],
+ "avoid": [
+  "shoulder",
+  "neck"
+ ],
+ "sources": [
+  {
+   "title": "Cleveland Clinic: Sun salutations",
+   "url": "https://health.clevelandclinic.org/sun-salutation"
+  }
+ ],
+ "ownJudgement": [
+  "shoulder"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

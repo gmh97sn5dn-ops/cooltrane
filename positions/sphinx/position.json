@@ -1,0 +1,41 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "sphinx",
+ "name": "Sphinx",
+ "sanskrit": "Salamba Bhujangasana",
+ "kind": "stretch",
+ "effort": 1,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 60,
+ "sided": false,
+ "what": "A gentle backbend that opens the chest.",
+ "how": "Lie on your front and prop yourself on your forearms, elbows under your shoulders. Lift your chest and keep your neck long.",
+ "helps": [
+  "low-back",
+  "chest",
+  "upper-back"
+ ],
+ "avoid": [
+  "low-back",
+  "headache"
+ ],
+ "sources": [
+  {
+   "title": "Yoga Journal: Sphinx pose",
+   "url": "https://www.yogajournal.com/poses/sphinx-pose/"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

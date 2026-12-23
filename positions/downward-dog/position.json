@@ -1,0 +1,50 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "downward-dog",
+ "name": "Downward dog",
+ "sanskrit": "Adho Mukha Svanasana",
+ "kind": "strength",
+ "effort": 2,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 45,
+ "sided": false,
+ "what": "Strengthens arms and shoulders and lengthens the hamstrings.",
+ "how": "From hands and knees, lift your hips up and back. Bend your knees if your back rounds. Press the floor away and let your neck relax.",
+ "helps": [
+  "shoulders",
+  "hamstrings",
+  "upper-back",
+  "calves"
+ ],
+ "avoid": [
+  "wrist",
+  "shoulder",
+  "ankle",
+  "blood-pressure",
+  "eyes"
+ ],
+ "sources": [
+  {
+   "title": "Yoga Journal: Downward-facing dog",
+   "url": "https://www.yogajournal.com/poses/types/downward-facing-dog/"
+  },
+  {
+   "title": "Jasien et al. 2015, PLoS ONE: Eye pressure in four common yoga positions",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4689525"
+  }
+ ],
+ "ownJudgement": [
+  "calves"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

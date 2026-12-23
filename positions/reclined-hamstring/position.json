@@ -1,0 +1,47 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "reclined-hamstring",
+ "name": "Reclined hamstring stretch",
+ "sanskrit": "Supta Padangusthasana",
+ "kind": "stretch",
+ "effort": 1,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 50,
+ "sided": true,
+ "what": "Stretches the back of the leg while the back stays supported.",
+ "how": "Lie on your back and raise one leg. Hold the back of the thigh or use a strap. Keep the knee softly bent if it pulls.",
+ "helps": [
+  "hamstrings",
+  "low-back",
+  "calves"
+ ],
+ "avoid": [
+  "pregnancy"
+ ],
+ "shows": "right",
+ "sources": [
+  {
+   "title": "Cedars-Sinai: Stretches and exercises for lower back pain",
+   "url": "https://www.cedars-sinai.org/stories-and-insights/expert-advice/the-best-stretches-and-exercises-for-lower-back-pain"
+  },
+  {
+   "title": "NCCIH (US National Institutes of Health): Yoga, effectiveness and safety",
+   "url": "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety"
+  }
+ ],
+ "ownJudgement": [
+  "calves"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

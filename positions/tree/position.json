@@ -1,0 +1,48 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "tree",
+ "name": "Tree pose",
+ "sanskrit": "Vrikshasana",
+ "kind": "strength",
+ "effort": 2,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 40,
+ "sided": true,
+ "what": "Trains balance and strengthens the standing leg.",
+ "how": "Stand on one leg. Place the other foot on your calf or inner thigh, never on the knee. Hold on to a wall if you need to.",
+ "helps": [
+  "balance",
+  "legs",
+  "hips"
+ ],
+ "avoid": [
+  "headache",
+  "blood-pressure",
+  "ankle"
+ ],
+ "shows": "left",
+ "sources": [
+  {
+   "title": "Art of Living: Tree pose",
+   "url": "https://www.artofliving.org/uk-en/yoga/yoga-poses/tree-pose-vrikshasana"
+  },
+  {
+   "title": "Cleveland Clinic: Yoga for beginners",
+   "url": "https://health.clevelandclinic.org/yoga-for-beginners"
+  }
+ ],
+ "ownJudgement": [
+  "ankle"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

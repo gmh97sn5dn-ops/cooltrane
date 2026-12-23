@@ -1,0 +1,52 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "standing-forward-fold",
+ "name": "Standing forward fold",
+ "sanskrit": "Uttanasana",
+ "kind": "stretch",
+ "effort": 1,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 45,
+ "sided": false,
+ "what": "Stretches the hamstrings and the whole back of the body.",
+ "how": "Hinge at the hips with your knees softly bent. Let your head hang. Rest your hands on the floor, a block or your shins.",
+ "helps": [
+  "hamstrings",
+  "low-back"
+ ],
+ "avoid": [
+  "low-back",
+  "eyes",
+  "blood-pressure"
+ ],
+ "sources": [
+  {
+   "title": "Art of Living: Standing forward bend",
+   "url": "https://www.artofliving.org/us-en/blog/yoga/poses/standing-forward-bend-uttanasana"
+  },
+  {
+   "title": "Cleveland Clinic: Yoga for beginners",
+   "url": "https://health.clevelandclinic.org/yoga-for-beginners"
+  },
+  {
+   "title": "Jasien et al. 2015, PLoS ONE: Eye pressure in four common yoga positions",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4689525"
+  }
+ ],
+ "ownJudgement": [
+  "blood-pressure",
+  "low-back"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

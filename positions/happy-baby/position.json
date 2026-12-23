@@ -1,0 +1,46 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "happy-baby",
+ "name": "Happy baby",
+ "sanskrit": "Ananda Balasana",
+ "kind": "stretch",
+ "effort": 1,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 60,
+ "sided": false,
+ "what": "Opens the inner thighs and eases the back.",
+ "how": "Lie on your back and hold the outer edges of your feet. Draw your knees towards your armpits. Keep your tailbone heavy.",
+ "helps": [
+  "hips",
+  "low-back",
+  "hamstrings",
+  "stress"
+ ],
+ "avoid": [
+  "knee",
+  "neck",
+  "pregnancy"
+ ],
+ "sources": [
+  {
+   "title": "Yoga Journal: Happy baby pose",
+   "url": "https://www.yogajournal.com/poses/happy-baby-pose/"
+  },
+  {
+   "title": "NCCIH (US National Institutes of Health): Yoga, effectiveness and safety",
+   "url": "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

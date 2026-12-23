@@ -1,0 +1,47 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "cat-cow",
+ "name": "Cat and cow",
+ "sanskrit": "Marjaryasana, Bitilasana",
+ "kind": "mobility",
+ "effort": 1,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 90,
+ "sided": false,
+ "what": "Warms up the spine, shoulders and hips.",
+ "how": "Start on hands and knees. Breathe out and round your back. Breathe in, lower your belly and lift your chest. Follow your own breath.",
+ "helps": [
+  "low-back",
+  "upper-back",
+  "shoulders",
+  "hips"
+ ],
+ "avoid": [
+  "knee",
+  "wrist"
+ ],
+ "sources": [
+  {
+   "title": "Yoga Journal: Cat pose",
+   "url": "https://www.yogajournal.com/poses/cat-pose/"
+  },
+  {
+   "title": "Cleveland Clinic: Exercises for low back pain",
+   "url": "https://health.clevelandclinic.org/exercises-and-stretches-for-low-back-pain/"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg",
+  "2.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

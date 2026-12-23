@@ -1,0 +1,50 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "bird-dog",
+ "name": "Bird dog",
+ "sanskrit": "Dandayamana Bharmanasana",
+ "kind": "strength",
+ "effort": 2,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 30,
+ "sided": true,
+ "what": "Trains the core and balance while the spine stays long.",
+ "how": "From hands and knees, stretch one leg back and the opposite arm forward. Keep your hips level. Hold for a few breaths at first.",
+ "helps": [
+  "core",
+  "low-back",
+  "balance"
+ ],
+ "avoid": [
+  "knee",
+  "wrist",
+  "shoulder"
+ ],
+ "shows": "right",
+ "sources": [
+  {
+   "title": "Cleveland Clinic: Yoga poses for core strength",
+   "url": "https://health.clevelandclinic.org/yoga-poses-that-can-strengthen-your-core-muscles"
+  },
+  {
+   "title": "Cleveland Clinic: Exercises for low back pain",
+   "url": "https://health.clevelandclinic.org/exercises-and-stretches-for-low-back-pain/"
+  }
+ ],
+ "ownJudgement": [
+  "wrist",
+  "balance"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "garland",
+ "name": "Garland squat",
+ "sanskrit": "Malasana",
+ "kind": "stretch",
+ "effort": 2,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 45,
+ "sided": false,
+ "what": "Stretches the ankles, groin and back.",
+ "how": "Squat with your feet a little wider than your hips. Press your elbows against your knees. Sit on a block if your heels lift.",
+ "helps": [
+  "hips",
+  "calves",
+  "low-back"
+ ],
+ "avoid": [
+  "knee",
+  "low-back"
+ ],
+ "sources": [
+  {
+   "title": "Yoga Journal: Garland pose",
+   "url": "https://www.yogajournal.com/poses/garland-pose/"
+  },
+  {
+   "title": "Cleveland Clinic: Hip-opener stretches",
+   "url": "https://health.clevelandclinic.org/yoga-poses-that-can-stretch-your-hip-muscles/"
+  }
+ ],
+ "ownJudgement": [
+  "calves"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

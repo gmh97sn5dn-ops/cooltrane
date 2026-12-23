@@ -1,0 +1,45 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "constructive-rest",
+ "name": "Belly breathing",
+ "sanskrit": "Constructive rest",
+ "kind": "rest",
+ "effort": 1,
+ "blocks": [
+  "warmup",
+  "close"
+ ],
+ "seconds": 120,
+ "sided": false,
+ "what": "Slows the breath and lets the back settle.",
+ "how": "Lie on your back with your knees bent and your hands on your belly. Breathe in and feel your hands rise. Make the breath out longer.",
+ "helps": [
+  "stress",
+  "low-back"
+ ],
+ "avoid": [
+  "pregnancy"
+ ],
+ "sources": [
+  {
+   "title": "Yoga Journal: Corpse pose",
+   "url": "https://www.yogajournal.com/poses/corpse-pose-2/"
+  },
+  {
+   "title": "NCCIH (US National Institutes of Health): Yoga, effectiveness and safety",
+   "url": "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety"
+  }
+ ],
+ "ownJudgement": [
+  "low-back"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

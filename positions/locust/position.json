@@ -1,0 +1,41 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "locust",
+ "name": "Locust",
+ "sanskrit": "Salabhasana",
+ "kind": "strength",
+ "effort": 2,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 30,
+ "sided": false,
+ "what": "Strengthens the whole back, the buttocks and the legs.",
+ "how": "Lie on your front with your arms along your body. Lift your chest and legs a little. Reach back through straight legs.",
+ "helps": [
+  "low-back",
+  "upper-back",
+  "glutes"
+ ],
+ "avoid": [
+  "low-back",
+  "neck",
+  "headache"
+ ],
+ "sources": [
+  {
+   "title": "Yoga Journal: Locust pose",
+   "url": "https://www.yogajournal.com/poses/locust-pose/"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

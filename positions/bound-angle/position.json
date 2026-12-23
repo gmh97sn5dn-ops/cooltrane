@@ -1,0 +1,43 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "bound-angle",
+ "name": "Bound angle",
+ "sanskrit": "Baddha Konasana",
+ "kind": "stretch",
+ "effort": 1,
+ "blocks": [
+  "warmup",
+  "practice"
+ ],
+ "seconds": 60,
+ "sided": false,
+ "what": "Stretches the inner thighs and opens the hips.",
+ "how": "Sit with the soles of your feet together. Let your knees fall open without forcing them. Move your feet away if your knees are tender.",
+ "helps": [
+  "hips",
+  "low-back"
+ ],
+ "avoid": [
+  "knee"
+ ],
+ "sources": [
+  {
+   "title": "Yoga Journal: Bound angle pose",
+   "url": "https://www.yogajournal.com/poses/bound-angle-pose-2/"
+  },
+  {
+   "title": "Cleveland Clinic: Hip-opener stretches",
+   "url": "https://health.clevelandclinic.org/yoga-poses-that-can-stretch-your-hip-muscles/"
+  }
+ ],
+ "ownJudgement": [],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}

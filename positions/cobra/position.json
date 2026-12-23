@@ -1,0 +1,46 @@
+{
+ "format": "yoga-position",
+ "version": 1,
+ "discipline": "yoga",
+ "id": "cobra",
+ "name": "Cobra",
+ "sanskrit": "Bhujangasana",
+ "kind": "strength",
+ "effort": 2,
+ "blocks": [
+  "practice"
+ ],
+ "seconds": 30,
+ "sided": false,
+ "what": "Opens the chest and strengthens the back.",
+ "how": "Lie on your front with your hands beside your ribs. Lift your chest a little, elbows bent and close. Keep your buttocks relaxed.",
+ "helps": [
+  "upper-back",
+  "low-back",
+  "chest"
+ ],
+ "avoid": [
+  "low-back",
+  "wrist"
+ ],
+ "sources": [
+  {
+   "title": "Yoga Journal: Cobra pose",
+   "url": "https://www.yogajournal.com/poses/cobra-pose-2/"
+  },
+  {
+   "title": "Cleveland Clinic: Yoga for beginners",
+   "url": "https://health.clevelandclinic.org/yoga-for-beginners"
+  }
+ ],
+ "ownJudgement": [
+  "wrist"
+ ],
+ "images": [
+  "1.svg"
+ ],
+ "audio": {
+  "name": "name.mp3",
+  "guide": null
+ }
+}
