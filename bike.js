@@ -17,8 +17,8 @@ const noAccess=()=>['Cooltrane '+VERSION+', no Bluetooth access',navigator.userA
 const why=e=>{const t=String(e?.message||e);return/^\d+$/.test(t)?'Bluetooth error '+t:t};
 /* Chrome gives long ids (00002ad2-0000-…), Bluefy short ones (2AD2). */
 const short=c=>{const u=String(c.uuid).toLowerCase().replace(/^0x/,'');return u.length>8?u.slice(4,8):u.slice(-4)},same=(c,uuid)=>short(c)===short({uuid});
-const FITNESS=id(0x1826),POWER=id(0x1818),SPEED=id(0x1816),HEART=id(0x180d),INFO=id(0x180a);
-const SERVICES={[FITNESS]:'Fitness machine (FTMS)',[POWER]:'Cycling power',[SPEED]:'Speed and cadence',[HEART]:'Heart rate',[INFO]:'Device information'};
+const FITNESS=id(0x1826),POWER=id(0x1818),SPEED=id(0x1816),HEART=id(0x180d),INFO=id(0x180a),BATTERY=id(0x180f);
+const SERVICES={[FITNESS]:'Fitness machine (FTMS)',[POWER]:'Cycling power',[SPEED]:'Speed and cadence',[HEART]:'Heart rate',[INFO]:'Device information',[BATTERY]:'Battery'};
 /* In order of trust: a value from an earlier source is never replaced by a later one. */
 const SOURCES=[{service:FITNESS,char:id(0x2ad2),read:()=>indoorBike},{service:POWER,char:id(0x2a63),read:()=>{const t=crank();return v=>cyclingPower(v,t,Date.now())}},
   {service:SPEED,char:id(0x2a5b),read:()=>{const t=crank();return v=>speedCadence(v,t,Date.now())}},{service:HEART,char:id(0x2a37),read:()=>heartRate}];
@@ -29,9 +29,9 @@ const LARGE=['power','cadence','speed','heart'],TRAIL=120;
 const STORE='https://apps.apple.com/app/id1492822055',QUIET=5000,PATIENCE=10000;
 
 /* step: idle, connecting, on, lost. turn: goes up with every attempt, so an answer that arrives late is ignored. */
-const B={step:'idle',device:null,turn:0,values:{},at:0,services:[],info:[],raw:{},log:[],since:0,note:''};
+const B={step:'idle',device:null,turn:0,values:{},at:0,services:[],info:[],raw:{},log:[],since:0,note:'',cell:null,battery:null};
 /* The heart rate sensor is a second connection of its own. Whatever happens to it, the bike goes on. */
-const H={step:'idle',device:null,turn:0,bpm:null,at:0,count:0,note:''};
+const H={step:'idle',device:null,turn:0,bpm:null,at:0,count:0,note:'',cell:null,battery:null};
 /* The last two minutes of every value, one point a second. null: nothing came in. */
 let trail={};
 let ui=null,timer=null,lock=null;
@@ -48,7 +48,7 @@ async function choose(all){
   if(turn===B.turn)connect(device)}
 async function connect(device){
   const turn=++B.turn,stale=()=>turn!==B.turn;
-  const isNew=B.device!==device;Object.assign(B,{device,values:{},at:0,services:[],info:[],raw:{},log:[]});trail={};set('connecting');
+  const isNew=B.device!==device;Object.assign(B,{device,values:{},at:0,services:[],info:[],raw:{},log:[],cell:null,battery:null});trail={};set('connecting');
   try{
     if(isNew)device.addEventListener('gattserverdisconnected',()=>{if(B.device===device&&B.step==='on'){B.turn++;set('lost','The connection to the bike was lost. Bikes often switch Bluetooth off when you stop pedalling.')}});
     const gatt=await within(device.gatt.connect(),20000);if(stale())return;
@@ -58,7 +58,7 @@ async function connect(device){
       let service;try{service=await within(gatt.getPrimaryService(uuid),10000)}catch(e){if(stale())return;B.log.push(`${uuid.slice(4,8)} not available: ${why(e)}`);continue}if(stale())return;
       let chars=[];try{chars=await within(service.getCharacteristics(),10000)}catch{}if(stale())return;
       B.services.push({uuid,chars:chars.map(short)});
-      if(uuid===INFO)await details(chars);
+      if(uuid===INFO)await details(chars);if(uuid===BATTERY)await charge(B,service);if(stale())return;
       const s=SOURCES.find(s=>s.service===uuid);if(!s)continue;
       try{const c=chars.find(c=>same(c,s.char))||await within(service.getCharacteristic(s.char),10000),read=s.read(),rank=SOURCES.indexOf(s);
         if(stale())return;c.addEventListener('characteristicvaluechanged',e=>{if(!stale())receive(rank,short(c),read,e.target.value)});
@@ -76,24 +76,31 @@ function receive(rank,char,read,v){if(!v)return;const now=Date.now(),raw=B.raw[c
   paint()}
 function remember(){const v=live(),on=fresh();for(const k in TILES){const x=k==='heart'||on?v[k]:undefined;if(x===undefined&&!trail[k])continue;const t=trail[k]??=[];t.push(x??null);if(t.length>TRAIL)t.shift()}}
 
+/* Battery level in percent. Read once, then every few minutes, one device after the other. */
+async function charge(D,service){const device=D.device;try{if(service)D.cell=await within(service.getCharacteristic(id(0x2a19)),10000);if(!D.cell||D.device!==device)return;
+  const x=(await within(D.cell.readValue(),10000)).getUint8(0);if(D.device===device&&x<=100&&x!==D.battery){D.battery=x;redraw()}}catch{}}
+let reading=false;setInterval(async()=>{if(reading||B.step!=='on'||H.step==='connecting')return;reading=true;await charge(B);if(H.step==='on')await charge(H);reading=false},240000);
+const level=(D,none)=>D.battery==null?none:`battery ${D.battery}%`+(D.battery<=20?', please charge soon':'');
+
 /* ---------- heart rate sensor ---------- */
 const beating=()=>H.step==='on'&&H.bpm&&Date.now()-H.at<=QUIET;
 function setHeart(step,note=''){H.step=step;H.note=note;redraw()}
 async function chooseHeart(all){
-  const turn=++H.turn,optionalServices=[HEART];let device;
+  const turn=++H.turn,optionalServices=[HEART,BATTERY];let device;
   try{device=await navigator.bluetooth.requestDevice(all?{acceptAllDevices:true,optionalServices}:{filters:[{services:[HEART]}],optionalServices})}
   catch(e){if(turn!==H.turn)return;return setHeart('idle',e?.name==='NotFoundError'||/cancel/i.test(e?.message||e)?'No sensor was chosen. Wear it, switch it on and close Polar Beat or Polar Flow, then try again.':'The list of sensors did not open: '+why(e))}
   if(turn===H.turn)connectHeart(device)}
 async function connectHeart(device){
   const turn=++H.turn,stale=()=>turn!==H.turn,isNew=H.device!==device;if(isNew&&H.device)drop(H.device);
-  Object.assign(H,{device,bpm:null,at:0,count:0});setHeart('connecting');
+  Object.assign(H,{device,bpm:null,at:0,count:0,cell:null,battery:null});setHeart('connecting');
   try{
     if(isNew)device.addEventListener('gattserverdisconnected',()=>{if(H.device===device&&H.step==='on'){H.turn++;setHeart('lost','The connection to the sensor was lost.')}});
     const gatt=await within(device.gatt.connect(),20000);if(stale())return;
     const service=await within(gatt.getPrimaryService(HEART),10000);if(stale())return;
     const c=await within(service.getCharacteristic(id(0x2a37)),10000);if(stale())return;
     c.addEventListener('characteristicvaluechanged',e=>{if(stale()||!e.target.value)return;H.bpm=heartRate(e.target.value).heart??null;H.at=Date.now();H.count++;paint()});
-    await within(c.startNotifications(),10000);if(stale())return;setHeart('on')
+    await within(c.startNotifications(),10000);if(stale())return;setHeart('on');
+    try{const s=await within(gatt.getPrimaryService(BATTERY),10000);if(!stale())await charge(H,s)}catch{} // not every sensor tells
   }catch(e){if(stale())return;H.turn++;drop(device);setHeart('lost','Could not connect the sensor: '+why(e))}}
 function stopHeart(){H.turn++;const d=H.device;setHeart('idle');drop(d)}
 
@@ -102,6 +109,7 @@ function stop(){B.turn++;const d=B.device;set('idle');drop(d)}
 function report(){return['Cooltrane '+VERSION+', bike report',navigator.userAgent,'Device: '+(B.device?.name||'no name'),...B.info.map(x=>x.join(': ')),
   ...B.services.map(s=>`Service ${s.uuid.slice(4,8)} ${SERVICES[s.uuid]}: ${s.chars.join(' ')||'no list'}`),
   ...B.log,...Object.entries(B.raw).map(([c,r])=>`Messages ${c}: ${r.count}\n  ${r.last.join('\n  ')}`),
+  `Battery: bike ${B.battery??'not sent'}, sensor ${H.battery??'not sent'}`,
   `Heart rate sensor: ${H.device?.name||'none'}, ${H.step}, ${H.count} messages${H.note?', '+H.note:''}`,
   'Values: '+(Object.entries(B.values).map(([k,v])=>`${k}=${v.x}`).join(', ')||'none')].join('\n')}
 const copy=async(text,done)=>{try{await navigator.clipboard.writeText(text);toast(done)}catch{toast('Copying is blocked here. Please select the text by hand.')}};
@@ -121,7 +129,7 @@ function finish(){const b=(t,f,c='')=>h('button',{class:'btn '+c,type:'button',o
   dialog('Stop this ride?',h('p',{},`${clock(Math.floor(R.seconds))} min, ${(R.distance/1000).toFixed(2)} km`),h('div',{class:'row wrap',style:{marginTop:'18px'}},b('Stop and save',save,'main'),b('Keep riding',()=>{}),b('Delete ride',()=>{R=null;keep();run();redraw()},'bad')))}
 async function save(){if(!R)return;const now=Date.now();if(R.on)count(R,now,live(),fresh());const e=entry(R,now,H.device?.name);
   try{await db.put('history',e)}catch(x){return toast('Could not save this ride: '+x.message)}
-  R=null;keep();run();redraw();dlg.addEventListener('close',()=>gh.sync(),{once:true});ask(e)}
+  R=null;keep();run();redraw();dlg.addEventListener('close',()=>gh.sync(),{once:true});ask(e,true,()=>document.dispatchEvent(new CustomEvent('entry',{detail:e})))}
 /* Time and the start, pause and stop buttons. They stay in view while the tiles scroll. */
 function controls(btn){ui.time=h('p',{class:'ridetime'});ui.dist=h('p',{class:'soft small'});
   return h('div',{class:'panel controls'},h('div',{class:'grow'},ui.time,ui.dist),R?[btn(R.on?'Pause':'Continue',toggle,'main'),btn('Stop',finish)]:btn('Start',startRide,'main'))}
@@ -168,9 +176,10 @@ function body(){const btn=(t,f,c='')=>h('button',{class:'btn '+c,type:'button',o
   if(off)ui.tiles.heart.extra.append(btn(H.step==='lost'?'Connect again':'Connect sensor',()=>H.step==='lost'?connectHeart(H.device):chooseHeart(false)));else if(H.step==='connecting')ui.tiles.heart.extra.append(h('p',{class:'soft small'},'Connecting …'));
   // large screens: keep one half free, so a film can float there as picture in picture. This page never plays sound, so the film keeps the headphones.
   const roomy=()=>db.pref.get('movie',false),room=btn('',()=>{db.pref.set('movie',!roomy());fit()},'movie'),fit=()=>{box.classList.toggle('beside',roomy());room.textContent=roomy()?'Use the whole screen':'Make room for a film'};fit();
+  if(H.step==='on'&&H.battery!=null)ui.tiles.heart.extra.append(h('p',{class:'soft small'},'Sensor '+level(H)));
   box.append(h('div',{class:'row between'},ui.state,room),ui.help,H.note?h('div',{class:'note',role:'status'},H.note,h('div',{style:{marginTop:'10px'}},btn('Show all devices',()=>chooseHeart(true)))):'',large,ui.small,h('p',{class:'soft small'},'The curves show the last two minutes.'),controls(btn),
-    h('div',{class:'row between device'},h('div',{class:'grow'},h('b',{},name),h('p',{class:'soft small'},'Bike')),btn('Disconnect',stop)),
-    off?'':h('div',{class:'row between device'},h('div',{class:'grow'},h('b',{},H.device?.name||'Sensor without a name'),h('p',{class:'soft small'},'Heart rate sensor')),btn(H.step==='on'?'Disconnect sensor':'Cancel',stopHeart)),
+    h('div',{class:'row between device'},h('div',{class:'grow'},h('b',{},name),h('p',{class:'soft small'},'Bike, '+level(B,'does not send a battery level'))),btn('Disconnect',stop)),
+    off?'':h('div',{class:'row between device'},h('div',{class:'grow'},h('b',{},H.device?.name||'Sensor without a name'),h('p',{class:'soft small'},'Heart rate sensor'+(H.battery==null?'':', '+level(H)))),btn(H.step==='on'?'Disconnect sensor':'Cancel',stopHeart)),
     h('details',{class:'rename'},h('summary',{},'What the bike sends'),ui.report,btn('Copy report',()=>copy(report(),'Report copied.'))));
   return box}
 /* Bluefy adds its Bluetooth access itself, sometimes only after the page has loaded. So keep looking while it is missing. */

@@ -56,11 +56,11 @@ async function finish(complete){
   const e={id:uid(),session:s.id,name:s.name,discipline:'yoga',start:begun,updated:new Date().toISOString(),seconds:Math.round(active),planned:p.total,wall:Math.round((Date.now()-t0)/1000),marks,energy:p.energy,asked,complete,positions:seen.map(i=>({id:i,name:s.positions[i].name})),feel:null,hurts:null,note:''};
   try{await db.put('history',e)}catch(x){toast('Could not save this session: '+x.message)}
   ask(e,complete)}
-export function ask(e,complete=e.complete){state.picked=null;const feel=new Set(e.feel==null?[]:[String(e.feel)]),hurts=new Set(e.hurts||[]),note=h('textarea',{value:e.note||''});let none=e.hurts?.length===0;
+export function ask(e,complete=e.complete,then=null){state.picked=null;const feel=new Set(e.feel==null?[]:[String(e.feel)]),hurts=new Set(e.hurts||[]),note=h('textarea',{value:e.note||''});let none=e.hurts?.length===0;
   const nb=h('button',{type:'button',class:'chip','aria-pressed':String(none),onclick:()=>{none=!none;nb.setAttribute('aria-pressed',String(none));if(none){hurts.clear();for(const c of area.children)c.setAttribute('aria-pressed','false')}}},'Nothing'),area=chips(HURTS,hurts,()=>{none=false;nb.setAttribute('aria-pressed','false')});
   open(e.name,h('p',{class:'soft'},`${complete?'Finished':'Ended early'}, ${Math.round(e.seconds/60)} min`),
     h('fieldset',{},h('legend',{},'How do you feel?'),chips(Object.fromEntries(FEEL.map((t,i)=>[String(i),t])),feel,null,true)),
     h('fieldset',{},h('legend',{},'What hurts?'),h('div',{class:'chips'},nb),area),h('label',{},'Note (optional)',note),
-    h('button',{class:'btn main big',type:'button',style:{marginTop:'20px'},onclick:async()=>{Object.assign(e,{feel:feel.size?+[...feel][0]:null,hurts:hurts.size?[...hurts]:none?[]:null,note:note.value.trim(),updated:new Date().toISOString()});await db.put('history',e);dlg.close();gh.sync();nav.show('past')}},'Save'))}
+    h('button',{class:'btn main big',type:'button',style:{marginTop:'20px'},onclick:async()=>{Object.assign(e,{feel:feel.size?+[...feel][0]:null,hurts:hurts.size?[...hurts]:none?[]:null,note:note.value.trim(),updated:new Date().toISOString()});await db.put('history',e);dlg.close();gh.sync();await nav.show('past');then?.()}},'Save'))}
 dlg.addEventListener('close',()=>{if(!R&&state.tab!=='build')nav.show();else if(R&&!R.on&&!pl.hidden)draw()});
 

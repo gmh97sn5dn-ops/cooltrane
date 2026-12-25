@@ -166,3 +166,13 @@ summary{min-height:32px;cursor:pointer}
 code,pre{font:.85rem/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}code{display:block;background:var(--card);border-radius:10px;padding:8px 10px;margin-top:6px;-webkit-user-select:all;user-select:all}
 pre{white-space:pre-wrap;background:var(--card);border-radius:12px;padding:12px;margin:8px 0 12px}
 @media(min-width:900px) and (orientation:landscape){main:has(.beside){max-width:none;margin:0;width:44%}.beside .cockpit{grid-template-columns:repeat(2,minmax(0,1fr))}.beside .small-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* ---------- comparing rides (rides.js) ---------- */
+:root{--s1:#4a4196;--s2:#b8650a;--s3:#0e8f86}@media(prefers-color-scheme:dark){:root{--s1:#8f84ec;--s2:#c98500;--s3:#199e70}}
+.s1{--c:var(--s1)}.s2{--c:var(--s2)}.s3{--c:var(--s3)}
+.chart .line{fill:none;stroke:var(--c);stroke-width:2.5}.chart .point{fill:var(--c);stroke:var(--bg);stroke-width:2}
+.mark{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:-1px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px}
+.scroll{overflow-x:auto}.compare{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.compare th,.compare td{padding:9px 6px;border-top:1px solid var(--line);text-align:right;vertical-align:baseline}.compare thead th,.compare thead td{border-top:0;font-size:.85rem;vertical-align:bottom}
+.compare tbody th{text-align:left;font-weight:400;padding-left:0}.compare small{color:var(--soft)}.compare td{font:700 1.05rem var(--round)}.compare td+td{font-weight:500}
+.compare:has(.mark) td+td{font-weight:700}

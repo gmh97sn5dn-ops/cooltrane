@@ -13,7 +13,7 @@ The app and the public sessions live here. Personal sessions and history stay on
 | `builder.js`, `check.js` | The prep space with drag and drop, and the hints it shows |
 | `import.js` | Reads trainings exported from Polar Flow (TCX, CSV, GPX) |
 | `bike.js`, `bikedata.js` | The Bike tab: connects to an indoor bike over Bluetooth (FTMS, cycling power, speed and cadence) and shows its values |
-| `ride.js`, `chart.js` | Adds up a recorded ride, and draws the curves in the history |
+| `ride.js`, `rides.js`, `chart.js` | Adds up a recorded ride; its summary and the comparison of rides; the curves |
 | `tools/` | Sources and scripts |
 
 **Timing.** Warm-up 5 to 10 minutes, longer before a stronger session. Exercise at least 10 minutes. Rest block always 20 minutes. Low energy means longer transitions and shorter strength holds, high energy the reverse.

@@ -9,6 +9,7 @@ import {detail} from './session.js';
 import {settings} from './settings.js';
 import {bikeTab,riding} from './bike.js';
 import {chart} from './chart.js';
+import {summary,compareButton} from './rides.js';
 import {LEVELS} from './adapt.js';
 import {rulesConsole} from './console.js';
 
@@ -36,10 +37,10 @@ async function runTab(){
       try{const f=await fetchPreset(s);navigator.storage?.persist?.();state.picked=f;toast('Saved on this device. It works offline now.');nav.show()}catch{b.disabled=false;toast('Could not download it. Are you online?')}},LIB[s.positions[Math.min(4,s.positions.length-1)]]))):h('p',{class:'soft'},'You have them all on this device.'))}).catch(()=>box.replaceChildren(h('h2',{},'Session repository'),h('p',{class:'soft'},'You are offline. Your saved sessions still work.')));
   return out}
 /* ---------- history ---------- */
-async function pastTab(){const l=await past();const imp=importer(l);if(!l.length)return[head('Past sessions'),h('p',{class:'soft',style:{margin:'12px 0 16px'}},'Your finished sessions will show up here, with how you felt and what hurt.'),imp];
+async function pastTab(){const l=await past(),both=await compareButton();const imp=importer(l);if(!l.length)return[head('Past sessions'),h('p',{class:'soft',style:{margin:'12px 0 16px'}},'Your finished sessions will show up here, with how you felt and what hurt.'),imp];
   const week=l.filter(e=>Date.now()-new Date(e.start)<7*864e5),min=Math.round(week.reduce((s,e)=>s+e.seconds,0)/60);
   return[head('Past sessions'),h('p',{class:'soft',style:{margin:'6px 0 16px'}},week.length?`Last 7 days: ${week.length} session${week.length===1?'':'s'}, ${min} min`:'No session in the last 7 days'),
-    h('ul',{class:'list'},l.map(e=>h('li',{},h('button',{class:'sess',type:'button',style:{paddingLeft:'16px'},onclick:()=>entry(e)},h('span',{class:'grow'},h('b',{},e.name),h('span',{class:'soft small'},`${day(e.start)}, ${Math.round(e.seconds/60)} min${e.complete?'':', ended early'}`),h('span',{style:{display:'block'}},e.feel!=null?h('span',{class:'tag'},FEEL[e.feel]):null,(e.hurts||[]).map(k=>h('span',{class:'tag care'},HURTS[k]||k)),e.ride?rideFacts(e.ride).slice(0,2).map(([,v,u])=>h('span',{class:'tag'},v+' '+u)):null,e.heart?.avg?h('span',{class:'tag'},`${e.heart.avg} bpm`):null)))))),h('div',{style:{marginTop:'18px'}},imp)]}
+    both?h('div',{style:{marginBottom:'16px'}},both):'',h('ul',{class:'list'},l.map(e=>h('li',{},h('button',{class:'sess',type:'button',style:{paddingLeft:'16px'},onclick:()=>entry(e)},h('span',{class:'grow'},h('b',{},e.name),h('span',{class:'soft small'},`${day(e.start)}, ${Math.round(e.seconds/60)} min${e.complete?'':', ended early'}`),h('span',{style:{display:'block'}},e.feel!=null?h('span',{class:'tag'},FEEL[e.feel]):null,(e.hurts||[]).map(k=>h('span',{class:'tag care'},HURTS[k]||k)),e.ride?[(e.ride.distance/1000).toFixed(1)+' km',e.ride.avg.power!=null?e.ride.avg.power+' W':null].filter(Boolean).map(t=>h('span',{class:'tag'},t)):null,e.heart?.avg?h('span',{class:'tag'},`${e.heart.avg} bpm`):null)))))),h('div',{style:{marginTop:'18px'}},imp)]}
 /* Heart rate or another training, from a file. If it ran at the same time as a session here, it is added to that session. */
 function importer(list){const file=h('input',{type:'file',accept:'.tcx,.csv,.gpx',multiple:true,hidden:true,onchange:async()=>{let last=null,n=0;
     for(const f of file.files){try{const t=readTraining(await f.text()),e=match(t,list),heart={from:f.name.slice(0,80),...t},now=new Date().toISOString();
@@ -55,17 +56,14 @@ function heart(e){const H=e.heart;if(!H)return null;const p=parts(e),S=H.samples
   const out=[h('h2',{},'Heart rate'),facts.length?h('dl',{class:'facts'},facts.map(([k,v])=>h('div',{},h('dt',{},k),h('dd',{},v,h('small',{},' bpm'))))):h('p',{},'This file has no heart rate.')];
   if(S.length>4)out.push(...chart(S,{unit:'bpm',about:`Heart rate over time, average ${H.avg}, highest ${H.max}`,blocks:p.map(b=>({...b,label:short[b.type]}))}));
   if(H.calories)out.push(h('p',{class:'soft small'},`${H.calories} kcal, as counted by your watch`));return out}
-/* A recorded ride: numbers, then one curve for power and one for cadence */
-const rideFacts=r=>[['Distance',(r.distance/1000).toFixed(1),'km'],['Average power',r.avg.power,'W'],['Highest power',r.max.power,'W'],['Average cadence',r.avg.cadence,'rpm'],['Average speed',r.avg.speed,'km/h'],['Energy',r.energy,'kcal, counted by the bike']].filter(x=>x[1]!=null);
-function ride(e){const r=e.ride;if(!r)return null;const curve=(i,name,unit)=>{const S=r.samples.filter(x=>x[i]!=null).map(x=>[x[0],x[i]]);return S.length>4?[h('h2',{},name),chart(S,{unit,zero:true,about:`${name} over time`})]:null};
-  return[h('h2',{},'Ride'),h('dl',{class:'facts'},rideFacts(r).map(([k,v,u])=>h('div',{},h('dt',{},k),h('dd',{},v,h('small',{},' '+u))))),curve(1,'Power','W'),curve(2,'Cadence','rpm')]}
 function entry(e){const yoga=!!e.session;open(e.name,h('p',{class:'soft'},`${new Date(e.start).toLocaleString([],{dateStyle:'full',timeStyle:'short'})}`),h('p',{style:{marginTop:'8px'}},yoga?`${Math.round(e.seconds/60)} of ${Math.round(e.planned/60)} min, ${e.asked?LEVELS[e.asked.level-1]?.toLowerCase():ENERGY[e.energy].toLowerCase()+' energy'}`+(e.complete?'':', ended early'):`${Math.round(e.seconds/60)} min`+(e.ride?' on the bike':', imported')),
-  ride(e),heart(e),h('h2',{},'How you felt'),h('p',{},e.feel!=null?FEEL[e.feel]:'Not answered'),h('h2',{},'What hurt'),h('p',{},e.hurts?e.hurts.length?e.hurts.map(k=>HURTS[k]).join(', '):'Nothing':'Not answered'),e.note?[h('h2',{},'Note'),h('p',{},e.note)]:null,
+  summary(e),heart(e),h('h2',{},'How you felt'),h('p',{},e.feel!=null?FEEL[e.feel]:'Not answered'),h('h2',{},'What hurt'),h('p',{},e.hurts?e.hurts.length?e.hurts.map(k=>HURTS[k]).join(', '):'Nothing':'Not answered'),e.note?[h('h2',{},'Note'),h('p',{},e.note)]:null,
   yoga?[h('h2',{},'Positions'),h('p',{},e.positions.map(nameOf).join(', ')||'None finished')]:null,
   h('div',{class:'row wrap',style:{marginTop:'22px'}},yoga?h('button',{class:'btn main',type:'button',onclick:async()=>{const s=await db.get('sessions',e.session);if(!s){toast('This session is no longer on this device.');return}state.picked=fresh(s);state.tab='run';dlg.close()}},'Do it again'):null,h('button',{class:'btn',type:'button',onclick:()=>ask(e)},yoga?'Change answers':'Add how you felt'),
     h('button',{class:'btn bad',type:'button',onclick:()=>sure('Delete this entry?','Delete',async()=>{await db.del('history',e.id);gh.remember(e.id);gh.sync();nav.show()})},'Delete')))}
 
 document.addEventListener('names',()=>gh.sync());
+document.addEventListener('entry',e=>entry(e.detail)); // someone asks to open this entry
 
 /* ---------- offline and updates ---------- */
 let reg=null;const update=()=>reg?.update().catch(()=>{});
