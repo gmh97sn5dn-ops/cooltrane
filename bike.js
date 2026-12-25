@@ -1,6 +1,10 @@
-/* The Bike tab: connects to an indoor bike over Bluetooth and shows what it sends. Nothing is stored yet.
+/* The Bike tab: connects to an indoor bike over Bluetooth, shows what it sends and records rides.
    The connection lives here, not in the page, so it stays when you look at another tab. */
-import {h,head,toast,clock} from './ui.js';
+import * as db from './store.js';
+import * as gh from './sync.js';
+import {h,head,toast,clock,uid,open as dialog,dlg} from './ui.js';
+import {ask} from './player.js';
+import {newRide,step as count,pause,resume,entry} from './ride.js';
 import {VERSION} from './version.js';
 import {indoorBike,cyclingPower,speedCadence,heartRate,crank,hex} from './bikedata.js';
 
@@ -73,8 +77,29 @@ function report(){return['Cooltrane '+VERSION+', bike report',navigator.userAgen
   'Values: '+(Object.entries(B.values).map(([k,v])=>`${k}=${v.x}`).join(', ')||'none')].join('\n')}
 const copy=async(text,done)=>{try{await navigator.clipboard.writeText(text);toast(done)}catch{toast('Copying is blocked here. Please select the text by hand.')}};
 
+/* ---------- recording ---------- */
+/* The running ride is also kept on the device, so it survives a reload or a closed app. It then comes back paused. */
+let R=db.pref.get('ride',null),beat=null,kept=0;
+if(R?.on)pause(R,Date.now());
+export const riding=()=>!!R?.on;
+const fresh=()=>B.step==='on'&&Date.now()-B.at<=QUIET,live=()=>Object.fromEntries(Object.entries(B.values).map(([k,v])=>[k,v.x]));
+const keep=()=>{kept=Date.now();db.pref.set('ride',R)};
+function run(){clearInterval(beat);beat=R?.on?setInterval(()=>{count(R,Date.now(),live(),fresh());if(Date.now()-kept>15000)keep();paintRide()},1000):null}
+function startRide(){R=newRide(uid(),Date.now());count(R,Date.now(),live(),fresh());keep();run();redraw()}
+function toggle(){const now=Date.now();if(R.on){count(R,now,live(),fresh());pause(R,now)}else resume(R,now);keep();run();redraw()}
+addEventListener('pagehide',()=>{if(R)keep()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&R)keep()});
+function finish(){const b=(t,f,c='')=>h('button',{class:'btn '+c,type:'button',onclick:()=>{dlg.close();f()}},t);
+  dialog('Finish this ride?',h('p',{},`${clock(Math.floor(R.seconds))} min, ${(R.distance/1000).toFixed(2)} km`),h('div',{class:'row wrap',style:{marginTop:'18px'}},b('Finish and save',save,'main'),b('Keep riding',()=>{}),b('Delete ride',()=>{R=null;keep();run();redraw()},'bad')))}
+async function save(){if(!R)return;const now=Date.now();if(R.on)count(R,now,live(),fresh());const e=entry(R,now);
+  try{await db.put('history',e)}catch(x){return toast('Could not save this ride: '+x.message)}
+  R=null;keep();run();redraw();dlg.addEventListener('close',()=>gh.sync(),{once:true});ask(e)}
+function ridePanel(btn){if(!R)return null;ui.time=h('p',{class:'ridetime'});ui.dist=h('p',{class:'soft'});
+  return h('div',{class:'panel ride'},ui.time,ui.dist,h('div',{class:'row wrap',style:{marginTop:'12px'}},btn(R.on?'Pause':'Continue',toggle,'main'),btn('Finish',finish)))}
+function paintRide(){if(!R||!ui?.time?.isConnected)return;ui.time.textContent=clock(Math.floor(R.seconds));
+  ui.dist.textContent=`${(R.distance/1000).toFixed(2)} km, `+(!R.on?'paused':fresh()?'recording':B.step==='on'?'waiting for the bike':'waiting for the connection')}
+
 /* ---------- the page ---------- */
-function paint(){if(!ui?.box.isConnected||B.step!=='on')return;const quiet=Date.now()-B.at>QUIET;
+function paint(){paintRide();if(!ui?.box.isConnected||B.step!=='on')return;const quiet=Date.now()-B.at>QUIET;
   ui.state.textContent=B.note?'Connected, but no bike data':quiet?B.at?'The bike has gone quiet. Keep pedalling.':'Connected. Start pedalling to see your values.':'Receiving data';
   // connected and still nothing: say so clearly, instead of leaving empty boxes
   const help=B.note||(!B.at&&Date.now()-B.since>PATIENCE?'Your bike is connected but has not sent any values yet. Pedal for a few seconds. If nothing changes, disconnect, close other bike apps and connect again.':'');
@@ -83,8 +108,9 @@ function paint(){if(!ui?.box.isConnected||B.step!=='on')return;const quiet=Date.
   const extra=Object.entries(MORE).filter(([k])=>B.values[k]);
   ui.more.replaceChildren(...extra.map(([k,m])=>h('div',{},h('dt',{},m[0]),h('dd',{},shown(k,m),m[1]?h('small',{},' '+m[1]):null))));
   const text=report();if(ui.report.textContent!==text&&!String(getSelection()))ui.report.textContent=text}
-function redraw(){if(ui?.box.isConnected){const old=ui.box;old.replaceWith(body())}}
+function redraw(){if(ui?.box.isConnected){const old=ui.box;old.replaceWith(body());paint()}}
 function body(){const btn=(t,f,c='')=>h('button',{class:'btn '+c,type:'button',onclick:f},t),box=h('div',{});ui={box,main:{}};
+  const panel=ridePanel(btn);if(panel&&B.step!=='on')box.append(panel);
   if(!bluetooth()){const code=location.origin+location.pathname+'#bike',inside=/bluefy/i.test(navigator.userAgent),again=btn('Check again',()=>bluetooth()?redraw():toast('Still no Bluetooth access.'),'main');
     const facts=h('details',{class:'rename'},h('summary',{},'Technical details'),h('pre',{},noAccess()),btn('Copy details',()=>copy(noAccess(),'Details copied.')));
     if(inside)box.append(h('div',{class:'note'},h('b',{},'Bluefy has not given this page Bluetooth access yet. '),'The button to connect your bike appears here as soon as it does.'),
@@ -102,7 +128,7 @@ function body(){const btn=(t,f,c='')=>h('button',{class:'btn '+c,type:'button',o
   if(B.step==='connecting')return box;
   const tiles=Object.entries(MAIN).map(([k,[t,u]])=>h('div',{},h('dt',{},t),h('dd',{},ui.main[k]=h('span',{}),h('small',{},u))));
   ui.help=h('div',{class:'note',role:'status',hidden:true});ui.more=h('dl',{class:'facts'});ui.report=h('pre',{});
-  box.append(ui.help,h('dl',{class:'live'},tiles),ui.more,h('p',{class:'soft small'},'This is a connection test. Rides are not saved yet.'),
+  box.append(ui.help,h('dl',{class:'live'},tiles),panel||btn('Start ride',startRide,'main big'),h('div',{style:{height:'18px'}}),ui.more,
     h('details',{class:'rename'},h('summary',{},'What the bike sends'),ui.report,btn('Copy report',()=>copy(report(),'Report copied.'))));
   return box}
 /* Bluefy adds its Bluetooth access itself, sometimes only after the page has loaded. So keep looking while it is missing. */

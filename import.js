@@ -30,4 +30,4 @@ function tidy(r){const s=r.samples.filter(x=>x[0]>=0&&x[1]<250),n=s.length,size=
 const sport=x=>{x=String(x||'').trim();return !x||/^other/i.test(x)?'Training':x.charAt(0).toUpperCase()+x.slice(1).toLowerCase().replace(/_/g,' ')};
 /* The session that was running at the same time: at least half of the shorter one has to overlap. */
 export function match(tr,entries){const a=+new Date(tr.start),b=a+tr.seconds*1000;let best=null,top=0;
-  for(const e of entries){if(!e.session)continue;const c=+new Date(e.start),d=c+(e.wall||e.seconds)*1000,o=Math.min(b,d)-Math.max(a,c);if(o>top&&o>=.5*Math.min(b-a,d-c)){top=o;best=e}}return best}
+  for(const e of entries){if(!e.session&&!e.ride)continue;const c=+new Date(e.start),d=c+(e.wall||e.seconds)*1000,o=Math.min(b,d)-Math.max(a,c);if(o>top&&o>=.5*Math.min(b-a,d-c)){top=o;best=e}}return best}

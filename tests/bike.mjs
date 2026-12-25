@@ -36,4 +36,15 @@ p=await page('none',{userAgent:'Mozilla/5.0 (iPhone) AppleWebKit/605.1.15 Mobile
 // ids and messages exactly as an ICR50 sent them through Bluefy
 p=await page('bluefy');await p.getByRole('button',{name:'Connect bike'}).click();await p.getByText('Start pedalling to see').waitFor();await p.evaluate(()=>{for(const m of ['fd 08 68 00 62 00 43 00 00 01 00 08 00 08 00 11 00','00 01 55 05 00 00 19 00 00 00'])sim.data(m.split(' ').map(x=>parseInt(x,16)))});
 ok((await live(p)).join()==='8,52,13.65','ICR50 values: '+await live(p));ok(/Model: ICR50[^]*1826[^]*2ad2[^]*Messages 2ad2: 2/.test(await p.locator('pre').textContent()),'short ids are understood');
+// record a ride, with a pause, a reload and a lost connection
+await p.clock.install();let sec=0,dist=67;
+const ride=async(p,n)=>{for(let i=0;i<n;i++){sec++;dist+=5;await p.evaluate(([s,d])=>{const w=x=>[x&255,x>>8],pw=60+Math.round(40*Math.sin(s/20));sim.data([0xfd,8,...w(120+s%20),...w(100),...w(d),0,1,0,...w(pw),8,0,...w(s)]);sim.data([0,1,...w(1900),0,0,25,0,0])},[sec,dist]);await p.clock.runFor(1000)}};
+const connect=async(p,name='Connect bike')=>{await p.getByRole('button',{name}).click();for(let i=0;i<20;i++){await p.clock.runFor(50);await p.waitForTimeout(5)}await p.locator('.live').waitFor()};
+await ride(p,2);await p.getByRole('button',{name:'Start ride'}).click();await ride(p,60);const time=()=>p.locator('.ridetime').textContent();ok(/^(0:59|1:00|1:01)$/.test(await time()),'records '+await time());ok(await fits(p),'ride fits');await p.screenshot({path:S+'ride-live.png'});
+await p.getByRole('button',{name:'Pause',exact:true}).click();const held=await time();await ride(p,10);ok(await time()===held,'pause holds');await p.getByRole('button',{name:'Continue'}).click();await ride(p,30);
+await p.evaluate(()=>sim.device.gatt.disconnect());ok(await p.locator('.ride').getByText('waiting for the connection').count()===1,'ride goes on after a lost connection');await connect(p,'Connect again');await ride(p,20);
+await p.reload();await p.locator('.ride').getByText('paused').waitFor();ok(/^1:[45]\d$/.test(await time()),'back after a reload, paused at '+await time());await connect(p);await p.getByRole('button',{name:'Continue'}).click();await ride(p,20);
+await p.getByRole('button',{name:'Finish',exact:true}).click();await p.getByRole('button',{name:'Finish and save'}).click();await p.getByText('How do you feel?').waitFor();await p.getByRole('button',{name:'Good',exact:true}).click();await p.locator('dialog').getByRole('button',{name:'Save'}).click();
+await p.getByText('Past sessions').waitFor();const list=await p.locator('.list').textContent();ok(/Bike ride.*2 min.*Good.*0\.\d km.*W/.test(list),'history: '+list);await p.screenshot({path:S+'ride-past.png'});
+await p.locator('.sess').click();ok(await p.locator('dialog svg.chart').count()===2,'two curves');ok(await fits(p),'entry fits');await p.screenshot({path:S+'ride-entry.png'});ok(await p.evaluate(()=>localStorage.getItem('yoga.ride'))===null,'nothing left over');
 await b.close();if(bad)process.exitCode=1;

@@ -13,6 +13,7 @@ The app and the public sessions live here. Personal sessions and history stay on
 | `builder.js`, `check.js` | The prep space with drag and drop, and the hints it shows |
 | `import.js` | Reads trainings exported from Polar Flow (TCX, CSV, GPX) |
 | `bike.js`, `bikedata.js` | The Bike tab: connects to an indoor bike over Bluetooth (FTMS, cycling power, speed and cadence) and shows its values |
+| `ride.js`, `chart.js` | Adds up a recorded ride, and draws the curves in the history |
 | `tools/` | Sources and scripts |
 
 **Timing.** Warm-up 5 to 10 minutes, longer before a stronger session. Exercise at least 10 minutes. Rest block always 20 minutes. Low energy means longer transitions and shorter strength holds, high energy the reverse.
@@ -23,7 +24,7 @@ The app and the public sessions live here. Personal sessions and history stay on
 
 **Add a session.** Add it to `tools/sessions-src.mjs` and run `node tools/build.mjs`.
 
-**Bike.** Needs a browser with Web Bluetooth: Bluefy on iPhone and iPad, Chrome on Android and computers. `#bike` opens the tab directly. Rides are not saved yet. Check with `node tests/bikedata.mjs` and `node tests/bike.mjs`, which use a simulated bike.
+**Bike.** Needs a browser with Web Bluetooth: Bluefy on iPhone and iPad, Chrome on Android and computers. `#bike` opens the tab directly. Rides are saved in the history with one point every 5 seconds and sync like sessions. Check with `node tests/ride.mjs`, `node tests/bikedata.mjs` and `node tests/bike.mjs`, which use a simulated bike.
 
 **Release.** Change the version in `version.js`, `sw.js` and `index.html` (`boot.js?v=`) to the same value. A new script also belongs in `FILES` in `sw.js` and `boot.js`; `node tests/release.mjs` checks both.
 
