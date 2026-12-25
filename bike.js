@@ -11,7 +11,8 @@ const blocked=new Set();document.addEventListener('securitypolicyviolation',e=>b
 try{new ReportingObserver(l=>{for(const{body:b}of l)blocked.add(`${b.effectiveDirective} ${b.blockedURL}`)},{types:['csp-violation'],buffered:true}).observe()}catch{} // also what happened before this file loaded
 const noAccess=()=>['Cooltrane '+VERSION+', no Bluetooth access',navigator.userAgent,'Secure page: '+isSecureContext,'Bluetooth in navigator: '+('bluetooth'in navigator),'App bridge: '+(Object.keys(window.webkit?.messageHandlers||{}).join(' ')||'webkit'in window),'Blocked: '+([...blocked].join(', ')||'nothing')].join('\n');
 const why=e=>{const t=String(e?.message||e);return/^\d+$/.test(t)?'Bluetooth error '+t:t};
-const same=(c,uuid)=>c.uuid.toLowerCase()===uuid,short=c=>c.uuid.toLowerCase().slice(4,8);
+/* Chrome gives long ids (00002ad2-0000-…), Bluefy short ones (2AD2). */
+const short=c=>{const u=String(c.uuid).toLowerCase().replace(/^0x/,'');return u.length>8?u.slice(4,8):u.slice(-4)},same=(c,uuid)=>short(c)===short({uuid});
 const FITNESS=id(0x1826),POWER=id(0x1818),SPEED=id(0x1816),HEART=id(0x180d),INFO=id(0x180a);
 const SERVICES={[FITNESS]:'Fitness machine (FTMS)',[POWER]:'Cycling power',[SPEED]:'Speed and cadence',[HEART]:'Heart rate',[INFO]:'Device information'};
 /* In order of trust: a value from an earlier source is never replaced by a later one. */
