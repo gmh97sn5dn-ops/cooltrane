@@ -25,6 +25,6 @@ The app and the public sessions live here. Personal sessions and history stay on
 
 **Bike.** Needs a browser with Web Bluetooth: Bluefy on iPhone and iPad, Chrome on Android and computers. `#bike` opens the tab directly. Rides are not saved yet. Check with `node tests/bikedata.mjs` and `node tests/bike.mjs`, which use a simulated bike.
 
-**Release.** Change `VERSION` in `version.js` and `sw.js` to the same value.
+**Release.** Change the version in `version.js`, `sw.js` and `index.html` (`boot.js?v=`) to the same value. A new script also belongs in `FILES` in `sw.js` and `boot.js`; `node tests/release.mjs` checks both.
 
 Tags for body areas and cautions list their sources in each `position.json`; `ownJudgement` marks tags without one. Not medical advice. Voice: Kokoro-82M (Apache-2.0).

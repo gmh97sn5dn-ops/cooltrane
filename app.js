@@ -15,7 +15,7 @@ import {rulesConsole} from './console.js';
 about.lib=LIB;
 /* ---------- tabs ---------- */
 async function show(t=state.tab){state.tab=t;for(const b of $('#tabs').children)b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
-  const el=await({build:buildTab,run:runTab,past:pastTab,bike:bikeTab})[t]();if(state.tab===t){view.replaceChildren(...[el].flat());scrollTo(0,0)}}
+  let el;try{el=await({build:buildTab,run:runTab,past:pastTab,bike:bikeTab})[t]()}catch(e){if(state.tab===t)window.trouble?.(e);return}if(state.tab===t){view.replaceChildren(...[el].flat());scrollTo(0,0)}}
 nav.show=show;
 $('#tabs').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.tab;if(t){if(t==='build'&&state.tab==='build')state.draft=null;state.picked=null;nav.show(t)}});
 
