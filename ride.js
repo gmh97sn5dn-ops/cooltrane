@@ -16,12 +16,12 @@ export function step(r,now,live,fresh){
     if(k!=='cadence'||x>0){r.all[k].t+=dt;r.all[k].x+=x*dt} // average cadence: only while pedalling
     if(!(r.max[k]>=x))r.max[k]=x}
   if(r.seconds-r.since>=EVERY)flush(r);return r}
-/* A point of the curve: [second, power, cadence, speed, heart rate], each the mean of the last 5 seconds */
-function flush(r){if(KEYS.some(k=>r.part[k]?.t>=1))r.samples.push([Math.round(r.seconds),mean(r.part.power),mean(r.part.cadence),mean(r.part.speed,1),mean(r.part.heart)]);r.part=sum();r.since=r.seconds}
+/* A point of the curve: [second, power, cadence, speed, heart rate, resistance], each the mean of the last 5 seconds */
+function flush(r){if(KEYS.some(k=>r.part[k]?.t>=1))r.samples.push([Math.round(r.seconds),mean(r.part.power),mean(r.part.cadence),mean(r.part.speed,1),mean(r.part.heart),mean(r.part.resistance)]);r.part=sum();r.since=r.seconds}
 export function pause(r,now){r.on=false;r.at=now;flush(r);return r}
 export function resume(r,now){r.on=true;r.at=now;r.last=null;return r}
 /* The entry for the history. Heart rate has the same form as one imported from Polar, so it is shown the same way. */
 export function entry(r,now,sensor='Heart rate sensor'){flush(r);const beats=r.samples.filter(x=>x[4]!=null).map(x=>[x[0],x[4]]),s=Math.round(r.seconds),iso=new Date(now).toISOString();
   return{id:r.id,name:'Bike ride',discipline:'bike',start:r.start,updated:iso,seconds:s,wall:Math.max(s,Math.round((now-Date.parse(r.start))/1000)),complete:true,positions:[],feel:null,hurts:null,note:'',
     ...(beats.length&&{heart:{from:sensor,start:r.start,seconds:s,sport:'Bike ride',calories:null,avg:mean(r.all.heart),max:r.max.heart,samples:beats}}),
-    ride:{distance:Math.round(r.distance),energy:Math.round(r.energy)||null,avg:{power:mean(r.all.power),cadence:mean(r.all.cadence),resistance:mean(r.all.resistance,1),speed:s&&r.distance?+(r.distance/s*3.6).toFixed(1):mean(r.all.speed,1)},max:{power:r.max.power,cadence:r.max.cadence,speed:r.max.speed},samples:r.samples.map(x=>x.slice(0,4))}}}
+    ride:{distance:Math.round(r.distance),energy:Math.round(r.energy)||null,avg:{power:mean(r.all.power),cadence:mean(r.all.cadence),resistance:mean(r.all.resistance,1),speed:s&&r.distance?+(r.distance/s*3.6).toFixed(1):mean(r.all.speed,1)},max:{power:r.max.power,cadence:r.max.cadence,speed:r.max.speed},samples:r.samples.map(x=>[...x.slice(0,4),x[5]??null])}}}

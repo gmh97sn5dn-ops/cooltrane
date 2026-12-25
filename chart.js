@@ -1,10 +1,12 @@
 /* A curve over time that shows its values on touch. samples: [[second, value], ...]
+   bands: [{from, to, cls}] colours parts of the scale.
    blocks: [{from, to, label}] marks parts of the session. zero: the scale starts at 0. */
 import {h,clock} from './ui.js';
 const NS='http://www.w3.org/2000/svg',sv=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
-export function chart(S,{unit,about,blocks=[],zero=false}){
+export function chart(S,{unit,about,blocks=[],zero=false,bands=[]}){
   const W=600,HT=230,L=40,R=8,T=32,B=26,x1=S.at(-1)[0],V=S.map(x=>x[1]),lo=zero?0:Math.floor((Math.min(...V)-4)/20)*20,top=Math.max(...V)+4,by=top-lo>400?100:top-lo>200?50:top-lo>80?40:20,hi=zero?Math.max(1,Math.ceil(top/by))*by:Math.ceil(top/20)*20,X=t=>L+(W-L-R)*Math.max(0,Math.min(1,t/x1)),Y=v=>T+(HT-T-B)*(1-(v-lo)/(hi-lo));
     const g=sv('svg',{viewBox:`0 0 ${W} ${HT}`,class:'chart',role:'img','aria-label':about});
+    for(const b of bands){const a=Math.min(hi,b.to),z=Math.max(lo,b.from);if(a>z)g.append(sv('rect',{x:L,width:W-L-R,y:Y(a),height:Y(z)-Y(a),class:b.cls}))}
     blocks.forEach((b,i)=>{const a=X(b.from),z=X(b.to);if(i&&a>L)g.append(sv('line',{x1:a,x2:a,y1:T-14,y2:HT-B,class:'cut'}));if(z-a>b.label.length*11+8)g.append(sv('text',{x:a+5,y:18},b.label))});
     for(let v=lo;v<=hi;v+=by)g.append(sv('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),class:'grid'}),sv('text',{x:L-6,y:Y(v)+5,'text-anchor':'end'},v));
     const st=x1>5400?1800:x1>2400?900:x1>900?300:60;for(let t=0;t<=x1;t+=st)g.append(sv('text',{x:X(t),y:HT-6,'text-anchor':t?X(t)>W-40?'end':'middle':'start'},t/60+(t?'':' min')));

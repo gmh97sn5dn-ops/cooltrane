@@ -4,6 +4,7 @@ import * as db from './store.js';
 import * as gh from './sync.js';
 import {h,head,toast,clock,uid,open as dialog,dlg} from './ui.js';
 import {ask} from './player.js';
+import {card,guide,follow,planFor,keepGears,trained,heartZone} from './coach.js';
 import {newRide,step as count,pause,resume,entry} from './ride.js';
 import {VERSION} from './version.js';
 import {indoorBike,cyclingPower,speedCadence,heartRate,crank,hex} from './bikedata.js';
@@ -120,28 +121,31 @@ let R=db.pref.get('ride',null),beat=null,kept=0;
 if(R?.on)pause(R,Date.now());
 export const riding=()=>!!R?.on;
 const fresh=()=>B.step==='on'&&Date.now()-B.at<=QUIET,live=()=>{const o=Object.fromEntries(Object.entries(B.values).map(([k,v])=>[k,v.x]));if(H.step==='on')delete o.heart;if(beating())o.heart=H.bpm;return o}; // the sensor counts more than what the bike says
-const keep=()=>{kept=Date.now();db.pref.set('ride',R)};
-function run(){clearInterval(beat);beat=R?.on?setInterval(()=>{count(R,Date.now(),live(),fresh());if(Date.now()-kept>15000)keep();paintRide()},1000):null}
-function startRide(){R=newRide(uid(),Date.now());count(R,Date.now(),live(),fresh());keep();run();redraw()}
-function toggle(){const now=Date.now();if(R.on){count(R,now,live(),fresh());pause(R,now)}else resume(R,now);keep();run();redraw()}
+const keep=()=>{kept=Date.now();db.pref.set('ride',R);keepGears()};
+/* One second of the ride: count it, and let the training follow */
+const beatOnce=()=>{const t=R.seconds,v=live(),on=fresh();count(R,Date.now(),v,on);if(on)follow(R,v,R.seconds-t)};
+const lately=k=>{const v=(trail[k]||[]).slice(-8).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+function run(){clearInterval(beat);beat=R?.on?setInterval(()=>{beatOnce();if(Date.now()-kept>15000)keep();paintRide()},1000):null}
+function startRide(){R=newRide(uid(),Date.now());R.plan=planFor();count(R,Date.now(),live(),fresh());keep();run();redraw()}
+function toggle(){const now=Date.now();if(R.on){beatOnce();pause(R,now)}else resume(R,now);keep();run();redraw()}
 addEventListener('pagehide',()=>{if(R)keep()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&R)keep()});
 function finish(){const b=(t,f,c='')=>h('button',{class:'btn '+c,type:'button',onclick:()=>{dlg.close();f()}},t);
   dialog('Stop this ride?',h('p',{},`${clock(Math.floor(R.seconds))} min, ${(R.distance/1000).toFixed(2)} km`),h('div',{class:'row wrap',style:{marginTop:'18px'}},b('Stop and save',save,'main'),b('Keep riding',()=>{}),b('Delete ride',()=>{R=null;keep();run();redraw()},'bad')))}
-async function save(){if(!R)return;const now=Date.now();if(R.on)count(R,now,live(),fresh());const e=entry(R,now,H.device?.name);
+async function save(){if(!R)return;const now=Date.now();if(R.on)beatOnce();const e={...entry(R,now,H.device?.name),...trained(R)};
   try{await db.put('history',e)}catch(x){return toast('Could not save this ride: '+x.message)}
   R=null;keep();run();redraw();dlg.addEventListener('close',()=>gh.sync(),{once:true});ask(e,true,()=>document.dispatchEvent(new CustomEvent('entry',{detail:e})))}
 /* Time and the start, pause and stop buttons. They stay in view while the tiles scroll. */
 function controls(btn){ui.time=h('p',{class:'ridetime'});ui.dist=h('p',{class:'soft small'});
   return h('div',{class:'panel controls'},h('div',{class:'grow'},ui.time,ui.dist),R?[btn(R.on?'Pause':'Continue',toggle,'main'),btn('Stop',finish)]:btn('Start',startRide,'main'))}
-function paintRide(){if(!ui?.time?.isConnected)return;ui.time.textContent=clock(Math.floor(R?.seconds||0));
+function paintRide(){if(!ui?.time?.isConnected)return;ui.guide?.paint();ui.time.textContent=clock(Math.floor(R?.seconds||0));
   ui.dist.textContent=!R?'Ready to ride':km(R.distance)+' km, '+(!R.on?'paused':fresh()?'recording':B.step==='on'?'waiting for the bike':'not connected')}
 
 /* A small curve of the last two minutes. The newest value is at the right edge. */
 function spark(){const NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');for(const[k,v]of[['viewBox',`0 0 ${TRAIL-1} 30`],['preserveAspectRatio','none'],['class','spark'],['aria-hidden','true']])s.setAttribute(k,v);s.append(p);return s}
 function curve(t=[]){const v=t.filter(x=>x!=null);if(v.length<2)return'';const lo=Math.min(...v),hi=Math.max(...v),span=Math.max(hi-lo,hi*.1,1),mid=(lo+hi)/2;let pen=false,d='';
   t.forEach((x,i)=>{if(x==null){pen=false;return}d+=`${pen?'L':'M'}${TRAIL-t.length+i} ${(15-(x-mid)/span*26).toFixed(1)}`;pen=true});return d}
-function tile(k){const[name,unit]=TILES[k],value=h('span',{class:'num'},'–'),line=spark(),extra=h('div',{});ui.tiles[k]={value,line:line.firstChild,extra};
-  return h('div',{class:'tile2'+(LARGE.includes(k)?' large':'')},h('dt',{},name),h('dd',{},value,unit?h('small',{},' '+unit):null,extra,line))}
+function tile(k){const[name,unit]=TILES[k],value=h('span',{class:'num'},'–'),line=spark(),extra=h('div',{}),zone=h('span',{class:'small zone'}),o=ui.tiles[k]={value,line:line.firstChild,extra,zone};
+  return o.el=h('div',{class:'tile2'+(LARGE.includes(k)?' large':'')},h('dt',{},name),h('dd',{},value,unit?h('small',{},' '+unit):null,k==='heart'?zone:null,extra,line))}
 
 /* ---------- the page ---------- */
 function paint(){paintRide();if(!ui?.box.isConnected||B.step!=='on')return;const quiet=Date.now()-B.at>QUIET;
@@ -151,11 +155,12 @@ function paint(){paintRide();if(!ui?.box.isConnected||B.step!=='on')return;const
   if(ui.help.dataset.text!==help){ui.help.dataset.text=help;ui.help.hidden=!help;ui.help.replaceChildren(help,h('div',{style:{marginTop:'10px'}},h('button',{class:'btn',type:'button',onclick:()=>copy(report(),'Report copied.')},'Copy report')))}
   const v=live();for(const k in TILES)if(v[k]!==undefined&&!ui.tiles[k])ui.small.append(tile(k));
   for(const[k,t]of Object.entries(ui.tiles)){const x=v[k],text=x===undefined||quiet&&!(k==='heart'&&beating())?'–':(TILES[k][2]||String)(x);if(t.value.textContent!==text)t.value.textContent=text;
+    if(k==='heart'){const z=beating()||!quiet?heartZone(x):null;t.el.dataset.zone=z?.key||'';t.zone.textContent=z?`${z.name}, ${z.note}`:''}
     const d=curve(trail[k]);if(t.line.getAttribute('d')!==d)t.line.setAttribute('d',d)}
   const text=report();if(ui.report.textContent!==text&&!String(getSelection()))ui.report.textContent=text}
 function redraw(){if(ui?.box.isConnected){const old=ui.box;old.replaceWith(body());paint()}}
 function body(){const btn=(t,f,c='')=>h('button',{class:'btn '+c,type:'button',onclick:f},t),box=h('div',{class:'bike'});ui={box,tiles:{}};
-  if(R&&B.step!=='on')box.append(controls(btn));
+  if(R&&B.step!=='on')box.append(controls(btn));if(R)ui.guide=guide(R,lately,keep);
   if(!bluetooth()){const code=location.origin+location.pathname+'#bike',inside=/bluefy/i.test(navigator.userAgent),again=btn('Check again',()=>bluetooth()?redraw():toast('Still no Bluetooth access.'),'main');
     const facts=h('details',{class:'rename'},h('summary',{},'Technical details'),h('pre',{},noAccess()),btn('Copy details',()=>copy(noAccess(),'Details copied.')));
     if(inside)box.append(h('div',{class:'note'},h('b',{},'Bluefy has not given this page Bluetooth access yet. '),'The button to connect your bike appears here as soon as it does.'),
@@ -165,7 +170,7 @@ function body(){const btn=(t,f,c='')=>h('button',{class:'btn '+c,type:'button',o
       h('h2',{},'On Android or a computer'),h('p',{},'Open Cooltrane in Chrome.'),h('h2',{},'Already in one of these?'),again,facts);
     return box}
   if(B.step==='idle'||B.step==='lost'){if(B.note)box.append(h('div',{class:'note',role:'status'},B.note));
-    box.append(...[h('p',{style:{marginTop:'12px'}},'Connect your bike to see power, cadence and speed live while you ride.'),h('ol',{class:'steps'},h('li',{},'Close Zwift, Kinomap and similar apps. Many bikes talk to one app at a time.'),h('li',{},'Start pedalling, so the bike wakes up.'),h('li',{},'Tap the button and choose your bike.')),
+    box.append(...[h('p',{style:{marginTop:'12px'}},'Connect your bike to see power, cadence and speed live while you ride.'),...R?[]:[card(redraw)],h('ol',{class:'steps'},h('li',{},'Close Zwift, Kinomap and similar apps. Many bikes talk to one app at a time.'),h('li',{},'Start pedalling, so the bike wakes up.'),h('li',{},'Tap the button and choose your bike.')),
       ...B.step==='lost'?[btn('Connect again',()=>connect(B.device),'main big'),h('div',{class:'row wrap',style:{marginTop:'12px'}},btn('Choose another bike',()=>choose(false)),btn('Show all devices',()=>choose(true)))]
         :[btn('Connect bike',()=>choose(false),'main big'),h('div',{style:{marginTop:'12px'}},btn('Show all devices',()=>choose(true)))]]);return box}
   const name=B.device?.name||'Bike without a name';ui.state=h('p',{class:'soft',role:'status'},'Connecting …');
@@ -177,7 +182,7 @@ function body(){const btn=(t,f,c='')=>h('button',{class:'btn '+c,type:'button',o
   // large screens: keep one half free, so a film can float there as picture in picture. This page never plays sound, so the film keeps the headphones.
   const roomy=()=>db.pref.get('movie',false),room=btn('',()=>{db.pref.set('movie',!roomy());fit()},'movie'),fit=()=>{box.classList.toggle('beside',roomy());room.textContent=roomy()?'Use the whole screen':'Make room for a film'};fit();
   if(H.step==='on'&&H.battery!=null)ui.tiles.heart.extra.append(h('p',{class:'soft small'},'Sensor '+level(H)));
-  box.append(h('div',{class:'row between'},ui.state,room),ui.help,H.note?h('div',{class:'note',role:'status'},H.note,h('div',{style:{marginTop:'10px'}},btn('Show all devices',()=>chooseHeart(true)))):'',large,ui.small,h('p',{class:'soft small'},'The curves show the last two minutes.'),controls(btn),
+  box.append(h('div',{class:'row between'},ui.state,room),ui.help,H.note?h('div',{class:'note',role:'status'},H.note,h('div',{style:{marginTop:'10px'}},btn('Show all devices',()=>chooseHeart(true)))):'',R?ui.guide?.el||'':card(redraw),large,ui.small,h('p',{class:'soft small'},'The curves show the last two minutes.'),controls(btn),
     h('div',{class:'row between device'},h('div',{class:'grow'},h('b',{},name),h('p',{class:'soft small'},'Bike, '+level(B,'does not send a battery level'))),btn('Disconnect',stop)),
     off?'':h('div',{class:'row between device'},h('div',{class:'grow'},h('b',{},H.device?.name||'Sensor without a name'),h('p',{class:'soft small'},'Heart rate sensor'+(H.battery==null?'':', '+level(H)))),btn(H.step==='on'?'Disconnect sensor':'Cancel',stopHeart)),
     h('details',{class:'rename'},h('summary',{},'What the bike sends'),ui.report,btn('Copy report',()=>copy(report(),'Report copied.'))));

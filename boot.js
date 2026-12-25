@@ -3,7 +3,7 @@
    2. If the app fails, the page shows why instead of staying empty. */
 (function(){
   var me=document.currentScript.src,version=(/[?&]v=([\w.-]+)/.exec(me)||[])[1]||'?',KEY='yoga.loaded',shown=false,errors=[];
-  var FILES=['style.css','app.js','ui.js','catalog.js','body.js','warmup.js','build.js','builder.js','check.js','session.js','settings.js','version.js','player.js','plan.js','rules.js','adapt.js','console.js','store.js','sound.js','sync.js','import.js','bike.js','bikedata.js','ride.js','chart.js','rides.js'];
+  var FILES=['style.css','app.js','ui.js','catalog.js','body.js','warmup.js','build.js','builder.js','check.js','session.js','settings.js','version.js','player.js','plan.js','rules.js','adapt.js','console.js','store.js','sound.js','sync.js','import.js','bike.js','bikedata.js','ride.js','chart.js','rides.js','training.js','coach.js'];
   var view=function(){return document.getElementById('view')};
   function el(tag,text,cls){var e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
   function refresh(){return Promise.all(FILES.map(function(f){return fetch(f,{cache:'reload'}).then(function(r){if(!r.ok)throw Error(f+' '+r.status)})})).then(function(){try{localStorage.setItem(KEY,version)}catch(e){}})}

@@ -3,7 +3,7 @@ import assert from 'assert/strict';import {newRide,step,pause,resume,entry} from
 let t=1.8e12,m=1000,e=100;const live=(o={})=>({power:100,cadence:80,speed:36,distance:m,elapsed:e,energy:0,...o});
 const r=newRide('a',t);step(r,t,live(),true);
 const go=(n,o,ok=true)=>{for(let i=0;i<n;i++){t+=1000;m+=10;e++;step(r,t,live(o),ok)}};
-go(60);assert.equal(Math.round(r.seconds),60);assert.equal(r.distance,600);assert.equal(r.samples.length,12);assert.deepEqual(r.samples[0],[5,100,80,36,null]);
+go(60);assert.equal(Math.round(r.seconds),60);assert.equal(r.distance,600);assert.equal(r.samples.length,12);assert.deepEqual(r.samples[0],[5,100,80,36,null,null]);
 go(20,{power:200});go(10,{power:0,cadence:0});assert.equal(r.max.power,200);
 pause(r,t);go(30);assert.equal(Math.round(r.seconds),90,'pause stops the clock');resume(r,t);step(r,t,live(),true);go(10);assert.equal(Math.round(r.seconds),100);assert.equal(r.distance,1000,'distance while paused does not count');
 t+=120e3;m+=1200;e+=120;step(r,t,live(),true);assert.equal(Math.round(r.seconds),220,'locked phone: the bike counted on');assert.equal(r.distance,2200);

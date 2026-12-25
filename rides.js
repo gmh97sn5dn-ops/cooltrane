@@ -31,7 +31,7 @@ export function summary(e){if(!e.ride)return null;const box=h('div',{},table(['T
       table(['This ride','Ride before',...before.length>1?['Your average']:[]],[k=>FACTS[k][2](e),k=>FACTS[k][2](before[0]),...before.length>1?[k=>mean(before.map(FACTS[k][2]))]:[]]),
       h('p',{class:'soft small',style:{marginTop:'8px'}},`Ride before: ${when(before[0])}.`+(before.length>1?` Average of your ${before.length} earlier rides.`:'')));
     if(l.length>1)box.append(h('button',{class:'btn',type:'button',style:{marginTop:'12px'},onclick:()=>compare(e.id)},'Compare with other rides'))});
-  return[h('h2',{},'Summary'),box,CURVES.slice(0,2).map(([name,unit,of])=>{const S=of(e);return S.length>4?[h('h2',{},name),chart(S,{unit,zero:true,about:name+' over time'})]:null})]}
+  return[h('h2',{},'Summary'),e.training?.tested?h('p',{class:'note'},`This test gives you a threshold power of ${e.training.ftp} W.`):null,box,CURVES.slice(0,2).map(([name,unit,of])=>{const S=of(e);return S.length>4?[h('h2',{},name),chart(S,{unit,zero:true,about:name+' over time'})]:null})]}
 
 export async function compareButton(){return(await rides()).length>1?h('button',{class:'btn main',type:'button',onclick:()=>compare()},'Compare rides'):null}
 
@@ -50,6 +50,6 @@ export async function compare(first){const all=await rides(),old=[...all].revers
     for(const c of chips.children)c.setAttribute('aria-pressed',String(picked.includes(c.dataset.id)));
     side.replaceChildren(...l.length?[table(l.map(name),l.map(e=>k=>FACTS[k][2](e))),...CURVES.flatMap(([title,unit,of,zero])=>{const s=l.map(e=>({label:label(e),slot:slots.get(e.id),samples:of(e)})).filter(x=>x.samples.length>1);if(!s.length)return[];
       return[h('h2',{},title),h('p',{class:'legend small'},s.map(x=>h('span',{},h('i',{class:'mark s'+x.slot}),x.label))),...lines(s,{about:`${title} of ${s.length} rides over time`,zero,tell:(t,x)=>clock(t)+': '+x.map((y,i)=>y==null?null:`${s[i].label} ${Math.round(y)} ${unit}`).filter(Boolean).join('; ')})]})]:[h('p',{class:'soft'},'Choose one or more rides.')])};
-  chips.append(...all.map(e=>h('button',{type:'button',class:'chip','data-id':e.id,onclick:()=>{picked=picked.includes(e.id)?picked.filter(x=>x!==e.id):[...picked,e.id].slice(-MOST);drawSide()}},`${label(e)}, ${Math.round(e.seconds/60)} min`)));
+  chips.append(...all.map(e=>h('button',{type:'button',class:'chip','data-id':e.id,onclick:()=>{picked=picked.includes(e.id)?picked.filter(x=>x!==e.id):[...picked,e.id].slice(-MOST);drawSide()}},`${label(e)}, ${e.training?e.name+', ':''}${Math.round(e.seconds/60)} min`)));
   const pick=h('select',{'aria-label':'Value',onchange:()=>{key=pick.value;drawTrend()}},Object.entries(FACTS).filter(([,f])=>all.some(e=>f[2](e)!=null)).map(([k,f])=>h('option',{value:k},f[0])));pick.value=key;
   drawTrend();drawSide();open('Compare rides',h('h2',{style:{marginTop:0}},'All rides'),pick,h('div',{style:{marginTop:'14px'}},trend),h('h2',{},'Side by side'),h('p',{class:'soft small'},`Choose up to ${MOST} rides. A fourth one replaces the first you chose.`),chips,h('div',{style:{marginTop:'16px'}},side))}

@@ -26,6 +26,8 @@ The app and the public sessions live here. Personal sessions and history stay on
 
 **Bike.** Needs a browser with Web Bluetooth: Bluefy on iPhone and iPad, Chrome on Android and computers. `#bike` opens the tab directly. The cockpit has one tile per value with its last two minutes; a heart rate sensor (service 180D, such as Polar OH1) is a second, independent connection. The tab never touches sound, so a film keeps the headphones. Rides are saved in the history with one point every 5 seconds and sync like sessions. Check with `node tests/ride.mjs`, `node tests/bikedata.mjs` and `node tests/bike.mjs`, which use a simulated bike.
 
+**Training.** `training.js` holds the guided sessions as steps in percent of threshold power, the advice and the heart rate zones; `coach.js` shows them. Weight, highest heart rate, threshold power and the learned link between resistance and power stay on the device and never belong in this repository. Check with `node tests/training.mjs`.
+
 **Release.** Change the version in `version.js`, `sw.js` and `index.html` (`boot.js?v=`) to the same value. A new script also belongs in `FILES` in `sw.js` and `boot.js`; `node tests/release.mjs` checks both.
 
 Tags for body areas and cautions list their sources in each `position.json`; `ownJudgement` marks tags without one. Not medical advice. Voice: Kokoro-82M (Apache-2.0).

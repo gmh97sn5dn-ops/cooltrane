@@ -9,6 +9,7 @@ import {detail} from './session.js';
 import {settings} from './settings.js';
 import {bikeTab,riding} from './bike.js';
 import {chart} from './chart.js';
+import {heartBands,zoneTimes} from './coach.js';
 import {summary,compareButton} from './rides.js';
 import {LEVELS} from './adapt.js';
 import {rulesConsole} from './console.js';
@@ -54,7 +55,7 @@ function parts(e){if(!e.marks?.length||!e.heart)return[];const off=(Date.parse(e
 function heart(e){const H=e.heart;if(!H)return null;const p=parts(e),S=H.samples,short={warmup:'Warm-up',practice:'Exercise',close:'Savasana'};
   const facts=[['Average',H.avg],['Highest',H.max],...p.filter(x=>x.avg).map(x=>[short[x.type],x.avg])].filter(x=>x[1]);
   const out=[h('h2',{},'Heart rate'),facts.length?h('dl',{class:'facts'},facts.map(([k,v])=>h('div',{},h('dt',{},k),h('dd',{},v,h('small',{},' bpm'))))):h('p',{},'This file has no heart rate.')];
-  if(S.length>4)out.push(...chart(S,{unit:'bpm',about:`Heart rate over time, average ${H.avg}, highest ${H.max}`,blocks:p.map(b=>({...b,label:short[b.type]}))}));
+  if(S.length>4)out.push(...chart(S,{unit:'bpm',about:`Heart rate over time, average ${H.avg}, highest ${H.max}`,blocks:p.map(b=>({...b,label:short[b.type]})),bands:heartBands()}),zoneTimes(S)||'');
   if(H.calories)out.push(h('p',{class:'soft small'},`${H.calories} kcal, as counted by your watch`));return out}
 function entry(e){const yoga=!!e.session;open(e.name,h('p',{class:'soft'},`${new Date(e.start).toLocaleString([],{dateStyle:'full',timeStyle:'short'})}`),h('p',{style:{marginTop:'8px'}},yoga?`${Math.round(e.seconds/60)} of ${Math.round(e.planned/60)} min, ${e.asked?LEVELS[e.asked.level-1]?.toLowerCase():ENERGY[e.energy].toLowerCase()+' energy'}`+(e.complete?'':', ended early'):`${Math.round(e.seconds/60)} min`+(e.ride?' on the bike':', imported')),
   summary(e),heart(e),h('h2',{},'How you felt'),h('p',{},e.feel!=null?FEEL[e.feel]:'Not answered'),h('h2',{},'What hurt'),h('p',{},e.hurts?e.hurts.length?e.hurts.map(k=>HURTS[k]).join(', '):'Nothing':'Not answered'),e.note?[h('h2',{},'Note'),h('p',{},e.note)]:null,
