@@ -77,4 +77,5 @@ if('serviceWorker'in navigator){const offer=w=>{if(!navigator.serviceWorker.cont
   let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)location.reload();had=true});
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{reg=r;if(r.waiting)offer(r.waiting);r.addEventListener('updatefound',()=>{const w=r.installing;w.addEventListener('statechange',()=>{if(w.state==='installed')offer(w)})})}).catch(()=>{})}
 addEventListener('online',()=>gh.sync());
+addEventListener('hashchange',()=>{if(location.hash==='#bike'&&!playing()&&!state.draft)nav.show('bike')});
 await nav.show(location.hash==='#bike'?'bike':'run');if(location.hash==='#console')rulesConsole();lib.catch(()=>toast('The positions could not be loaded.'));gh.sync()?.then(()=>{if(gh.cloud()&&!playing()&&!state.draft&&!dlg.open&&!state.picked&&state.tab!=='bike')nav.show()});
