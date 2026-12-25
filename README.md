@@ -12,6 +12,7 @@ The app and the public sessions live here. Personal sessions and history stay on
 | `plan.js` | The timing rules |
 | `builder.js`, `check.js` | The prep space with drag and drop, and the hints it shows |
 | `import.js` | Reads trainings exported from Polar Flow (TCX, CSV, GPX) |
+| `bike.js`, `bikedata.js` | The Bike tab: connects to an indoor bike over Bluetooth (FTMS, cycling power, speed and cadence) and shows its values |
 | `tools/` | Sources and scripts |
 
 **Timing.** Warm-up 5 to 10 minutes, longer before a stronger session. Exercise at least 10 minutes. Rest block always 20 minutes. Low energy means longer transitions and shorter strength holds, high energy the reverse.
@@ -21,6 +22,8 @@ The app and the public sessions live here. Personal sessions and history stay on
 **Add a position.** Describe it in `tools/positions-src.mjs`, draw it in `tools/poses.mjs`, run `node tools/build.mjs positions`, `python tools/voice.py <model folder>`, then `node tools/build.mjs`.
 
 **Add a session.** Add it to `tools/sessions-src.mjs` and run `node tools/build.mjs`.
+
+**Bike.** Needs a browser with Web Bluetooth: Bluefy on iPhone and iPad, Chrome on Android and computers. `#bike` opens the tab directly. Rides are not saved yet. Check with `node tests/bikedata.mjs` and `node tests/bike.mjs`, which use a simulated bike.
 
 **Release.** Change `VERSION` in `version.js` and `sw.js` to the same value.
 

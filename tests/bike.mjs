@@ -1,0 +1,32 @@
+// The Bike tab with a simulated bike. Needs the local server, see FORMAT.md. Run: node tests/bike.mjs
+import {createRequire} from 'module';import fs from 'fs';const {chromium}=createRequire('/opt/node22/lib/node_modules/')('playwright');
+const U='http://localhost:8123/',S='/tmp/shots/';fs.mkdirSync(S,{recursive:true});let bad=0;
+const ok=(c,m)=>{if(!c)bad++;console.log(c?'ok  ':'FAIL',m)},b=await chromium.launch();
+const page=async(mode,o={})=>{const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:1.5,hasTouch:true,isMobile:true,serviceWorkers:'block',...o}),p=await c.newPage();p.setDefaultTimeout(6000);p.on('pageerror',e=>{bad++;console.log('PAGEERROR',e.stack)});p.on('console',m=>m.type()==='error'&&console.log('console',m.text()));
+  await p.addInitScript(mode=>{if(mode==='none')return Object.defineProperty(navigator,'bluetooth',{value:undefined});
+    const id=n=>`0000${n.toString(16)}-0000-1000-8000-00805f9b34fb`;let busy=false;
+    const op=async f=>{if(busy)throw Error('GATT operation already in progress');busy=true;await new Promise(r=>setTimeout(r,5));busy=false;return f()};
+    const char=(n,value)=>Object.assign(new EventTarget,{uuid:id(n),value:null,startNotifications(){return op(()=>{this.on=true;return this})},readValue:()=>op(()=>new DataView(new TextEncoder().encode(value).buffer))});
+    const data=char(0x2ad2),cps=char(0x2a63),info=char(0x2a24,'ICR50 (simulated)');
+    const all=mode==='ftms'?{[id(0x1826)]:[data],[id(0x1818)]:[cps],[id(0x180a)]:[info]}:{[id(0x180a)]:[info]};
+    const send=(c,bytes)=>{if(!c.on)return;c.value=new DataView(Uint8Array.from(bytes).buffer);c.dispatchEvent(new Event('characteristicvaluechanged'))};
+    const device=Object.assign(new EventTarget,{name:'Test bike',gatt:{connected:false,connect(){return op(()=>{this.connected=true;return this})},disconnect(){if(!this.connected)return;this.connected=false;data.on=cps.on=false;device.dispatchEvent(new Event('gattserverdisconnected'))},
+      getPrimaryService:u=>op(()=>{if(!all[u])throw Error('No such service');return{uuid:u,getCharacteristics:()=>op(()=>all[u]),getCharacteristic:c=>op(()=>{const x=all[u].find(x=>x.uuid===c);if(!x)throw Error('No such characteristic');return x})}})}});
+    window.sim={device,asked:[],refuse:false,data:b=>send(data,b),power:b=>send(cps,b)};
+    Object.defineProperty(navigator,'bluetooth',{value:{requestDevice:async o=>{sim.asked.push(o);if(sim.refuse)throw new DOMException('User cancelled','NotFoundError');return device}}})},mode);
+  await p.goto(U+'#bike');await p.getByRole('heading',{name:'Bike'}).waitFor();return p};
+const fits=p=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),live=p=>p.locator('.live span').allTextContents(),RIDE=[0x74,0,0xf6,0x09,0xab,0,0xb8,0x0b,0,12,0,182,0];
+
+let p=await page('none',{viewport:{width:320,height:640}});ok(await p.getByText('no access to Bluetooth').count()===1&&await p.getByRole('link',{name:'Bluefy'}).count()===1,'without Bluetooth it explains Bluefy');ok(await fits(p),'fits 320 px');await p.screenshot({path:S+'bike-none.png',fullPage:true});
+await p.locator('#tabs button').nth(1).click();await p.getByText('Choose a session').waitFor();ok(true,'the other tabs still work');
+
+p=await page('ftms');await p.screenshot({path:S+'bike-idle.png'});await p.evaluate(()=>sim.refuse=true);await p.getByRole('button',{name:'Connect bike'}).click();await p.getByText('No bike was chosen').waitFor();ok(true,'closing the list is no error');
+await p.evaluate(()=>sim.refuse=false);await p.getByRole('button',{name:'Connect bike'}).click();await p.getByText('Start pedalling to see').waitFor();ok((await live(p)).join()==='–,–,–','connected, no values yet');
+await p.evaluate(b=>{sim.data(b);sim.power([0,0,99,0])},RIDE);ok((await live(p)).join()==='182,85.5,25.5','live values: '+await live(p));ok(/3\.00 km/.test(await p.locator('.facts').textContent()),'distance');ok(await fits(p),'fits');
+await p.getByText('What the bike sends').click();const rep=await p.locator('pre').textContent();ok(/ICR50/.test(rep)&&/74 00 f6 09/.test(rep),'report');await p.screenshot({path:S+'bike-live.png',fullPage:true});
+await p.locator('#tabs button').nth(1).click();await p.getByText('Choose a session').waitFor();await p.evaluate(b=>{b[11]=210;sim.data(b)},RIDE);await p.locator('#tabs button').nth(3).click();await p.locator('.live').waitFor();await p.waitForTimeout(50);ok((await live(p))[0]==='210','stays connected on another tab');
+await p.getByText('gone quiet').waitFor({timeout:8000});ok((await live(p))[0]==='–','old values disappear');
+await p.evaluate(()=>sim.device.gatt.disconnect());await p.getByRole('button',{name:'Connect again'}).click();await p.getByText('Start pedalling to see').waitFor();await p.evaluate(b=>sim.data(b),RIDE);ok((await live(p))[0]==='182','reconnects');
+await p.getByRole('button',{name:'Disconnect',exact:true}).click();await p.getByRole('button',{name:'Connect bike'}).waitFor();ok(!await p.evaluate(()=>sim.device.gatt.connected),'disconnects');
+p=await page('other',{colorScheme:'dark'});await p.getByRole('button',{name:'Show all devices'}).click();await p.getByText('none of the bike data').waitFor();ok(await p.evaluate(()=>sim.asked[0].acceptAllDevices),'unknown device is explained');await p.screenshot({path:S+'bike-other.png'});
+await b.close();if(bad)process.exitCode=1;

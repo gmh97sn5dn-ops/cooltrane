@@ -7,6 +7,7 @@ import {buildTab} from './build.js';
 import {ask,playing} from './player.js';
 import {detail} from './session.js';
 import {settings} from './settings.js';
+import {bikeTab} from './bike.js';
 import {LEVELS} from './adapt.js';
 import {rulesConsole} from './console.js';
 
@@ -14,7 +15,7 @@ import {rulesConsole} from './console.js';
 about.lib=LIB;
 /* ---------- tabs ---------- */
 async function show(t=state.tab){state.tab=t;for(const b of $('#tabs').children)b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
-  const el=await({build:buildTab,run:runTab,past:pastTab})[t]();if(state.tab===t){view.replaceChildren(...[el].flat());scrollTo(0,0)}}
+  const el=await({build:buildTab,run:runTab,past:pastTab,bike:bikeTab})[t]();if(state.tab===t){view.replaceChildren(...[el].flat());scrollTo(0,0)}}
 nav.show=show;
 $('#tabs').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.tab;if(t){if(t==='build'&&state.tab==='build')state.draft=null;state.picked=null;nav.show(t)}});
 
@@ -76,4 +77,4 @@ if('serviceWorker'in navigator){const offer=w=>{if(!navigator.serviceWorker.cont
   let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)location.reload();had=true});
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{reg=r;if(r.waiting)offer(r.waiting);r.addEventListener('updatefound',()=>{const w=r.installing;w.addEventListener('statechange',()=>{if(w.state==='installed')offer(w)})})}).catch(()=>{})}
 addEventListener('online',()=>gh.sync());
-await nav.show('run');if(location.hash==='#console')rulesConsole();lib.catch(()=>toast('The positions could not be loaded.'));gh.sync()?.then(()=>{if(gh.cloud()&&!playing()&&!state.draft&&!dlg.open&&!state.picked)nav.show()});
+await nav.show(location.hash==='#bike'?'bike':'run');if(location.hash==='#console')rulesConsole();lib.catch(()=>toast('The positions could not be loaded.'));gh.sync()?.then(()=>{if(gh.cloud()&&!playing()&&!state.draft&&!dlg.open&&!state.picked&&state.tab!=='bike')nav.show()});

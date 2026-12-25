@@ -148,3 +148,11 @@ summary{min-height:32px;cursor:pointer}
  dialog.sheet{margin:auto;border-radius:22px}
 }
 @media(max-height:680px){.tile{width:98px}.tile .pic{width:80px;height:62px}}
+/* ---------- bike (bike.js) ---------- */
+.live{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
+.live>div{background:var(--card);border-radius:18px;padding:14px 6px;text-align:center}
+.live dt{color:var(--soft);font-size:.875rem}.live dd{margin:0}
+.live span{display:block;font:700 clamp(1.7rem,9vw,3rem)/1.2 var(--round);font-variant-numeric:tabular-nums}.live small{color:var(--soft)}
+.steps{padding-left:1.4em;margin:14px 0 18px}.steps li{margin:8px 0}
+code,pre{font:.85rem/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}code{display:block;background:var(--card);border-radius:10px;padding:8px 10px;margin-top:6px;-webkit-user-select:all;user-select:all}
+pre{white-space:pre-wrap;background:var(--card);border-radius:12px;padding:12px;margin:8px 0 12px}
