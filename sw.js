@@ -1,6 +1,6 @@
 /* Keeps the app available offline and delivers new versions. To release: change VERSION here, in version.js and in index.html (boot.js?v=) to the same value.
    Sessions are not cached here: the app stores the ones you choose. */
-const VERSION='0.4.2',PREFIX='cooltrane-',CACHE=PREFIX+VERSION;
+const VERSION='0.4.3',PREFIX='cooltrane-',CACHE=PREFIX+VERSION;
 const FILES=['index.html','style.css','boot.js','app.js','ui.js','catalog.js','body.js','warmup.js','build.js','builder.js','check.js','session.js','settings.js','version.js','player.js','plan.js','rules.js','adapt.js','console.js','store.js','sound.js','sync.js','import.js','bike.js','bikedata.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','positions/index.json','positions/audio.json','cues/index.json'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const get=async f=>{const r=await fetch(f+'?v='+VERSION,{cache:'reload'});if(!r.ok)throw Error(f);return r};
