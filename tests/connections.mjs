@@ -1,0 +1,43 @@
+// Menu, and known Bluetooth devices, with a simulated bike and sensor. Needs the local server, see FORMAT.md. Run: node tests/connections.mjs
+import {createRequire} from 'module';import fs from 'fs';const {chromium}=createRequire('/opt/node22/lib/node_modules/')('playwright');
+const S='/tmp/shots/';fs.mkdirSync(S,{recursive:true});let bad=0;const ok=(c,m)=>{if(!c)bad++;console.log(c?'ok  ':'FAIL',m)},b=await chromium.launch();
+/* mode: known (getDevices works), old (no getDevices), empty (it returns nothing), far (first connection after a reload needs to hear the device), none (no Bluetooth) */
+async function start(mode,o={}){const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:1.5,hasTouch:true,isMobile:true,serviceWorkers:'block',...o}),p=await c.newPage();p.setDefaultTimeout(6000);p.on('pageerror',e=>{bad++;console.log('PAGEERROR',e.stack)});
+  await p.addInitScript(mode=>{if(mode==='none')return Object.defineProperty(navigator,'bluetooth',{value:undefined});
+    const id=n=>`0000${n.toString(16)}-0000-1000-8000-00805f9b34fb`,sim=window.sim={lists:0,cancel:false,heard:0,forgotten:[]};
+    const make=(key,name,service,char)=>{const data=Object.assign(new EventTarget,{uuid:id(char),startNotifications:async()=>data});const d=Object.assign(new EventTarget,{id:key,name,near:mode!=='far',forget:async()=>sim.forgotten.push(key),
+      gatt:{connected:false,async connect(){if(!d.near)throw new DOMException('Bluetooth Device is no longer in range.','NetworkError');this.connected=true;return this},disconnect(){if(this.connected){this.connected=false;d.dispatchEvent(new Event('gattserverdisconnected'))}},
+        getPrimaryService:async u=>{if(u!==id(service))throw Error('No such service');return{getCharacteristics:async()=>[data],getCharacteristic:async()=>data}}}});
+      if(mode==='far')d.watchAdvertisements=async()=>{sim.heard++;setTimeout(()=>{d.near=true;d.dispatchEvent(new Event('advertisementreceived'))},30)};return d};
+    sim.bike=make('b1','JFICcycle',0x1826,0x2ad2);sim.bike2=make('b2','Other bike',0x1826,0x2ad2);sim.strap=make('h1','Polar OH1 12345678',0x180d,0x2a37);sim.next=sim.bike;
+    const bt={requestDevice:async o=>{sim.lists++;if(sim.cancel)throw new DOMException('User cancelled','NotFoundError');const d=o.filters?.length===1?sim.strap:sim.next;d.near=true;return d}};
+    if(mode!=='old')bt.getDevices=async()=>mode==='empty'?[]:[sim.strap,sim.bike2,sim.bike];Object.defineProperty(navigator,'bluetooth',{value:bt})},mode);
+  await p.goto('http://localhost:8123/');await p.getByText('Choose a session').waitFor();return p}
+const menu=async(p,name)=>{await p.locator('#more').click();await p.locator('#menu').getByRole('button',{name}).click()},fits=p=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),row=(p,t)=>p.locator('.link-row',{hasText:t}),lists=p=>p.evaluate(()=>sim.lists);
+
+await Promise.all([async()=>{const p=await start('known');
+  ok((await p.locator('#tabs button').allTextContents()).join()==='Yoga,Bike,Menu','three entries in the bar');ok(await p.locator('#tabs button').first().evaluate(e=>Math.abs(e.offsetWidth-innerWidth/4)<1),'with room for a fourth');
+  await p.locator('#more').click();ok((await p.locator('#menu button').allTextContents()).join()==='History,Session building,Personal settings,Connections','menu entries');await p.screenshot({path:S+'menu.png'});
+  await p.mouse.click(195,100);ok(await p.locator('#menu').isHidden(),'a tap beside it closes the menu');await p.locator('#more').click();await p.keyboard.press('Escape');ok(await p.locator('#menu').isHidden(),'so does Escape');
+  for(const[n,t]of[['History','Past sessions'],['Session building','Build a session'],['Personal settings','Personal settings'],['Connections','Connections']]){await menu(p,n);await p.getByRole('heading',{name:t,exact:true}).waitFor();ok(await p.locator('#more').getAttribute('aria-current')==='page'&&await fits(p),n)}
+  await p.getByText('No devices yet').waitFor();await p.evaluate(()=>sim.cancel=true);await p.getByRole('button',{name:'Add a bike'}).click();await p.getByText('No bike was chosen').waitFor();await p.evaluate(()=>sim.cancel=false);
+  await p.getByRole('button',{name:'Add a bike'}).click();await row(p,'JFICcycle').getByText('connected').waitFor();ok(await p.getByRole('button',{name:'Add a bike'}).count()===0,'one bike at a time');
+  await p.getByRole('button',{name:'Add a heart rate sensor'}).click();await row(p,'Polar OH1').getByText('connected').waitFor();ok(true,'both connect from here');await p.screenshot({path:S+'links-on.png',fullPage:true});
+  await p.locator('#tabs button').nth(1).click();await p.locator('.cockpit').first().waitFor();ok(true,'the Bike tab uses the same connection');
+  await p.reload();await p.getByText('Choose a session').waitFor();await p.locator('#tabs button').nth(1).click();await p.waitForTimeout(500);ok(await p.evaluate(()=>!sim.bike.gatt.connected),'nothing connects by itself');await p.screenshot({path:S+'bike-known.png'});
+  await p.getByRole('button',{name:'Connect JFICcycle'}).click();await p.locator('.cockpit').first().waitFor();await p.getByRole('button',{name:'Connect Polar OH1'}).click();await p.getByRole('button',{name:'Disconnect sensor'}).waitFor();ok(await lists(p)===0,'after a reload both connect without the list');
+  await p.getByRole('button',{name:'Disconnect',exact:true}).click();await p.getByText('Polar OH1 12345678 is connected').waitFor();await p.evaluate(()=>sim.next=sim.bike2);await p.getByRole('button',{name:'Choose another bike'}).click();await p.locator('.cockpit').first().waitFor();
+  await menu(p,'Connections');ok((await p.locator('.link-row b').allTextContents()).join()==='Other bike,Polar OH1 12345678,JFICcycle','newest first');ok(await row(p,'JFICcycle').getByRole('button',{name:'Connect'}).count()===0,'no second bike next to a connected one');
+  await row(p,'Other bike').getByRole('button',{name:'Disconnect'}).click();await row(p,'JFICcycle').getByRole('button',{name:'Connect'}).click();await row(p,'JFICcycle').getByText('connected').waitFor();ok(await p.evaluate(()=>sim.bike.gatt.connected&&!sim.bike2.gatt.connected),'switches between known bikes');
+  await p.getByRole('button',{name:'Forget Other bike'}).click();await row(p,'Other bike').waitFor({state:'detached'});await p.waitForTimeout(50);ok(await p.evaluate(()=>sim.forgotten.join())==='b2','forgets');await p.screenshot({path:S+'links.png',fullPage:true});
+  await p.setViewportSize({width:320,height:568});ok(await fits(p),'fits 320 px');await p.locator('#more').click();ok(await p.locator('#menu').evaluate(e=>e.getBoundingClientRect().top>=0),'menu fits');await p.keyboard.press('Escape');
+  await p.setViewportSize({width:1180,height:820});await p.locator('#more').click();await p.screenshot({path:S+'menu-ipad.png'})},
+ ...['old','empty'].map(m=>async()=>{const p=await start(m,{colorScheme:'dark'});await p.locator('#tabs button').nth(1).click();await p.getByRole('button',{name:'Connect bike'}).click();await p.locator('.cockpit').first().waitFor();await p.reload();await p.locator('#tabs button').nth(1).click();
+  await p.getByRole('button',{name:'Connect JFICcycle'}).click();await p.locator('.cockpit').first().waitFor();ok(await lists(p)===1,m+': opens the list when the browser does not hand out the bike');
+  await p.getByRole('button',{name:'Disconnect',exact:true}).click();await p.getByRole('button',{name:'Connect JFICcycle'}).click();await p.locator('.cockpit').first().waitFor();ok(await lists(p)===1,m+': but not again on the same page');await menu(p,'Connections');await p.screenshot({path:S+'links-dark.png',fullPage:true});
+  await p.reload();await p.locator('#tabs button').nth(1).click();await p.evaluate(()=>sim.cancel=true);await p.getByRole('button',{name:'Connect JFICcycle'}).click();await p.getByText('No bike was chosen').waitFor();ok(true,m+': closing that list is fine')}),
+ async()=>{const p=await start('far');await p.locator('#tabs button').nth(1).click();await p.getByRole('button',{name:'Connect bike'}).click();await p.locator('.cockpit').first().waitFor();await p.reload();await p.locator('#tabs button').nth(1).click();
+  await p.getByRole('button',{name:'Connect JFICcycle'}).click();await p.locator('.cockpit').first().waitFor();ok(await p.evaluate(()=>sim.heard===1&&sim.lists===0),'waits until it hears the bike, then connects')},
+ async()=>{const p=await start('none');await menu(p,'Connections');await p.getByText('open Cooltrane in Bluefy').waitFor();ok(await p.getByRole('button',{name:'Add a bike'}).count()===0,'without Bluetooth it says where to connect')}
+].map(f=>f().catch(e=>{bad++;console.log('FAIL',e.message.slice(0,600))})));
+await b.close();if(bad)process.exitCode=1;

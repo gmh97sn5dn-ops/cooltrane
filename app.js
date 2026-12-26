@@ -1,12 +1,13 @@
 import * as db from './store.js';
 import * as gh from './sync.js';
 import {readTraining,match} from './import.js';
-import {$,h,ib,toast,load,pic,head,open,sure,sessItem,face,nameOf,about,view,dlg,day,state,nav,HURTS,ENERGY,FEEL} from './ui.js';
+import {$,h,toast,load,pic,head,open,sure,sessItem,face,nameOf,about,view,dlg,day,state,nav,HURTS,ENERGY,FEEL} from './ui.js';
 import {LIB,lib,check,fresh,mine,past} from './catalog.js';
 import {buildTab} from './build.js';
 import {ask,playing} from './player.js';
 import {detail} from './session.js';
-import {settings} from './settings.js';
+import {settingsTab} from './settings.js';
+import {linksTab} from './connections.js';
 import {bikeTab,riding} from './bike.js';
 import {chart} from './chart.js';
 import {heartBands,zoneTimes} from './coach.js';
@@ -17,16 +18,19 @@ import {rulesConsole} from './console.js';
 
 about.lib=LIB;
 /* ---------- tabs ---------- */
-async function show(t=state.tab){state.tab=t;for(const b of $('#tabs').children)b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
-  let el;try{el=await({build:buildTab,run:runTab,past:pastTab,bike:bikeTab})[t]()}catch(e){if(state.tab===t)window.trouble?.(e);return}if(state.tab===t){view.replaceChildren(...[el].flat());scrollTo(0,0)}}
+const inMenu=t=>['past','build','me','links'].includes(t);
+async function show(t=state.tab){const mark=(b,on)=>on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');state.tab=t;for(const b of $('#tabs').children)mark(b,b.dataset.tab?b.dataset.tab===t:inMenu(t));for(const b of $('#menu').querySelectorAll('[data-tab]'))mark(b,b.dataset.tab===t);
+  let el;try{el=await({build:buildTab,run:runTab,past:pastTab,bike:bikeTab,me:settingsTab,links:linksTab})[t]()}catch(e){if(state.tab===t)window.trouble?.(e);return}if(state.tab===t){view.replaceChildren(...[el].flat());scrollTo(0,0)}}
 nav.show=show;
-$('#tabs').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.tab;if(t){if(t==='build'&&state.tab==='build')state.draft=null;state.picked=null;nav.show(t)}});
+const menu=$('#menu'),go=e=>{const t=e.target.closest('[data-tab]')?.dataset.tab;if(t){menu.close();state.picked=null;nav.show(t)}};
+$('#tabs').addEventListener('click',go);$('#more').addEventListener('click',()=>menu.showModal());
+menu.addEventListener('click',e=>{if(e.target===menu)menu.close();else go(e)}); // a tap beside the menu closes it
 
 /* ---------- run: choose ---------- */
 const fetchPreset=async s=>{const f={...check(await load('sessions/'+s.file)),own:false};await db.put('sessions',f);return f};
 async function runTab(){
   if(state.picked)return detail(state.picked);
-  const own=await mine(),hist=await past(),have=new Set(own.map(s=>s.id)),out=[h('p',{class:'brand'},'Cooltrane'),head('Choose a session',ib('gear','Settings',settings))];
+  const own=await mine(),hist=await past(),have=new Set(own.map(s=>s.id)),out=[h('p',{class:'brand'},'Cooltrane'),head('Choose a session')];
   if(hist[0])out.push(h('p',{class:'soft',style:{marginTop:'6px'}},`Last time: ${hist[0].name}, ${day(hist[0].start).toLowerCase()}, ${Math.round(hist[0].seconds/60)} min`+(hist[0].hurts?.length?`. You noted: ${hist[0].hurts.map(k=>HURTS[k]?.toLowerCase()).join(', ')}.`:'.')));
   if(own.length)out.push(h('h2',{},'On this device'),h('ul',{class:'list'},own.map(s=>sessItem(s,`${s.minutes} min, ${ENERGY[s.energy].toLowerCase()} energy${s.own?'':', from the repository'}`,()=>{state.picked=s;nav.show()},face(s)))));
   const box=h('div',{},h('h2',{},'Session repository'),h('p',{class:'soft'},'Loading …'));out.push(box);
@@ -73,4 +77,4 @@ if('serviceWorker'in navigator){const offer=w=>{if(!navigator.serviceWorker.cont
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{reg=r;if(r.waiting)offer(r.waiting);r.addEventListener('updatefound',()=>{const w=r.installing;w.addEventListener('statechange',()=>{if(w.state==='installed')offer(w)})})}).catch(()=>{})}
 addEventListener('online',()=>gh.sync());
 addEventListener('hashchange',()=>{if(location.hash==='#bike'&&!playing()&&!state.draft)nav.show('bike')});
-await nav.show(location.hash==='#bike'?'bike':'run');if(location.hash==='#console')rulesConsole();lib.catch(()=>toast('The positions could not be loaded.'));gh.sync()?.then(()=>{if(gh.cloud()&&!playing()&&!state.draft&&!dlg.open&&!state.picked&&state.tab!=='bike')nav.show()});
+await nav.show(location.hash==='#bike'?'bike':'run');if(location.hash==='#console')rulesConsole();lib.catch(()=>toast('The positions could not be loaded.'));gh.sync()?.then(()=>{if(gh.cloud()&&!playing()&&!state.draft&&!dlg.open&&!state.picked&&!['bike','me','links'].includes(state.tab))nav.show()});

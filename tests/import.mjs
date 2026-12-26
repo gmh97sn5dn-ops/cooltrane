@@ -1,12 +1,12 @@
 import {createRequire} from 'module';import fs from 'fs';const {chromium}=createRequire('/opt/node22/lib/node_modules/')('playwright');
 const ok=(c,m)=>console.log(c?'ok  ':'FAIL',m),b=await chromium.launch(),c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:1.5,hasTouch:true,serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',e=>console.log('PAGEERROR',e.stack));
 await p.goto('http://localhost:8123/');await p.getByText('Choose a session').waitFor();
-await p.locator('#tabs button').nth(2).click();await p.getByRole('button',{name:'Import from Polar'}).waitFor();
+await p.locator('#more').click();await p.locator('#menu').getByRole('button',{name:'History'}).click();await p.getByRole('button',{name:'Import from Polar'}).waitFor();
 const t0=Date.now()-3600e3*2,iso=t=>new Date(t).toISOString();
 const tcx=(at,sec,f,sport='Other')=>`<?xml version="1.0" encoding="UTF-8"?><TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2"><Activities><Activity Sport="${sport}"><Id>${iso(at)}</Id><Lap StartTime="${iso(at)}"><TotalTimeSeconds>${sec}</TotalTimeSeconds><Calories>142</Calories><AverageHeartRateBpm><Value>90</Value></AverageHeartRateBpm><Track>${Array.from({length:sec},(_,i)=>`<Trackpoint><Time>${iso(at+i*1000)}</Time><HeartRateBpm><Value>${f(i)}</Value></HeartRateBpm></Trackpoint>`).join('')}</Track></Lap></Activity></Activities></TrainingCenterDatabase>`;
 // a finished yoga session two hours ago, in the app's own storage
 await p.evaluate(async start=>{const d=await new Promise(r=>{const q=indexedDB.open('yoga-app',1);q.onsuccess=()=>r(q.result)});await new Promise(r=>{const t=d.transaction('history','readwrite');t.objectStore('history').put({id:'y1',session:'gentle-back-care',name:'Gentle back care',discipline:'yoga',start,updated:start,seconds:2700,wall:2760,planned:2700,energy:'low',complete:true,marks:[{t:0,type:'warmup'},{t:350,type:'practice'},{t:1540,type:'close'}],positions:[],feel:2,hurts:['low-back'],note:''});t.oncomplete=r})},iso(t0));
-await p.locator('#tabs button').nth(1).click();await p.locator('#tabs button').nth(2).click();const f=p.locator('input[type=file]');
+await p.locator('#tabs button').nth(0).click();await p.locator('#more').click();await p.locator('#menu').getByRole('button',{name:'History'}).click();const f=p.locator('input[type=file]');
 const hr=i=>Math.round(i<400?70+i/20:i<1600?98+18*Math.sin(i/90):Math.max(58,95-(i-1600)/25)+3*Math.sin(i/7));
 await f.setInputFiles({name:'yoga.tcx',mimeType:'text/xml',buffer:Buffer.from(tcx(t0-60e3,2850,hr))});await p.locator('.chart').waitFor();ok(/Savasana/.test(await p.locator('.facts').textContent()),'matched to session: '+await p.locator('.facts').textContent());
 const box=await p.locator('.chart').boundingBox();await p.mouse.move(box.x+box.width/2,box.y+50);await p.waitForTimeout(100);console.log(await p.locator('.tip').textContent());await p.screenshot({path:'/tmp/shots/hr.png'});await p.getByRole('button',{name:'Close'}).click();ok(await p.locator('.sess').count()===1,'no duplicate entry');
@@ -14,5 +14,5 @@ const csv='Name,Sport,Date,Start time,Duration,Total distance (km),Average heart
 for(let i=0;i<2;i++){await p.locator('input[type=file]').setInputFiles({name:'run.csv',mimeType:'text/csv',buffer:Buffer.from(csv)});await p.locator('.chart').waitFor();if(!i)await p.screenshot({path:'/tmp/shots/run.png'});await p.getByRole('button',{name:'Close'}).click()}
 const l=await p.locator('.list').textContent();ok(await p.locator('.sess').count()===2&&/Running/.test(l),'run added once: '+l);
 await p.locator('input[type=file]').setInputFiles({name:'x.fit',mimeType:'',buffer:Buffer.from([1,2,3])});await p.waitForTimeout(200);ok(/TCX or CSV/.test(await p.locator('#toast').textContent()),'FIT refused clearly');
-await p.locator('#tabs button').nth(1).click();await p.getByText('Last time').waitFor();ok(true,await p.getByText('Last time').textContent());
+await p.locator('#tabs button').nth(0).click();await p.getByText('Last time').waitFor();ok(true,await p.getByText('Last time').textContent());
 await p.getByText('Gentle back care').last().click();ok(/lower back/.test(await p.locator('main .note').first().textContent()),'care note still uses last answer');await b.close();

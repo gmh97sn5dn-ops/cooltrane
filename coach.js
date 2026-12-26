@@ -1,7 +1,7 @@
 /* The training part of the Bike tab: choosing a session, and the panel that tells you what to do.
    Everything is said on screen, without sound, so that a film can go on. Your own values stay on this device. */
 import * as db from './store.js';
-import {h,open,dlg,clock,toast,link} from './ui.js';
+import {h,open,dlg,clock,toast,link,state} from './ui.js';
 import {past} from './catalog.js';
 import {SESSIONS,session,length,at,watts,turn,learn,level,say,advice,WARN,TEST_SHARE,zones,zone,inZones} from './training.js';
 
@@ -20,13 +20,16 @@ const wkg=(w,kg)=>(w/kg).toFixed(1)+' W/kg';
 function standing(){const b=me();if(!b.kg)return'Enter your weight to see how far you are from your goal.';const aim=Math.round(b.goal*b.kg);
   return b.ftp?`Your threshold power is ${b.ftp} W, that is ${wkg(b.ftp,b.kg)}. Your goal of ${b.goal} W/kg means ${aim} W${b.ftp>=aim?'. Reached!':`, ${aim-b.ftp} W more.`}`:`Your goal of ${b.goal} W/kg means ${aim} W. Ride the power test first to find out where you are.`}
 
+/* Your own values. They are changed in Personal settings and only shown elsewhere. */
+const legend=()=>{const z=zones(me().max);return h('p',{class:'zones small'},z.length?z.map((x,i)=>h('span',{class:'z-'+x.key},`${x.name}: ${i?x.to===Infinity?`from ${x.from}`:`${x.from} to ${x.to}`:`below ${z[1].from}`}`)):['Enter your highest heart rate to see the heart rate in colours.'])};
+export function aboutYou(){const b=me();let colours=legend();const text=h('p',{},standing()),field=(k,name,unit,step=1)=>h('label',{},`${name} (${unit})`,h('input',{type:'number',inputmode:'decimal',step,min:LIMITS[k][0],max:LIMITS[k][1],value:b[k]??'',onchange:e=>{const v=parseFloat(e.target.value.replace(',','.'));
+    if(e.target.value&&!(v>=LIMITS[k][0]&&v<=LIMITS[k][1])){toast(`Please enter a value from ${LIMITS[k][0]} to ${LIMITS[k][1]}.`);e.target.value=me()[k]??'';return}change({[k]:e.target.value?v:undefined});text.textContent=standing();const n=legend();colours.replaceWith(n);colours=n}}));
+  return[text,h('div',{class:'pair'},field('kg','Weight','kg',.1),field('max','Highest heart rate','bpm'),field('ftp','Threshold power','W'),field('goal','Goal','W/kg',.1)),colours,
+    h('p',{class:'soft small',style:{marginTop:'8px'}},'Used for the bike trainings and the heart rate colours. These values stay on this device. The power test fills in the threshold power for you.')]}
+
 export async function trainings(pick){const last=new Map();for(const e of await past())if(e.training&&!last.has(e.training.id))last.set(e.training.id,e.start);
-  const b=me(),text=h('p',{},standing()),field=(k,name,unit,step=1)=>h('label',{},`${name} (${unit})`,h('input',{type:'number',inputmode:'decimal',step,min:LIMITS[k][0],max:LIMITS[k][1],value:b[k]??'',onchange:e=>{const v=parseFloat(e.target.value.replace(',','.'));
-    if(e.target.value&&!(v>=LIMITS[k][0]&&v<=LIMITS[k][1])){toast(`Please enter a value from ${LIMITS[k][0]} to ${LIMITS[k][1]}.`);e.target.value=me()[k]??'';return}change({[k]:e.target.value?v:undefined});text.textContent=standing();bands()}})),
-    legend=h('p',{class:'zones small'}),bands=()=>{const z=zones(me().max);legend.replaceChildren(...z.length?z.map((x,i)=>h('span',{class:'z-'+x.key},`${x.name}: ${i?x.to===Infinity?`from ${x.from}`:`${x.from} to ${x.to}`:`below ${z[1].from}`}`)):['Enter your highest heart rate to see the heart rate in colours.'])};bands();
   const choose=id=>{db.pref.set('training',id);dlg.close();pick()};
-  open('Training',h('h2',{style:{marginTop:0}},'About you'),text,h('div',{class:'pair'},field('kg','Weight','kg',.1),field('max','Highest heart rate','bpm'),field('ftp','Threshold power','W'),field('goal','Goal','W/kg',.1)),legend,
-    h('p',{class:'soft small',style:{marginTop:'8px'}},'These values stay on this device. The power test fills in the threshold power for you.'),
+  open('Training',h('p',{},standing()),legend(),h('button',{class:'btn',type:'button',style:{marginTop:'12px'},onclick:()=>{state.tab='me';dlg.close()}},'Change your values'), // closing redraws the screen
     h('h2',{},'Sessions'),h('ul',{class:'list'},SESSIONS.map(x=>h('li',{},h('button',{class:'sess train',type:'button',onclick:()=>choose(x.id)},h('span',{class:'grow'},h('b',{},`${x.name}, ${Math.round(length(x)/60)} min`),h('span',{class:'soft small'},x.note),profile(x),last.has(x.id)?h('span',{class:'soft small'},'Last time: '+new Date(last.get(x.id)).toLocaleDateString()):null))))),
     h('button',{class:'btn',type:'button',style:{marginTop:'14px'},onclick:()=>choose(null)},'Ride freely, without a session'),
     h('h2',{},'A week that fits your goal'),h('p',{},'Three rides with a rest day after each hard one: short intervals, then threshold or sweet spot, then an endurance ride. If you are new to hard sessions, start with sweet spot and endurance for the first two weeks.'),

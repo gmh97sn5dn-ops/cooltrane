@@ -10,7 +10,7 @@ const GROUPS=[
  ['By intensity: strength',i=>['1','2','3','4','5'][i],[['maxLoad','Hardest position allowed','1 to 5',1,1],['strength','Strength holds, 0 leaves them out','%',10,100],['strongMax','Longest strength hold','sec',5,1],['softMax','Longest stretch hold','sec',10,1],['strongShare','Least share of strength work','%',5,100],['coreSets','Rounds of plank and reverse plank','rounds',1,1],['coreHold','Seconds per plank','sec',5,1]]],
 ];
 const round=x=>Math.round(x*100)/100;
-/* Opens from the version number in Settings, or with #console in the address. */
+/* Opens from the version number in Personal settings, or with #console in the address. */
 export async function rulesConsole(){await lib.catch(()=>{});const list=await mine(),have=new Set(list.map(s=>s.id));
   try{for(const s of (await load('sessions/index.json')).sessions)if(!have.has(s.id))list.push(check(await load('sessions/'+s.file)))}catch{} // offline: only the saved ones
   if(!list.length)return toast('Save a session first, then there is something to try the rules on.');

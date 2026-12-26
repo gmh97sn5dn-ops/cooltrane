@@ -6,7 +6,7 @@ await Promise.all([['phone',390,844],['small',320,568],['tablet',820,1180],['wid
  const ok=(c,m,x='')=>{console.log(c?'ok  ':'FAIL',name,m,c?'':x);if(!c)bad++};
  const c=await b.newContext({viewport:{width,height},hasTouch:true,isMobile:true,serviceWorkers:'block',colorScheme:name==='small'?'dark':'light'}),p=await c.newPage();p.on('pageerror',e=>ok(false,'page error',e.stack));p.on('console',m=>m.type()==='error'&&ok(false,'console',m.text()));
  try{
- p.setDefaultTimeout(5000);await p.goto(U);const state=()=>p.evaluate(async()=>(await import('/ui.js')).state.draft.blocks.map(b=>b.items.map(i=>i.position)));
+ p.setDefaultTimeout(5000);await p.goto(U);await p.getByText('Choose a session').waitFor();const state=()=>p.evaluate(async()=>(await import('/ui.js')).state.draft.blocks.map(b=>b.items.map(i=>i.position)));
  // A session with one awkward step, opened like an existing one
  await p.evaluate(async()=>{const {edit}=await import('/build.js'),{lib,bundle}=await import('/catalog.js');await lib;const I=a=>a.map(position=>({position,seconds:40}));
   await edit(await bundle({id:'t',name:'Test',note:'',minutes:45,energy:'medium',own:true,positions:{},blocks:[{type:'warmup',items:I(['easy-seat','cat-cow'])},{type:'practice',items:I(['warrior-1','triangle','bridge'])},{type:'close',items:I(['savasana'])}]}))});
@@ -29,7 +29,7 @@ await Promise.all([['phone',390,844],['small',320,568],['tablet',820,1180],['wid
  const w0=await open();await p.getByRole('button',{name:'Keep it'}).first().tap();ok(await open()===w0-1&&await p.locator('.warn.kept').count()===1,'keep a hint');await p.locator('.warn.kept button').tap();ok(await open()===w0,'show it again');
  const mid=p.locator('.warn button',{hasText:'between'}).first();ok(await mid.count(),'offers a position in between');await mid.tap();ok(await open()===w0-1,'and that settles it',await open());
  await p.locator(card(0,1)+' .grip').focus();await p.keyboard.press('ArrowUp');ok(await p.evaluate(()=>document.activeElement.closest('.card')?.dataset.i==='0'),'arrow keys');
- await p.locator(card(0,0)+' .face').tap();await p.waitForTimeout(100);await p.screenshot({path:S+name+'-4.png'});const h0=await p.locator('dialog output').textContent();await p.locator('dialog').getByRole('button',{name:'More'}).tap();ok(h0!==await p.locator('dialog output').textContent(),'hold time');await p.getByRole('button',{name:'Close'}).tap();
+ await p.locator(card(0,0)+' .face').tap();await p.waitForTimeout(100);await p.screenshot({path:S+name+'-4.png'});const h0=await p.locator('#dlg output').textContent();await p.locator('#dlg').getByRole('button',{name:'More'}).tap();ok(h0!==await p.locator('#dlg output').textContent(),'hold time');await p.getByRole('button',{name:'Close'}).tap();
  ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no sideways scroll');
  const before=JSON.stringify(await state());await p.getByRole('button',{name:'suggested warm-up'}).tap();ok((await state())[0].length>2&&JSON.stringify(await state())!==before,'suggests a warm-up');await p.getByRole('button',{name:'Undo'}).tap();ok(JSON.stringify(await state())===before,'undo brings the old one back');
  await p.evaluate(async()=>(await import('/ui.js')).setName('savasana','Big rest'));ok(await p.locator('.card',{hasText:'Big rest'}).count()===1,'follows a renamed position');
